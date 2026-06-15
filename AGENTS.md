@@ -24,6 +24,18 @@ python -m compileall scripts
 python scripts/generate_charts.py
 ```
 
+檢查指定本地日期會產生哪些 release：
+
+```powershell
+python scripts/plan_calendar_releases.py --today 2026-07-01 --dry-run
+```
+
+產生 release 專用日曆區間圖表：
+
+```powershell
+python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026-06-30 --title "Last.fm 月報 2026-06" --cadence-label "月報" --output-dir calendar-release-charts/2026-06
+```
+
 抓取 Last.fm 資料並產生圖表：
 
 ```powershell
@@ -37,7 +49,10 @@ python scripts/generate_charts.py
 
 - `scripts/fetch_lastfm.py`：Last.fm API 抓取、去重、JSONL 寫入。
 - `scripts/generate_charts.py`：統計、SVG 圖表、README 圖表區塊。
-- `.github/workflows/update-lastfm.yml`：每日自動更新。
+- `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
+- `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
+- `.github/workflows/update-lastfm.yml`：每日資料與 README 滾動圖表自動更新。
+- `.github/workflows/release-calendar-reports.yml`：日曆週期 GitHub Release 自動建立。
 - `docs/development.md`：開發、部署、資料格式。
 - `docs/chart-design.md`：圖表意義、時間窗、設計選擇。
 

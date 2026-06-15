@@ -1,11 +1,11 @@
 # lastfm-me
 
-每日從 Last.fm 抓取 scrobble，累積在此 repository，並產生歌曲、專輯、歌手排行榜與總覽圖。
+每日從 Last.fm 抓取 scrobble，累積在此 repository，並產生歌曲、專輯、歌手排行榜與總覽圖。每日更新成功後，另一個 workflow 會在週、月、季、半年、年結束時建立 GitHub Release 快照，並附上該日曆區間專用 SVG 圖表。
 
-設定方式請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
+設定方式與 release 規則請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
 
 <!-- LASTFM-CHARTS:START -->
-_更新時間：2026-06-15 17:22:40 (Asia/Taipei)_
+_更新時間：2026-06-15 17:59:55 (Asia/Taipei)_
 
 ## 總覽
 

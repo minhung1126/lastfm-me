@@ -1,6 +1,6 @@
 # 開發與維護細節
 
-這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積成 `data/scrobbles.jsonl`，再由同一個 workflow 產生 `charts/` 裡的 SVG 圖表與 README 圖表區塊。
+這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積成 `data/scrobbles.jsonl`，再產生 `charts/` 裡的 SVG 圖表與 README 圖表區塊。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
 
 ## 架構
 
@@ -8,7 +8,10 @@
 - `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜與總覽 SVG。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON。
 - `charts/`：每日產生的圖表檔案，建議直接追蹤在 Git 裡。
-- `.github/workflows/update-lastfm.yml`：每日排程與手動觸發入口。
+- `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
+- `scripts/generate_calendar_release_charts.py`：依單一日曆區間產生 release 專用 SVG 圖表。
+- `.github/workflows/update-lastfm.yml`：每日資料抓取、README 滾動圖表更新與 commit。
+- `.github/workflows/release-calendar-reports.yml`：週、月、季、半年、年日曆報告 release 建立流程。
 
 Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 
@@ -36,6 +39,36 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 - `LASTFM_ALBUM_ENRICH_MAX`：每次最多補查幾首缺 album 的歌曲；預設 `200`。
 - `LASTFM_FETCH_OVERLAP_HOURS`：每次從現有最新 scrobble 往前重抓幾小時；預設 `72`，也就是 3 天。
 
+## Release 快照
+
+日曆週期 release 由 `.github/workflows/release-calendar-reports.yml` 負責。這個 workflow 會在 `Update Last.fm rolling charts` 成功後自動執行，也可以手動執行。它不呼叫 Last.fm API、不修改 `data/scrobbles.jsonl`、不提交 `charts/`；它只 checkout default branch 的最新 commit，執行 `scripts/plan_calendar_releases.py` 產生 release 計畫，再呼叫 `scripts/generate_calendar_release_charts.py` 產生該區間專用圖表，最後用 GitHub CLI 建立 release 並直接上傳散的 SVG 與 manifest。
+
+Python 腳本只負責日曆週期判斷、SVG 產生與打包，不會呼叫 GitHub API，也不會改變 `charts/*.svg` 的產生規則。
+
+Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上散的 `daily-scrobbles.svg`、`top-tracks.svg`、`top-albums.svg`、`top-artists.svg` 和 `manifest.json` assets。GitHub 也會自動提供該 tag 對應的 repo source archive，裡面包含當下的 `data/scrobbles.jsonl`、`charts/` 與 README。
+
+每日滾動圖表與日曆週期報告分成不同 workflow。週期 workflow 透過 `workflow_run` 接在每日 workflow 成功後，避免週期報告重複抓 Last.fm 或與每日 commit 互搶；同時保留清楚的責任邊界。週期差異用不同 tag、release title 和 release asset 區分。
+
+Release asset 目前只輸出 SVG，不額外轉 PNG 或 JPEG。SVG 是 repo 的原生圖表格式、GitHub 可直接顯示、文字清楚且不需要第三方轉檔工具；若之後需要社群平台預覽或不能顯示 SVG 的環境，再另外加入 raster 轉檔流程。
+
+建立規則：
+
+- 週報：星期天到星期六的完整日曆週，會在隔天建立，例如星期日 workflow 建立上一個星期天至星期六的 release。
+- 月報：每月 1 日建立上個月的 release。
+- 季報：每年 1/1、4/1、7/1、10/1 建立上一季 release，季度固定為 1/1-3/31、4/1-6/30、7/1-9/30、10/1-12/31。
+- 半年報：每年 1/1 與 7/1 建立上一個半年度 release，區間固定為 1/1-6/30、7/1-12/31。
+- 年報：每年 1/1 建立上一年度 release。
+
+Tag 命名：
+
+- 週報：`lastfm-weekly-YYYY-MM-DD--YYYY-MM-DD`
+- 月報：`lastfm-monthly-YYYY-MM`
+- 季報：`lastfm-quarterly-YYYY-qN`
+- 半年報：`lastfm-half-yearly-YYYY-hN`
+- 年報：`lastfm-yearly-YYYY`
+
+手動執行 `Release Last.fm calendar reports` workflow 時可以填 `release_today`，用指定的本地日期判斷當天應建立哪些 release。這主要用於補跑日曆邊界，例如要補 2026-07-01 這天應產生的月報、季報與半年報，就填 `2026-07-01`。
+
 ## 本地執行
 
 PowerShell 範例：
@@ -55,6 +88,18 @@ python scripts/generate_charts.py
 ```
 
 如果 `data/scrobbles.jsonl` 還沒有資料，仍會產生「目前沒有足夠資料」的 placeholder 圖。
+
+檢查某一天會產生哪些 release，不連 GitHub：
+
+```powershell
+python scripts/plan_calendar_releases.py --today 2026-07-01 --dry-run
+```
+
+產生某個日曆區間的 release 專用圖表，不連 GitHub：
+
+```powershell
+python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026-06-30 --title "Last.fm 月報 2026-06" --cadence-label "月報" --output-dir calendar-release-charts/2026-06
+```
 
 ## 資料格式
 

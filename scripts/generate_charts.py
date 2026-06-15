@@ -41,6 +41,7 @@ SERIES_COLORS = [
     "#be123c",
     "#4d7c0f",
 ]
+HEAT_COLORS = ["#ebedf0", "#fecaca", "#f87171", "#ef4444", "#991b1b"]
 
 FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
 TEXT = "#172033"
@@ -59,6 +60,18 @@ def slug_window(days: int) -> str:
 
 def window_label(days: int) -> str:
     return "昨日" if days == 1 else f"前 {days} 天"
+
+
+def top_limit_for_days(days: int) -> int:
+    if days in TOP_LIMITS:
+        return TOP_LIMITS[days]
+    if days <= 7:
+        return 15
+    if days <= 31:
+        return 20
+    if days <= 92:
+        return 25
+    return 30
 
 
 def format_date_range(start: date, end_exclusive: date) -> str:
@@ -276,6 +289,55 @@ def render_bar_chart(
     write_svg(path, width, height, body)
 
 
+def render_top_charts_for_period(
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    output_dir: Path,
+    start: date,
+    end_exclusive: date,
+    title_prefix: str,
+    top_limit: int,
+    filenames: dict[str, str] | None = None,
+    entities: list[str] | None = None,
+    relative_manifest_paths: bool = False,
+) -> list[dict[str, Any]]:
+    charts: list[dict[str, Any]] = []
+    chart_entities = entities if entities is not None else list(ENTITY_LABELS)
+    for entity in chart_entities:
+        label = ENTITY_LABELS[entity]
+        filename = filenames.get(entity, f"top-{entity}.svg") if filenames else f"top-{entity}.svg"
+        path = output_dir / filename
+        items, total_scrobbles, ranked_scrobbles = aggregate_top(
+            records=records,
+            entity=entity,
+            timezone=timezone,
+            start=start,
+            end_exclusive=end_exclusive,
+            limit=top_limit,
+        )
+        render_bar_chart(
+            path=path,
+            title=f"{title_prefix} Top {label}",
+            subtitle=format_date_range(start, end_exclusive),
+            items=items,
+            total_scrobbles=total_scrobbles,
+            ranked_scrobbles=ranked_scrobbles,
+            accent=ENTITY_COLORS[entity],
+            empty_message="沒有可用專輯資料" if entity == "albums" else "目前沒有足夠資料",
+        )
+        charts.append(
+            {
+                "path": filename if relative_manifest_paths else str(path).replace("\\", "/"),
+                "type": "bar",
+                "entity": entity,
+                "items": len(items),
+                "total_scrobbles": total_scrobbles,
+                "ranked_scrobbles": ranked_scrobbles,
+            }
+        )
+    return charts
+
+
 def daily_counts(
     records: list[dict[str, Any]],
     timezone: ZoneInfo,
@@ -290,17 +352,30 @@ def daily_counts(
     return counts
 
 
-def render_daily_line_chart(
+def line_chart_label_offsets(days: int, max_labels: int = 6) -> list[int]:
+    label_count = min(max_labels, days)
+    if label_count <= 1:
+        return [0]
+    return sorted(
+        {round(index * (days - 1) / (label_count - 1)) for index in range(label_count)}
+    )
+
+
+def render_daily_line_chart_for_period(
     path: Path,
     records: list[dict[str, Any]],
     timezone: ZoneInfo,
-    today: date,
+    start: date,
+    end_exclusive: date,
+    title: str = "每日 scrobble 數",
+    subtitle_suffix: str = "",
+    footer: str | None = None,
+    max_labels: int = 6,
 ) -> None:
-    start = today - timedelta(days=365)
-    end_exclusive = today
     counts = daily_counts(records, timezone, start, end_exclusive)
     dates = sorted(counts)
     values = [counts[day] for day in dates]
+    days = max(1, (end_exclusive - start).days)
 
     width = 1000
     height = 390
@@ -313,9 +388,12 @@ def render_daily_line_chart(
     max_value = max(values) if values else 0
     y_max = max(5, int(math.ceil(max_value / 5) * 5))
 
+    subtitle = format_date_range(start, end_exclusive)
+    if subtitle_suffix:
+        subtitle = f"{subtitle} · {subtitle_suffix}"
     body = [
-        f'<text x="32" y="52" class="title" fill="{TEXT}">每日 scrobble 數</text>',
-        f'<text x="32" y="80" class="subtitle">{format_date_range(start, end_exclusive)} · 前 365 天</text>',
+        f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
+        f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
     ]
 
     for tick in range(0, 6):
@@ -344,28 +422,48 @@ def render_daily_line_chart(
             'stroke-linejoin="round" stroke-linecap="round"/>'
         )
 
-    for offset in [0, 91, 182, 273, 364]:
+    for offset in line_chart_label_offsets(days, max_labels=max_labels):
         day = start + timedelta(days=offset)
         if day >= end_exclusive:
             continue
-        x = left + (plot_width * offset / 364)
+        x = left + (plot_width * offset / max(1, days - 1))
         body.append(f'<text x="{x:.1f}" y="{height - 44}" text-anchor="middle" class="small">{day.strftime("%m-%d")}</text>')
 
-    body.append(f'<text x="32" y="{height - 18}" class="small">每個點代表一個本地日的播放次數</text>')
+    if footer is None:
+        footer = "每個點代表一個本地日的播放次數"
+    body.append(f'<text x="32" y="{height - 18}" class="small">{esc(footer)}</text>')
     write_svg(path, width, height, body)
+
+
+def render_daily_line_chart(
+    path: Path,
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    today: date,
+) -> None:
+    start = today - timedelta(days=365)
+    render_daily_line_chart_for_period(
+        path=path,
+        records=records,
+        timezone=timezone,
+        start=start,
+        end_exclusive=today,
+        subtitle_suffix="前 365 天",
+        max_labels=5,
+    )
 
 
 def heat_color(value: int, max_value: int) -> str:
     if value <= 0:
-        return "#ebedf0"
+        return HEAT_COLORS[0]
     ratio = value / max(1, max_value)
     if ratio < 0.25:
-        return "#fecaca"
+        return HEAT_COLORS[1]
     if ratio < 0.5:
-        return "#f87171"
+        return HEAT_COLORS[2]
     if ratio < 0.75:
-        return "#ef4444"
-    return "#991b1b"
+        return HEAT_COLORS[3]
+    return HEAT_COLORS[4]
 
 
 def render_calendar_heatmap(
@@ -428,9 +526,9 @@ def render_calendar_heatmap(
     legend_x = width - 220
     legend_y = top + grid_height + legend_gap
     body.append(f'<text x="{legend_x}" y="{legend_y + 11}" class="small">Less</text>')
-    for index, sample in enumerate([0, 1, max(1, max_value // 4), max(1, max_value // 2), max_value]):
+    for index, color in enumerate(HEAT_COLORS):
         x = legend_x + 42 + index * (cell + gap)
-        body.append(f'<rect x="{x}" y="{legend_y}" width="{cell}" height="{cell}" rx="3" fill="{heat_color(sample, max_value)}"/>')
+        body.append(f'<rect x="{x}" y="{legend_y}" width="{cell}" height="{cell}" rx="3" fill="{color}"/>')
     body.append(f'<text x="{legend_x + 142}" y="{legend_y + 11}" class="small">More</text>')
 
     write_svg(path, width, height, body)
@@ -636,41 +734,24 @@ def main() -> int:
         "charts": [],
     }
 
-    for entity, label in ENTITY_LABELS.items():
+    for entity in ENTITY_LABELS:
         for days in WINDOWS:
             start = today - timedelta(days=days)
             end_exclusive = today
-            items, total_scrobbles, ranked_scrobbles = aggregate_top(
+            filename = f"top-{entity}-{slug_window(days)}.svg"
+            [chart] = render_top_charts_for_period(
                 records=records,
-                entity=entity,
                 timezone=timezone,
+                output_dir=charts_dir,
                 start=start,
                 end_exclusive=end_exclusive,
-                limit=TOP_LIMITS[days],
+                title_prefix=window_label(days),
+                top_limit=top_limit_for_days(days),
+                filenames={entity: filename},
+                entities=[entity],
             )
-            filename = f"top-{entity}-{slug_window(days)}.svg"
-            path = charts_dir / filename
-            render_bar_chart(
-                path=path,
-                title=f"{window_label(days)} Top {label}",
-                subtitle=format_date_range(start, end_exclusive),
-                items=items,
-                total_scrobbles=total_scrobbles,
-                ranked_scrobbles=ranked_scrobbles,
-                accent=ENTITY_COLORS[entity],
-                empty_message="沒有可用專輯資料" if entity == "albums" else "目前沒有足夠資料",
-            )
-            manifest["charts"].append(
-                {
-                    "path": str(path).replace("\\", "/"),
-                    "type": "bar",
-                    "entity": entity,
-                    "window_days": days,
-                    "items": len(items),
-                    "total_scrobbles": total_scrobbles,
-                    "ranked_scrobbles": ranked_scrobbles,
-                }
-            )
+            chart["window_days"] = days
+            manifest["charts"].append(chart)
 
     render_daily_line_chart(charts_dir / "daily-scrobbles-365d.svg", records, timezone, today)
     render_calendar_heatmap(charts_dir / "calendar-heatmap-365d.svg", records, timezone, today)
