@@ -11,64 +11,64 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 79 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="720" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. QWER</text>
-<rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed" opacity="1.00"/>
+<rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed"/>
 <text x="914.0" y="129" class="label" font-weight="650">31</text>
 <text x="32" y="159" class="label"> 2. EP229</text>
-<rect x="360" y="145" width="157.9" height="18" rx="4" fill="#7c3aed" opacity="0.98"/>
+<rect x="360" y="145" width="157.9" height="18" rx="4" fill="#7c3aed"/>
 <text x="527.9" y="159" class="label" font-weight="650">9</text>
 <text x="32" y="189" class="label"> 3. MUSINSA TV</text>
-<rect x="360" y="175" width="140.4" height="18" rx="4" fill="#7c3aed" opacity="0.96"/>
+<rect x="360" y="175" width="140.4" height="18" rx="4" fill="#7c3aed"/>
 <text x="510.4" y="189" class="label" font-weight="650">8</text>
 <text x="32" y="219" class="label"> 4. QWER, 김계란❤︎쵸단 열애로 해체 위기?</text>
-<rect x="360" y="205" width="105.3" height="18" rx="4" fill="#7c3aed" opacity="0.95"/>
+<rect x="360" y="205" width="105.3" height="18" rx="4" fill="#7c3aed"/>
 <text x="475.3" y="219" class="label" font-weight="650">6</text>
 <text x="32" y="249" class="label"> 5. 南西肯恩</text>
-<rect x="360" y="235" width="70.2" height="18" rx="4" fill="#7c3aed" opacity="0.93"/>
+<rect x="360" y="235" width="70.2" height="18" rx="4" fill="#7c3aed"/>
 <text x="440.2" y="249" class="label" font-weight="650">4</text>
 <text x="32" y="279" class="label"> 6. (Slap) QWER</text>
-<rect x="360" y="265" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.91"/>
+<rect x="360" y="265" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="279" class="label" font-weight="650">2</text>
 <text x="32" y="309" class="label"> 7. EA SPORTS FC 온라인</text>
-<rect x="360" y="295" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.89"/>
+<rect x="360" y="295" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="309" class="label" font-weight="650">2</text>
 <text x="32" y="339" class="label"> 8. Latency</text>
-<rect x="360" y="325" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.87"/>
+<rect x="360" y="325" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="339" class="label" font-weight="650">2</text>
 <text x="32" y="369" class="label"> 9. QWER 고민중독 2025 1ST. Fan Concert 공연실황중 Live</text>
-<rect x="360" y="355" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.86"/>
+<rect x="360" y="355" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="369" class="label" font-weight="650">2</text>
 <text x="32" y="399" class="label">10. Sabrina 胡恂舞</text>
-<rect x="360" y="385" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.84"/>
+<rect x="360" y="385" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="399" class="label" font-weight="650">2</text>
 <text x="32" y="429" class="label">11. 公館青少年 GGteens</text>
-<rect x="360" y="415" width="35.1" height="18" rx="4" fill="#7c3aed" opacity="0.82"/>
+<rect x="360" y="415" width="35.1" height="18" rx="4" fill="#7c3aed"/>
 <text x="405.1" y="429" class="label" font-weight="650">2</text>
 <text x="32" y="459" class="label">12. Apink</text>
-<rect x="360" y="445" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.80"/>
+<rect x="360" y="445" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="459" class="label" font-weight="650">1</text>
 <text x="32" y="489" class="label">13. DAY6</text>
-<rect x="360" y="475" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.78"/>
+<rect x="360" y="475" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="489" class="label" font-weight="650">1</text>
 <text x="32" y="519" class="label">14. KiiiKiii</text>
-<rect x="360" y="505" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.77"/>
+<rect x="360" y="505" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="519" class="label" font-weight="650">1</text>
 <text x="32" y="549" class="label">15. 「鞭屍嘲諷」賽後爆噴？球球：跟 Demon1 打都沒這麼生氣</text>
-<rect x="360" y="535" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.75"/>
+<rect x="360" y="535" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="549" class="label" font-weight="650">1</text>
 <text x="32" y="579" class="label">16. 吾橋有水 FloodingBridge</text>
-<rect x="360" y="565" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.73"/>
+<rect x="360" y="565" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="579" class="label" font-weight="650">1</text>
 <text x="32" y="609" class="label">17. 哈耿</text>
-<rect x="360" y="595" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.71"/>
+<rect x="360" y="595" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="609" class="label" font-weight="650">1</text>
 <text x="32" y="639" class="label">18. 森纳映画</text>
-<rect x="360" y="625" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.69"/>
+<rect x="360" y="625" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="639" class="label" font-weight="650">1</text>
 <text x="32" y="669" class="label">19. 美秀集團</text>
-<rect x="360" y="655" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.68"/>
+<rect x="360" y="655" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="669" class="label" font-weight="650">1</text>
 <text x="32" y="699" class="label">20. 리그 오브 레전드</text>
-<rect x="360" y="685" width="17.5" height="18" rx="4" fill="#7c3aed" opacity="0.66"/>
+<rect x="360" y="685" width="17.5" height="18" rx="4" fill="#7c3aed"/>
 <text x="387.5" y="699" class="label" font-weight="650">1</text>
 <text x="32" y="748" class="small">Top 20 · 橫向長條越長代表播放次數越多</text>
 </svg>

@@ -271,13 +271,12 @@ def render_bar_chart(
     for index, (label, count) in enumerate(items, start=1):
         y = top + (index - 1) * row_height
         bar_width = 0 if max_value == 0 else round((count / max_value) * chart_width, 1)
-        opacity = max(0.38, 1 - (index - 1) * 0.018)
         body.extend(
             [
                 f'<text x="32" y="{y + 17}" class="label">{esc(str(index).rjust(2))}. '
                 f"{esc(truncate(label, 42))}</text>",
                 f'<rect x="{left}" y="{y + 3}" width="{bar_width}" height="18" rx="4" '
-                f'fill="{accent}" opacity="{opacity:.2f}"/>',
+                f'fill="{accent}"/>',
                 f'<text x="{left + bar_width + 10}" y="{y + 17}" class="label" '
                 f'font-weight="650">{count}</text>',
             ]

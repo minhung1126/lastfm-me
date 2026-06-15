@@ -11,34 +11,34 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="32" y="80" class="subtitle">2026-06-15 · 79 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="420" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. [스타시드: 아스니아 트리거 X QWER] Shine All Night (…</text>
-<rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626" opacity="1.00"/>
+<rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
 <text x="914.0" y="129" class="label" font-weight="650">4</text>
 <text x="32" y="159" class="label"> 2. Discord - QWER</text>
-<rect x="360" y="145" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.98"/>
+<rect x="360" y="145" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="159" class="label" font-weight="650">2</text>
 <text x="32" y="189" class="label"> 3. Harmony of stars - QWER</text>
-<rect x="360" y="175" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.96"/>
+<rect x="360" y="175" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="189" class="label" font-weight="650">2</text>
 <text x="32" y="219" class="label"> 4. Make Our Highlight - QWER</text>
-<rect x="360" y="205" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.95"/>
+<rect x="360" y="205" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="219" class="label" font-weight="650">2</text>
 <text x="32" y="249" class="label"> 5. Manito - QWER</text>
-<rect x="360" y="235" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.93"/>
+<rect x="360" y="235" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="249" class="label" font-weight="650">2</text>
 <text x="32" y="279" class="label"> 6. Our Voyage - QWER</text>
-<rect x="360" y="265" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.91"/>
+<rect x="360" y="265" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="279" class="label" font-weight="650">2</text>
 <text x="32" y="309" class="label"> 7. Pioneer - QWER</text>
-<rect x="360" y="295" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.89"/>
+<rect x="360" y="295" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="309" class="label" font-weight="650">2</text>
 <text x="32" y="339" class="label"> 8. QWER – ‘Halftime’ MV | FC온라인 [최애의 OST] -…</text>
-<rect x="360" y="325" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.87"/>
+<rect x="360" y="325" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="339" class="label" font-weight="650">2</text>
 <text x="32" y="369" class="label"> 9. 이시연 (Lee Siyeon) - QWER, 김계란❤︎쵸단 열애로 해체 위…</text>
-<rect x="360" y="355" width="272.0" height="18" rx="4" fill="#dc2626" opacity="0.86"/>
+<rect x="360" y="355" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="369" class="label" font-weight="650">2</text>
 <text x="32" y="399" class="label">10. (CN SUB) ㄴr는 가끔... 눈물을 흘린ㄷr...☆★ (과거로 간 Q…</text>
-<rect x="360" y="385" width="136.0" height="18" rx="4" fill="#dc2626" opacity="0.84"/>
+<rect x="360" y="385" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="399" class="label" font-weight="650">1</text>
 <text x="32" y="448" class="small">Top 10 · 橫向長條越長代表播放次數越多</text>
 </svg>
