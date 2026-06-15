@@ -45,6 +45,8 @@ python scripts/generate_charts.py
 
 Last.fm `user.getRecentTracks` 每頁最多 200 筆，但可以翻頁。此 repo 預設單次最多抓 100 頁，約 20,000 筆。若第一次回填 400 天仍抓不完，調高 `LASTFM_FETCH_MAX_PAGES` 或手動 workflow 的 `max_pages`。
 
+每日自動更新會從現有最新 scrobble 往前重抓 72 小時作為冗餘；同一筆 scrobble 需合併 metadata，不要用空 album 或空圖片覆蓋既有補齊資料。
+
 `user.getRecentTracks` 可能不含 album。`scripts/fetch_lastfm.py` 預設會用 `track.getInfo` 補查缺失專輯，並用 `album_source` 標記來源。
 
 統計時間窗使用 `LASTFM_TIMEZONE`，預設 `Asia/Taipei`。所有排行榜排除今天，只看完整本地日。

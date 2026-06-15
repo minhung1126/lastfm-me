@@ -34,6 +34,7 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 
 - `LASTFM_ENRICH_MISSING_ALBUMS`：recent tracks 沒有 album 時，是否用 `track.getInfo` 補查；預設 `true`。
 - `LASTFM_ALBUM_ENRICH_MAX`：每次最多補查幾首缺 album 的歌曲；預設 `200`。
+- `LASTFM_FETCH_OVERLAP_HOURS`：每次從現有最新 scrobble 往前重抓幾小時；預設 `72`，也就是 3 天。
 
 ## 本地執行
 
@@ -71,7 +72,7 @@ python scripts/generate_charts.py
 
 ## 去重與回填
 
-每次抓取會從現有最新 scrobble 往前重疊 12 小時重新抓一次，避免 workflow 剛好失敗或 Last.fm 延遲時漏資料。寫入前會用 `id` 去重並排序。
+每次抓取會從現有最新 scrobble 往前重疊 72 小時重新抓一次，避免 workflow 剛好失敗、連續中斷或 Last.fm 延遲時漏資料。寫入前會用 `id` 去重並排序；遇到同一筆 scrobble 時會合併資料，避免新抓回來的空 album metadata 覆蓋已補齊的欄位。
 
 第一次執行預設回填 400 天，足以支援前 365 天圖表。若你的 400 天 scrobble 超過 `LASTFM_FETCH_MAX_PAGES * 200`，請手動提高 `max_pages` 再跑一次。
 

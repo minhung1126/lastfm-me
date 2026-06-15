@@ -22,7 +22,7 @@ DEFAULT_DATA_PATH = Path("data/scrobbles.jsonl")
 DEFAULT_BACKFILL_DAYS = 400
 DEFAULT_LIMIT = 200
 DEFAULT_MAX_PAGES = 100
-DEFAULT_OVERLAP_HOURS = 12
+DEFAULT_OVERLAP_HOURS = 72
 DEFAULT_SLEEP_SECONDS = 0.25
 DEFAULT_ALBUM_ENRICH_MAX = 200
 
@@ -106,6 +106,53 @@ def image_items(value: Any) -> list[dict[str, str]]:
                 }
             )
     return items
+
+
+def is_blank(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    if isinstance(value, list):
+        return len(value) == 0
+    if isinstance(value, dict):
+        return len(value) == 0
+    return False
+
+
+def has_image_url(value: Any) -> bool:
+    for image in as_list(value):
+        if isinstance(image, dict) and str(image.get("url") or "").strip():
+            return True
+    return False
+
+
+def merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    """Merge a refetched scrobble without dropping enriched metadata."""
+    merged = dict(existing)
+
+    for key, value in incoming.items():
+        if key == "image":
+            if has_image_url(value) or not has_image_url(merged.get(key)):
+                merged[key] = value
+            continue
+
+        if key == "album_source":
+            if not is_blank(incoming.get("album")) and not is_blank(value):
+                merged[key] = value
+            elif is_blank(merged.get(key)) and not is_blank(value):
+                merged[key] = value
+            continue
+
+        if key == "loved":
+            merged[key] = value
+            continue
+
+        if not is_blank(value) or is_blank(merged.get(key)):
+            merged[key] = value
+
+    merged["id"] = stable_id(merged)
+    return merged
 
 
 def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
@@ -360,10 +407,13 @@ def enrich_missing_albums(
     updated = 0
     skipped_by_limit = 0
 
-    for record in records:
-        if record.get("album"):
-            continue
+    missing_records = sorted(
+        (record for record in records if not record.get("album")),
+        key=lambda item: int(item.get("uts") or 0),
+        reverse=True,
+    )
 
+    for record in missing_records:
         artist = str(record.get("artist") or "").strip()
         track = str(record.get("track") or "").strip()
         if not artist or not track:
@@ -423,7 +473,7 @@ def parse_args() -> argparse.Namespace:
         "--overlap-hours",
         type=int,
         default=env_int("LASTFM_FETCH_OVERLAP_HOURS", DEFAULT_OVERLAP_HOURS),
-        help="Refetch this overlap after the newest stored scrobble. Defaults to 12.",
+        help="Refetch this overlap after the newest stored scrobble. Defaults to 72.",
     )
     parser.add_argument(
         "--sleep-seconds",
@@ -491,7 +541,9 @@ def main() -> int:
         record_id = str(record["id"])
         if record_id not in existing_by_id:
             added += 1
-        existing_by_id[record_id] = record
+            existing_by_id[record_id] = record
+        else:
+            existing_by_id[record_id] = merge_record(existing_by_id[record_id], record)
 
     merged = list(existing_by_id.values())
     if args.enrich_missing_albums:

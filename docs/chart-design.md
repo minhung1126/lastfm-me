@@ -26,7 +26,7 @@ Top N 設計：
 - 前 30 天：Top 20。
 - 前 90 天、前 365 天：Top 25 / Top 30。
 
-歌曲以 `track - artist` 聚合，專輯以 `album - artist` 聚合，歌手以 `artist` 聚合。沒有 album 欄位的 scrobble 不會進入專輯榜，避免出現大量沒有意義的未知專輯。
+歌曲以 `track - artist` 聚合，專輯以 `album - artist` 聚合，歌手以 `artist` 聚合。沒有 album 欄位的 scrobble 不會進入專輯榜，避免出現大量沒有意義的未知專輯。專輯榜會在副標示出可排名播放數與總播放數，方便分辨「沒有播放」和「有播放但沒有可用專輯資料」。
 
 如果 recent tracks 沒有 album，抓取程式會嘗試用 Last.fm `track.getInfo` 補查。補查成功的專輯適合做趨勢統計，但它代表 Last.fm 對該曲目的 canonical metadata，不一定能分辨單曲、EP、專輯版、精選輯等不同來源。
 

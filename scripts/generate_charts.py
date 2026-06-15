@@ -148,10 +148,11 @@ def aggregate_top(
     start: date,
     end_exclusive: date,
     limit: int,
-) -> tuple[list[tuple[str, int]], int]:
+) -> tuple[list[tuple[str, int]], int, int]:
     counts: Counter[str] = Counter()
     labels: dict[str, str] = {}
     total = 0
+    ranked_total = 0
 
     for record in records:
         played_on = local_date(record, timezone)
@@ -161,6 +162,7 @@ def aggregate_top(
         key_label = entity_key(record, entity)
         if key_label is None:
             continue
+        ranked_total += 1
         key, label = key_label
         counts[key] += 1
         labels[key] = label
@@ -169,7 +171,7 @@ def aggregate_top(
         ((labels[key], count) for key, count in counts.items()),
         key=lambda item: (-item[1], item[0].casefold()),
     )
-    return items[:limit], total
+    return items[:limit], total, ranked_total
 
 
 def svg_root(width: int, height: int, body: list[str]) -> str:
@@ -197,7 +199,12 @@ def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
     path.write_text(svg_root(width, height, body), encoding="utf-8", newline="\n")
 
 
-def render_empty_chart(path: Path, title: str, subtitle: str) -> None:
+def render_empty_chart(
+    path: Path,
+    title: str,
+    subtitle: str,
+    message: str = "目前沒有足夠資料",
+) -> None:
     width = 1000
     height = 260
     body = [
@@ -205,9 +212,15 @@ def render_empty_chart(path: Path, title: str, subtitle: str) -> None:
         f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
         f'<rect x="32" y="112" width="{width - 64}" height="96" rx="8" fill="#f8fafc" stroke="{GRID}"/>',
         f'<text x="{width / 2}" y="165" text-anchor="middle" class="label" fill="{MUTED}">'
-        "目前沒有足夠資料</text>",
+        f"{esc(message)}</text>",
     ]
     write_svg(path, width, height, body)
+
+
+def scrobble_summary(total_scrobbles: int, ranked_scrobbles: int) -> str:
+    if total_scrobbles == ranked_scrobbles:
+        return f"{total_scrobbles} scrobbles"
+    return f"可排名 {ranked_scrobbles} / 總播放 {total_scrobbles} scrobbles"
 
 
 def render_bar_chart(
@@ -216,10 +229,14 @@ def render_bar_chart(
     subtitle: str,
     items: list[tuple[str, int]],
     total_scrobbles: int,
+    ranked_scrobbles: int,
     accent: str,
+    empty_message: str = "目前沒有足夠資料",
 ) -> None:
+    summary = scrobble_summary(total_scrobbles, ranked_scrobbles)
     if not items:
-        render_empty_chart(path, title, f"{subtitle} · 0 scrobbles")
+        message = empty_message if total_scrobbles and not ranked_scrobbles else "目前沒有足夠資料"
+        render_empty_chart(path, title, f"{subtitle} · {summary}", message)
         return
 
     width = 1000
@@ -234,7 +251,7 @@ def render_bar_chart(
 
     body = [
         f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
-        f'<text x="32" y="80" class="subtitle">{esc(subtitle)} · {total_scrobbles} scrobbles</text>',
+        f'<text x="32" y="80" class="subtitle">{esc(subtitle)} · {esc(summary)}</text>',
         f'<line x1="{left}" y1="{top - 18}" x2="{left}" y2="{height - bottom + 8}" stroke="{GRID}"/>',
     ]
 
@@ -623,7 +640,7 @@ def main() -> int:
         for days in WINDOWS:
             start = today - timedelta(days=days)
             end_exclusive = today
-            items, total_scrobbles = aggregate_top(
+            items, total_scrobbles, ranked_scrobbles = aggregate_top(
                 records=records,
                 entity=entity,
                 timezone=timezone,
@@ -639,7 +656,9 @@ def main() -> int:
                 subtitle=format_date_range(start, end_exclusive),
                 items=items,
                 total_scrobbles=total_scrobbles,
+                ranked_scrobbles=ranked_scrobbles,
                 accent=ENTITY_COLORS[entity],
+                empty_message="沒有可用專輯資料" if entity == "albums" else "目前沒有足夠資料",
             )
             manifest["charts"].append(
                 {
@@ -649,6 +668,7 @@ def main() -> int:
                     "window_days": days,
                     "items": len(items),
                     "total_scrobbles": total_scrobbles,
+                    "ranked_scrobbles": ranked_scrobbles,
                 }
             )
 
