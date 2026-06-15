@@ -111,6 +111,7 @@ python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026
 - `artist`、`album`、`track`：顯示名稱。
 - `artist_mbid`、`album_mbid`、`track_mbid`：Last.fm 回傳的 MusicBrainz ID，可能為空。
 - `album_source`：`recenttracks` 代表 Last.fm recent tracks 原本就有 album；`track.getInfo` 代表由補查 metadata 得到。
+- `album_lookup_status`、`album_lookup_error`：缺專輯補查的持久化狀態；`track_not_found` 代表 Last.fm `track.getInfo` 回傳 API error 6，之後會略過同一首歌，避免重複嘗試。
 - `url`：Last.fm track URL。
 - `loved`：是否 loved。
 - `image`：Last.fm 回傳的圖片 URL 陣列，可能為空。
@@ -122,6 +123,8 @@ python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026
 第一次執行預設回填 400 天，足以支援前 365 天圖表。若你的 400 天 scrobble 超過 `LASTFM_FETCH_MAX_PAGES * 200`，請手動提高 `max_pages` 再跑一次。
 
 Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；如果播放器或 scrobbler 沒送 album，這個欄位可能是空的。此 repo 預設會再呼叫 `track.getInfo`，用 artist/track 或 track MBID 補查專輯名稱。這是 Last.fm 的曲目 metadata，不一定等於當次播放來源的精確專輯版本。
+
+如果 `track.getInfo` 明確回傳 API error 6（Track not found），抓取程式會在該筆資料寫入 `album_lookup_status: "track_not_found"`，後續執行不再反覆補查；若之後 recent tracks 本身帶回 album，這個失敗標記會自動清除。
 
 ## 依賴
 

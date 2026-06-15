@@ -25,6 +25,16 @@ DEFAULT_MAX_PAGES = 100
 DEFAULT_OVERLAP_HOURS = 72
 DEFAULT_SLEEP_SECONDS = 0.25
 DEFAULT_ALBUM_ENRICH_MAX = 200
+LASTFM_TRACK_NOT_FOUND_ERROR_CODE = "6"
+ALBUM_LOOKUP_NOT_FOUND_STATUS = "track_not_found"
+ALBUM_LOOKUP_FAILURE_FIELDS = ("album_lookup_status", "album_lookup_error")
+
+
+class LastfmApiError(RuntimeError):
+    def __init__(self, code: Any, message: Any) -> None:
+        self.code = str(code or "").strip()
+        self.message = str(message or "").strip()
+        super().__init__(f"Last.fm API error {self.code}: {self.message}")
 
 
 def env_int(name: str, default: int) -> int:
@@ -127,6 +137,11 @@ def has_image_url(value: Any) -> bool:
     return False
 
 
+def clear_album_lookup_failure(record: dict[str, Any]) -> None:
+    for key in ALBUM_LOOKUP_FAILURE_FIELDS:
+        record.pop(key, None)
+
+
 def merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
     """Merge a refetched scrobble without dropping enriched metadata."""
     merged = dict(existing)
@@ -150,6 +165,9 @@ def merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str
 
         if not is_blank(value) or is_blank(merged.get(key)):
             merged[key] = value
+
+    if not is_blank(merged.get("album")):
+        clear_album_lookup_failure(merged)
 
     merged["id"] = stable_id(merged)
     return merged
@@ -251,10 +269,15 @@ def request_json(params: dict[str, Any], retries: int = 3) -> dict[str, Any]:
                 payload = response.read().decode("utf-8")
             data = json.loads(payload)
             if isinstance(data, dict) and "error" in data:
-                raise RuntimeError(
-                    f"Last.fm API error {data.get('error')}: {data.get('message')}"
-                )
+                raise LastfmApiError(data.get("error"), data.get("message"))
             return data
+        except LastfmApiError as exc:
+            last_error = exc
+            if exc.code == LASTFM_TRACK_NOT_FOUND_ERROR_CODE:
+                raise
+            if attempt == retries:
+                break
+            time.sleep(2**attempt)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
             last_error = exc
             if attempt == retries:
@@ -348,11 +371,24 @@ def album_info_from_track_info(data: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def fetch_track_album_info(api_key: str, record: dict[str, Any]) -> dict[str, Any] | None:
+def album_lookup_not_found_failure(exc: LastfmApiError) -> dict[str, str]:
+    return {
+        "album_lookup_status": ALBUM_LOOKUP_NOT_FOUND_STATUS,
+        "album_lookup_error": str(exc),
+    }
+
+
+def fetch_track_album_info(
+    api_key: str,
+    record: dict[str, Any],
+) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
     attempts: list[dict[str, Any]] = []
     track_mbid = str(record.get("track_mbid") or "").strip()
     artist = str(record.get("artist") or "").strip()
     track = str(record.get("track") or "").strip()
+    not_found_error: LastfmApiError | None = None
+    had_successful_response = False
+    had_other_error = False
 
     if track_mbid:
         attempts.append(
@@ -379,18 +415,33 @@ def fetch_track_album_info(api_key: str, record: dict[str, Any]) -> dict[str, An
     for params in attempts:
         try:
             data = request_json(params)
+        except LastfmApiError as exc:
+            print(
+                f"Album lookup failed for {artist!r} - {track!r}: {exc}",
+                file=sys.stderr,
+            )
+            if exc.code == LASTFM_TRACK_NOT_FOUND_ERROR_CODE:
+                not_found_error = exc
+            else:
+                had_other_error = True
+            continue
         except RuntimeError as exc:
             print(
                 f"Album lookup failed for {artist!r} - {track!r}: {exc}",
                 file=sys.stderr,
             )
+            had_other_error = True
             continue
 
+        had_successful_response = True
         album_info = album_info_from_track_info(data)
         if album_info is not None:
-            return album_info
+            return album_info, None
 
-    return None
+    if not_found_error is not None and not had_successful_response and not had_other_error:
+        return None, album_lookup_not_found_failure(not_found_error)
+
+    return None, None
 
 
 def enrich_missing_albums(
@@ -402,10 +453,11 @@ def enrich_missing_albums(
     if max_lookups <= 0:
         return 0
 
-    cache: dict[str, dict[str, Any] | None] = {}
+    cache: dict[str, tuple[dict[str, Any] | None, dict[str, str] | None]] = {}
     lookups = 0
     updated = 0
     skipped_by_limit = 0
+    skipped_by_status = 0
 
     missing_records = sorted(
         (record for record in records if not record.get("album")),
@@ -414,6 +466,10 @@ def enrich_missing_albums(
     )
 
     for record in missing_records:
+        if record.get("album_lookup_status") == ALBUM_LOOKUP_NOT_FOUND_STATUS:
+            skipped_by_status += 1
+            continue
+
         artist = str(record.get("artist") or "").strip()
         track = str(record.get("track") or "").strip()
         if not artist or not track:
@@ -431,10 +487,15 @@ def enrich_missing_albums(
             if sleep_seconds > 0:
                 time.sleep(sleep_seconds)
 
-        album_info = cache[cache_key]
+        album_info, album_lookup_failure = cache[cache_key]
+        if album_lookup_failure is not None:
+            record.update(album_lookup_failure)
+            continue
+
         if album_info is None:
             continue
 
+        clear_album_lookup_failure(record)
         record["album"] = album_info["album"]
         record["album_mbid"] = album_info["album_mbid"]
         record["album_source"] = "track.getInfo"
@@ -446,6 +507,11 @@ def enrich_missing_albums(
         f"Album enrichment updated {updated} records "
         f"with {lookups} lookups"
         + (f"; {skipped_by_limit} records skipped by limit" if skipped_by_limit else "")
+        + (
+            f"; {skipped_by_status} records skipped by previous track-not-found markers"
+            if skipped_by_status
+            else ""
+        )
     )
     return updated
 
