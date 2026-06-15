@@ -286,11 +286,11 @@ def render_daily_line_chart(
     values = [counts[day] for day in dates]
 
     width = 1000
-    height = 360
+    height = 390
     left = 64
     right = 32
     top = 92
-    bottom = 62
+    bottom = 86
     plot_width = width - left - right
     plot_height = height - top - bottom
     max_value = max(values) if values else 0
@@ -332,7 +332,7 @@ def render_daily_line_chart(
         if day >= end_exclusive:
             continue
         x = left + (plot_width * offset / 364)
-        body.append(f'<text x="{x:.1f}" y="{height - 30}" text-anchor="middle" class="small">{day.strftime("%m-%d")}</text>')
+        body.append(f'<text x="{x:.1f}" y="{height - 44}" text-anchor="middle" class="small">{day.strftime("%m-%d")}</text>')
 
     body.append(f'<text x="32" y="{height - 18}" class="small">每個點代表一個本地日的播放次數</text>')
     write_svg(path, width, height, body)
@@ -370,9 +370,12 @@ def render_calendar_heatmap(
     cell = 13
     gap = 4
     left = 64
-    top = 86
+    top = 126
     width = left + columns * (cell + gap) + 42
-    height = 236
+    grid_height = 7 * cell + 6 * gap
+    legend_gap = 30
+    legend_height = 20
+    height = top + grid_height + legend_gap + legend_height + 32
 
     body = [
         f'<text x="32" y="52" class="title" fill="{TEXT}">年度聽歌熱度</text>',
@@ -402,11 +405,11 @@ def render_calendar_heatmap(
             if month_key not in month_seen:
                 month_seen.add(month_key)
                 body.append(
-                    f'<text x="{x}" y="{top - 12}" class="small">{day.strftime("%b")}</text>'
+                    f'<text x="{x}" y="{top - 18}" class="small">{day.strftime("%b")}</text>'
                 )
 
     legend_x = width - 220
-    legend_y = height - 40
+    legend_y = top + grid_height + legend_gap
     body.append(f'<text x="{legend_x}" y="{legend_y + 11}" class="small">Less</text>')
     for index, sample in enumerate([0, 1, max(1, max_value // 4), max(1, max_value // 2), max_value]):
         x = legend_x + 42 + index * (cell + gap)
@@ -467,7 +470,7 @@ def render_artist_trend(
     left = 64
     right = 248
     top = 92
-    bottom = 72
+    bottom = 88
     plot_width = width - left - right
     plot_height = height - top - bottom
 
@@ -508,7 +511,7 @@ def render_artist_trend(
         if index % 3 != 0 and index != len(bins) - 1:
             continue
         x = left + (plot_width * index / max(1, len(bins) - 1))
-        body.append(f'<text x="{x:.1f}" y="{height - 34}" text-anchor="middle" class="small">{bin_start.strftime("%m-%d")}</text>')
+        body.append(f'<text x="{x:.1f}" y="{height - 48}" text-anchor="middle" class="small">{bin_start.strftime("%m-%d")}</text>')
 
     body.append(f'<text x="32" y="{height - 18}" class="small">線越高代表該週播放該歌手越多</text>')
     write_svg(path, width, height, body)
