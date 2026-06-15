@@ -56,7 +56,11 @@ def as_list(value: Any) -> list[Any]:
 
 def text_field(value: Any) -> str:
     if isinstance(value, dict):
-        return str(value.get("#text") or "").strip()
+        for key in ("#text", "name", "title"):
+            text = str(value.get(key) or "").strip()
+            if text:
+                return text
+        return ""
     if value is None:
         return ""
     return str(value).strip()
@@ -207,6 +211,8 @@ def fetch_recent_tracks(
     records: list[dict[str, Any]] = []
     page = 1
     total_pages = 1
+    raw_count = 0
+    skipped_count = 0
 
     while page <= min(total_pages, max_pages):
         params = {
@@ -228,13 +234,22 @@ def fetch_recent_tracks(
         except ValueError:
             total_pages = 1
 
-        for raw_track in as_list(recent.get("track")):
+        page_tracks = as_list(recent.get("track"))
+        raw_count += len(page_tracks)
+        for raw_track in page_tracks:
             if isinstance(raw_track, dict):
                 record = normalize_track(raw_track)
                 if record is not None:
                     records.append(record)
+                else:
+                    skipped_count += 1
+            else:
+                skipped_count += 1
 
-        print(f"Fetched page {page}/{total_pages} ({len(records)} records so far)")
+        print(
+            f"Fetched page {page}/{total_pages} "
+            f"({len(records)} kept, {skipped_count} skipped, {raw_count} raw)"
+        )
         page += 1
         if page <= min(total_pages, max_pages):
             time.sleep(sleep_seconds)
