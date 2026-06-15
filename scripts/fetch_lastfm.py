@@ -24,6 +24,7 @@ DEFAULT_LIMIT = 200
 DEFAULT_MAX_PAGES = 100
 DEFAULT_OVERLAP_HOURS = 12
 DEFAULT_SLEEP_SECONDS = 0.25
+DEFAULT_ALBUM_ENRICH_MAX = 200
 
 
 def env_int(name: str, default: int) -> int:
@@ -44,6 +45,18 @@ def env_float(name: str, default: float) -> float:
         return float(value)
     except ValueError as exc:
         raise SystemExit(f"{name} must be a number, got {value!r}") from exc
+
+
+def env_bool(name: str, default: bool) -> bool:
+    value = os.environ.get(name)
+    if value is None or value == "":
+        return default
+    normalized = value.strip().casefold()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise SystemExit(f"{name} must be a boolean-like value, got {value!r}")
 
 
 def as_list(value: Any) -> list[Any]:
@@ -76,11 +89,23 @@ def stable_id(record: dict[str, Any]) -> str:
     parts = [
         str(record.get("uts", "")),
         str(record.get("artist", "")).casefold(),
-        str(record.get("album", "")).casefold(),
         str(record.get("track", "")).casefold(),
     ]
     digest = hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()
     return digest[:20]
+
+
+def image_items(value: Any) -> list[dict[str, str]]:
+    items = []
+    for image in as_list(value):
+        if isinstance(image, dict):
+            items.append(
+                {
+                    "size": str(image.get("size") or ""),
+                    "url": str(image.get("#text") or ""),
+                }
+            )
+    return items
 
 
 def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
@@ -99,15 +124,6 @@ def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
 
     artist_raw = track.get("artist")
     album_raw = track.get("album")
-    image_items = []
-    for image in as_list(track.get("image")):
-        if isinstance(image, dict):
-            image_items.append(
-                {
-                    "size": str(image.get("size") or ""),
-                    "url": str(image.get("#text") or ""),
-                }
-            )
 
     record: dict[str, Any] = {
         "uts": uts,
@@ -120,9 +136,11 @@ def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
         "track_mbid": str(track.get("mbid") or "").strip(),
         "url": str(track.get("url") or "").strip(),
         "loved": str(track.get("loved") or "0") == "1",
-        "image": image_items,
+        "image": image_items(track.get("image")),
         "source": "lastfm",
     }
+    if record["album"]:
+        record["album_source"] = "recenttracks"
     record["id"] = stable_id(record)
 
     if not record["artist"] or not record["track"]:
@@ -144,8 +162,7 @@ def read_existing(path: Path) -> list[dict[str, Any]]:
                 record = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise SystemExit(f"{path}:{line_number} is not valid JSONL") from exc
-            if "id" not in record:
-                record["id"] = stable_id(record)
+            record["id"] = stable_id(record)
             records.append(record)
     return records
 
@@ -264,6 +281,125 @@ def fetch_recent_tracks(
     return records
 
 
+def album_info_from_track_info(data: dict[str, Any]) -> dict[str, Any] | None:
+    track = data.get("track") or {}
+    if not isinstance(track, dict):
+        return None
+
+    album = track.get("album") or {}
+    if not isinstance(album, dict):
+        return None
+
+    title = text_field(album)
+    if not title:
+        return None
+
+    return {
+        "album": title,
+        "album_mbid": mbid_field(album),
+        "image": image_items(album.get("image")),
+    }
+
+
+def fetch_track_album_info(api_key: str, record: dict[str, Any]) -> dict[str, Any] | None:
+    attempts: list[dict[str, Any]] = []
+    track_mbid = str(record.get("track_mbid") or "").strip()
+    artist = str(record.get("artist") or "").strip()
+    track = str(record.get("track") or "").strip()
+
+    if track_mbid:
+        attempts.append(
+            {
+                "method": "track.getInfo",
+                "api_key": api_key,
+                "format": "json",
+                "mbid": track_mbid,
+            }
+        )
+
+    if artist and track:
+        attempts.append(
+            {
+                "method": "track.getInfo",
+                "api_key": api_key,
+                "format": "json",
+                "artist": artist,
+                "track": track,
+                "autocorrect": 1,
+            }
+        )
+
+    for params in attempts:
+        try:
+            data = request_json(params)
+        except RuntimeError as exc:
+            print(
+                f"Album lookup failed for {artist!r} - {track!r}: {exc}",
+                file=sys.stderr,
+            )
+            continue
+
+        album_info = album_info_from_track_info(data)
+        if album_info is not None:
+            return album_info
+
+    return None
+
+
+def enrich_missing_albums(
+    records: list[dict[str, Any]],
+    api_key: str,
+    max_lookups: int,
+    sleep_seconds: float,
+) -> int:
+    if max_lookups <= 0:
+        return 0
+
+    cache: dict[str, dict[str, Any] | None] = {}
+    lookups = 0
+    updated = 0
+    skipped_by_limit = 0
+
+    for record in records:
+        if record.get("album"):
+            continue
+
+        artist = str(record.get("artist") or "").strip()
+        track = str(record.get("track") or "").strip()
+        if not artist or not track:
+            continue
+
+        track_mbid = str(record.get("track_mbid") or "").strip()
+        cache_key = track_mbid or f"{artist.casefold()}\x1f{track.casefold()}"
+        if cache_key not in cache:
+            if lookups >= max_lookups:
+                skipped_by_limit += 1
+                continue
+
+            cache[cache_key] = fetch_track_album_info(api_key, record)
+            lookups += 1
+            if sleep_seconds > 0:
+                time.sleep(sleep_seconds)
+
+        album_info = cache[cache_key]
+        if album_info is None:
+            continue
+
+        record["album"] = album_info["album"]
+        record["album_mbid"] = album_info["album_mbid"]
+        record["album_source"] = "track.getInfo"
+        if any(image.get("url") for image in album_info["image"]):
+            record["image"] = album_info["image"]
+        updated += 1
+
+    print(
+        f"Album enrichment updated {updated} records "
+        f"with {lookups} lookups"
+        + (f"; {skipped_by_limit} records skipped by limit" if skipped_by_limit else "")
+    )
+    return updated
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -294,6 +430,18 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=env_float("LASTFM_REQUEST_SLEEP_SECONDS", DEFAULT_SLEEP_SECONDS),
         help="Delay between API pages. Defaults to 0.25.",
+    )
+    parser.add_argument(
+        "--enrich-missing-albums",
+        action=argparse.BooleanOptionalAction,
+        default=env_bool("LASTFM_ENRICH_MISSING_ALBUMS", True),
+        help="Use track.getInfo to fill missing album names. Defaults to enabled.",
+    )
+    parser.add_argument(
+        "--album-enrich-max",
+        type=int,
+        default=env_int("LASTFM_ALBUM_ENRICH_MAX", DEFAULT_ALBUM_ENRICH_MAX),
+        help="Maximum track.getInfo album lookups per run. Defaults to 200.",
     )
     parser.add_argument(
         "--dry-run",
@@ -346,6 +494,14 @@ def main() -> int:
         existing_by_id[record_id] = record
 
     merged = list(existing_by_id.values())
+    if args.enrich_missing_albums:
+        enrich_missing_albums(
+            records=merged,
+            api_key=api_key,
+            max_lookups=args.album_enrich_max,
+            sleep_seconds=args.sleep_seconds,
+        )
+
     if args.dry_run:
         print(f"Dry run: would add {added} new records; total would be {len(merged)}.")
         return 0

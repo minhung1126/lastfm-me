@@ -30,6 +30,11 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 - `backfill_days`：第一次沒有資料時，回填幾天；預設 `400`。
 - `max_pages`：單次最多抓幾頁 Last.fm API；每頁最多 200 筆，預設 `100`，也就是約 20,000 筆。
 
+其他環境變數：
+
+- `LASTFM_ENRICH_MISSING_ALBUMS`：recent tracks 沒有 album 時，是否用 `track.getInfo` 補查；預設 `true`。
+- `LASTFM_ALBUM_ENRICH_MAX`：每次最多補查幾首缺 album 的歌曲；預設 `200`。
+
 ## 本地執行
 
 PowerShell 範例：
@@ -54,11 +59,12 @@ python scripts/generate_charts.py
 
 `data/scrobbles.jsonl` 每行是一筆 scrobble。主要欄位：
 
-- `id`：由 timestamp、artist、album、track 產生的穩定去重 ID。
+- `id`：由 timestamp、artist、track 產生的穩定去重 ID。
 - `uts`：Last.fm 回傳的 UTC Unix timestamp。
 - `played_at`：UTC ISO 時間。
 - `artist`、`album`、`track`：顯示名稱。
 - `artist_mbid`、`album_mbid`、`track_mbid`：Last.fm 回傳的 MusicBrainz ID，可能為空。
+- `album_source`：`recenttracks` 代表 Last.fm recent tracks 原本就有 album；`track.getInfo` 代表由補查 metadata 得到。
 - `url`：Last.fm track URL。
 - `loved`：是否 loved。
 - `image`：Last.fm 回傳的圖片 URL 陣列，可能為空。
@@ -68,6 +74,8 @@ python scripts/generate_charts.py
 每次抓取會從現有最新 scrobble 往前重疊 12 小時重新抓一次，避免 workflow 剛好失敗或 Last.fm 延遲時漏資料。寫入前會用 `id` 去重並排序。
 
 第一次執行預設回填 400 天，足以支援前 365 天圖表。若你的 400 天 scrobble 超過 `LASTFM_FETCH_MAX_PAGES * 200`，請手動提高 `max_pages` 再跑一次。
+
+Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；如果播放器或 scrobbler 沒送 album，這個欄位可能是空的。此 repo 預設會再呼叫 `track.getInfo`，用 artist/track 或 track MBID 補查專輯名稱。這是 Last.fm 的曲目 metadata，不一定等於當次播放來源的精確專輯版本。
 
 ## 依賴
 

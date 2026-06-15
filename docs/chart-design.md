@@ -28,6 +28,8 @@ Top N 設計：
 
 歌曲以 `track - artist` 聚合，專輯以 `album - artist` 聚合，歌手以 `artist` 聚合。沒有 album 欄位的 scrobble 不會進入專輯榜，避免出現大量沒有意義的未知專輯。
 
+如果 recent tracks 沒有 album，抓取程式會嘗試用 Last.fm `track.getInfo` 補查。補查成功的專輯適合做趨勢統計，但它代表 Last.fm 對該曲目的 canonical metadata，不一定能分辨單曲、EP、專輯版、精選輯等不同來源。
+
 ## 總覽圖
 
 `daily-scrobbles-365d.svg`：每日播放量折線圖。用來看長期聽歌密度、休息日、爆量日。
