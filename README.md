@@ -1,0 +1,60 @@
+# lastfm-me
+
+每日從 Last.fm 抓取 scrobble，累積在此 repository，並產生歌曲、專輯、歌手排行榜與總覽圖。
+
+設定方式請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
+
+<!-- LASTFM-CHARTS:START -->
+_更新時間：2026-06-15 15:37:23 (Asia/Taipei)_
+
+## 總覽
+
+![每日 scrobble 數](charts/daily-scrobbles-365d.svg)
+
+![年度聽歌熱度](charts/calendar-heatmap-365d.svg)
+
+![Top 歌手趨勢](charts/top-artists-trend-90d.svg)
+
+## Top 歌曲
+
+![昨日 Top 歌曲](charts/top-tracks-1d.svg)
+
+![前 7 天 Top 歌曲](charts/top-tracks-7d.svg)
+
+![前 14 天 Top 歌曲](charts/top-tracks-14d.svg)
+
+![前 30 天 Top 歌曲](charts/top-tracks-30d.svg)
+
+![前 90 天 Top 歌曲](charts/top-tracks-90d.svg)
+
+![前 365 天 Top 歌曲](charts/top-tracks-365d.svg)
+
+## Top 專輯
+
+![昨日 Top 專輯](charts/top-albums-1d.svg)
+
+![前 7 天 Top 專輯](charts/top-albums-7d.svg)
+
+![前 14 天 Top 專輯](charts/top-albums-14d.svg)
+
+![前 30 天 Top 專輯](charts/top-albums-30d.svg)
+
+![前 90 天 Top 專輯](charts/top-albums-90d.svg)
+
+![前 365 天 Top 專輯](charts/top-albums-365d.svg)
+
+## Top 歌手
+
+![昨日 Top 歌手](charts/top-artists-1d.svg)
+
+![前 7 天 Top 歌手](charts/top-artists-7d.svg)
+
+![前 14 天 Top 歌手](charts/top-artists-14d.svg)
+
+![前 30 天 Top 歌手](charts/top-artists-30d.svg)
+
+![前 90 天 Top 歌手](charts/top-artists-90d.svg)
+
+![前 365 天 Top 歌手](charts/top-artists-365d.svg)
+
+<!-- LASTFM-CHARTS:END -->

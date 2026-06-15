@@ -1,0 +1,49 @@
+# 圖表意義與設計
+
+所有圖表都以 scrobble 次數為單位，也就是「播放紀錄筆數」。同一首歌重複播放會重複計算。
+
+## 時間窗定義
+
+圖表使用 `LASTFM_TIMEZONE` 指定的本地時區，預設 `Asia/Taipei`。每日 workflow 在台北時間 00:20 執行，所以統計時間窗都排除今天，只看已完成日期。
+
+- `昨日`：昨天 00:00 到今天 00:00 前。
+- `前 7 天`：從 7 天前 00:00 到今天 00:00 前。
+- `前 14 天`、`前 30 天`、`前 90 天`、`前 365 天`：同樣用完整本地日往回計算。
+
+## Top 排行榜
+
+固定輸出 18 張排行榜：
+
+- 期間：昨日、前 7 天、前 14 天、前 30 天、前 90 天、前 365 天。
+- 類型：歌曲、專輯、歌手。
+
+排行榜使用橫向長條圖，因為歌曲、專輯與歌手名稱通常偏長，橫向閱讀比直條圖更穩定。長條越長代表該時間窗內 scrobble 次數越多。
+
+Top N 設計：
+
+- 昨日：Top 10。
+- 前 7 天、前 14 天：Top 15。
+- 前 30 天：Top 20。
+- 前 90 天、前 365 天：Top 25 / Top 30。
+
+歌曲以 `track - artist` 聚合，專輯以 `album - artist` 聚合，歌手以 `artist` 聚合。沒有 album 欄位的 scrobble 不會進入專輯榜，避免出現大量沒有意義的未知專輯。
+
+## 總覽圖
+
+`daily-scrobbles-365d.svg`：每日播放量折線圖。用來看長期聽歌密度、休息日、爆量日。
+
+`calendar-heatmap-365d.svg`：GitHub-style 年度熱度圖。用顏色深淺快速看出哪幾天聽得特別多。
+
+`top-artists-trend-90d.svg`：前 90 天 Top 歌手趨勢。先找出 90 天內播放最多的前 8 位歌手，再用每 7 天一組的折線表示口味變化。
+
+## 檔名規則
+
+- `charts/top-tracks-1d.svg`
+- `charts/top-tracks-7d.svg`
+- `charts/top-albums-30d.svg`
+- `charts/top-artists-365d.svg`
+- `charts/daily-scrobbles-365d.svg`
+- `charts/calendar-heatmap-365d.svg`
+- `charts/top-artists-trend-90d.svg`
+
+`charts/manifest.json` 會記錄產生時間、時區、資料筆數和圖表清單，方便之後接其他頁面或工具。

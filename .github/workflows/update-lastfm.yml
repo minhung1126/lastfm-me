@@ -1,0 +1,63 @@
+name: Update Last.fm charts
+
+on:
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: Days to fetch on the first run
+        required: false
+        default: "400"
+      max_pages:
+        description: Maximum Last.fm API pages to fetch per run
+        required: false
+        default: "100"
+  schedule:
+    # 00:20 Asia/Taipei. GitHub cron uses UTC.
+    - cron: "20 16 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lastfm-me-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
+      LASTFM_TIMEZONE: Asia/Taipei
+      LASTFM_BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '400' }}
+      LASTFM_FETCH_MAX_PAGES: ${{ github.event.inputs.max_pages || '100' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate scripts
+        run: python -m compileall scripts
+
+      - name: Fetch Last.fm scrobbles
+        run: python scripts/fetch_lastfm.py
+
+      - name: Generate charts
+        run: python scripts/generate_charts.py
+
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/scrobbles.jsonl charts README.md
+          if git diff --cached --quiet; then
+            echo "No Last.fm updates to commit."
+          else
+            git commit -m "Update Last.fm data and charts"
+            git push
+          fi

@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""Generate SVG charts and README sections from stored Last.fm scrobbles."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import math
+import os
+from collections import Counter, defaultdict
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+
+DATA_PATH = Path("data/scrobbles.jsonl")
+CHARTS_DIR = Path("charts")
+README_PATH = Path("README.md")
+
+WINDOWS = [1, 7, 14, 30, 90, 365]
+TOP_LIMITS = {1: 10, 7: 15, 14: 15, 30: 20, 90: 25, 365: 30}
+ENTITY_LABELS = {
+    "tracks": "歌曲",
+    "albums": "專輯",
+    "artists": "歌手",
+}
+ENTITY_COLORS = {
+    "tracks": "#dc2626",
+    "albums": "#0f766e",
+    "artists": "#7c3aed",
+}
+SERIES_COLORS = [
+    "#dc2626",
+    "#2563eb",
+    "#16a34a",
+    "#9333ea",
+    "#ea580c",
+    "#0891b2",
+    "#be123c",
+    "#4d7c0f",
+]
+
+FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
+TEXT = "#172033"
+MUTED = "#667085"
+GRID = "#e5e7eb"
+BACKGROUND = "#ffffff"
+
+
+def esc(value: Any) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def slug_window(days: int) -> str:
+    return "1d" if days == 1 else f"{days}d"
+
+
+def window_label(days: int) -> str:
+    return "昨日" if days == 1 else f"前 {days} 天"
+
+
+def format_date_range(start: date, end_exclusive: date) -> str:
+    end = end_exclusive - timedelta(days=1)
+    if start == end:
+        return start.isoformat()
+    return f"{start.isoformat()} 至 {end.isoformat()}"
+
+
+def truncate(value: str, max_chars: int) -> str:
+    value = " ".join(value.split())
+    if len(value) <= max_chars:
+        return value
+    return value[: max(1, max_chars - 1)].rstrip() + "…"
+
+
+def read_scrobbles(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+
+    records: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise SystemExit(f"{path}:{line_number} is not valid JSONL") from exc
+            if "uts" in record:
+                records.append(record)
+    return records
+
+
+def local_date(record: dict[str, Any], timezone: ZoneInfo) -> date:
+    uts = int(record.get("uts") or 0)
+    return datetime.fromtimestamp(uts, UTC).astimezone(timezone).date()
+
+
+def normalize_name(value: Any) -> str:
+    return " ".join(str(value or "").split())
+
+
+def entity_key(record: dict[str, Any], entity: str) -> tuple[str, str] | None:
+    artist = normalize_name(record.get("artist"))
+    album = normalize_name(record.get("album"))
+    track = normalize_name(record.get("track"))
+
+    if entity == "artists":
+        if not artist:
+            return None
+        return (artist.casefold(), artist)
+
+    if entity == "albums":
+        if not artist or not album:
+            return None
+        key = f"{artist.casefold()}\x1f{album.casefold()}"
+        return (key, f"{album} - {artist}")
+
+    if entity == "tracks":
+        if not artist or not track:
+            return None
+        key = f"{artist.casefold()}\x1f{track.casefold()}"
+        return (key, f"{track} - {artist}")
+
+    raise ValueError(f"Unknown entity: {entity}")
+
+
+def filter_window(
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    start: date,
+    end_exclusive: date,
+) -> list[dict[str, Any]]:
+    return [
+        record
+        for record in records
+        if start <= local_date(record, timezone) < end_exclusive
+    ]
+
+
+def aggregate_top(
+    records: list[dict[str, Any]],
+    entity: str,
+    timezone: ZoneInfo,
+    start: date,
+    end_exclusive: date,
+    limit: int,
+) -> tuple[list[tuple[str, int]], int]:
+    counts: Counter[str] = Counter()
+    labels: dict[str, str] = {}
+    total = 0
+
+    for record in records:
+        played_on = local_date(record, timezone)
+        if not (start <= played_on < end_exclusive):
+            continue
+        total += 1
+        key_label = entity_key(record, entity)
+        if key_label is None:
+            continue
+        key, label = key_label
+        counts[key] += 1
+        labels[key] = label
+
+    items = sorted(
+        ((labels[key], count) for key, count in counts.items()),
+        key=lambda item: (-item[1], item[0].casefold()),
+    )
+    return items[:limit], total
+
+
+def svg_root(width: int, height: int, body: list[str]) -> str:
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img">',
+            "<style>",
+            f"text {{ font-family: {FONT_STACK}; }}",
+            ".title { font-size: 28px; font-weight: 750; }",
+            ".subtitle { font-size: 15px; fill: #667085; }",
+            ".label { font-size: 14px; fill: #172033; }",
+            ".small { font-size: 12px; fill: #667085; }",
+            "</style>",
+            f'<rect width="{width}" height="{height}" rx="0" fill="{BACKGROUND}"/>',
+            *body,
+            "</svg>",
+            "",
+        ]
+    )
+
+
+def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(svg_root(width, height, body), encoding="utf-8", newline="\n")
+
+
+def render_empty_chart(path: Path, title: str, subtitle: str) -> None:
+    width = 1000
+    height = 260
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
+        f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
+        f'<rect x="32" y="112" width="{width - 64}" height="96" rx="8" fill="#f8fafc" stroke="{GRID}"/>',
+        f'<text x="{width / 2}" y="165" text-anchor="middle" class="label" fill="{MUTED}">'
+        "目前沒有足夠資料</text>",
+    ]
+    write_svg(path, width, height, body)
+
+
+def render_bar_chart(
+    path: Path,
+    title: str,
+    subtitle: str,
+    items: list[tuple[str, int]],
+    total_scrobbles: int,
+    accent: str,
+) -> None:
+    if not items:
+        render_empty_chart(path, title, f"{subtitle} · 0 scrobbles")
+        return
+
+    width = 1000
+    top = 112
+    left = 360
+    right = 96
+    row_height = 30
+    bottom = 58
+    height = top + row_height * len(items) + bottom
+    chart_width = width - left - right
+    max_value = max(count for _, count in items)
+
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
+        f'<text x="32" y="80" class="subtitle">{esc(subtitle)} · {total_scrobbles} scrobbles</text>',
+        f'<line x1="{left}" y1="{top - 18}" x2="{left}" y2="{height - bottom + 8}" stroke="{GRID}"/>',
+    ]
+
+    for index, (label, count) in enumerate(items, start=1):
+        y = top + (index - 1) * row_height
+        bar_width = 0 if max_value == 0 else round((count / max_value) * chart_width, 1)
+        opacity = max(0.38, 1 - (index - 1) * 0.018)
+        body.extend(
+            [
+                f'<text x="32" y="{y + 17}" class="label">{esc(str(index).rjust(2))}. '
+                f"{esc(truncate(label, 42))}</text>",
+                f'<rect x="{left}" y="{y + 3}" width="{bar_width}" height="18" rx="4" '
+                f'fill="{accent}" opacity="{opacity:.2f}"/>',
+                f'<text x="{left + bar_width + 10}" y="{y + 17}" class="label" '
+                f'font-weight="650">{count}</text>',
+            ]
+        )
+
+    body.append(
+        f'<text x="32" y="{height - 22}" class="small">Top {len(items)} · 橫向長條越長代表播放次數越多</text>'
+    )
+    write_svg(path, width, height, body)
+
+
+def daily_counts(
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    start: date,
+    end_exclusive: date,
+) -> dict[date, int]:
+    counts = {start + timedelta(days=offset): 0 for offset in range((end_exclusive - start).days)}
+    for record in records:
+        played_on = local_date(record, timezone)
+        if start <= played_on < end_exclusive:
+            counts[played_on] += 1
+    return counts
+
+
+def render_daily_line_chart(
+    path: Path,
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    today: date,
+) -> None:
+    start = today - timedelta(days=365)
+    end_exclusive = today
+    counts = daily_counts(records, timezone, start, end_exclusive)
+    dates = sorted(counts)
+    values = [counts[day] for day in dates]
+
+    width = 1000
+    height = 360
+    left = 64
+    right = 32
+    top = 92
+    bottom = 62
+    plot_width = width - left - right
+    plot_height = height - top - bottom
+    max_value = max(values) if values else 0
+    y_max = max(5, int(math.ceil(max_value / 5) * 5))
+
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">每日 scrobble 數</text>',
+        f'<text x="32" y="80" class="subtitle">{format_date_range(start, end_exclusive)} · 前 365 天</text>',
+    ]
+
+    for tick in range(0, 6):
+        value = round(y_max * tick / 5)
+        y = top + plot_height - (plot_height * tick / 5)
+        body.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{GRID}"/>')
+        body.append(
+            f'<text x="{left - 10}" y="{y + 4:.1f}" text-anchor="end" class="small">{value}</text>'
+        )
+
+    if dates:
+        points = []
+        for index, value in enumerate(values):
+            x = left + (plot_width * index / max(1, len(values) - 1))
+            y = top + plot_height - (plot_height * value / y_max)
+            points.append((x, y))
+        point_text = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        area_text = (
+            f"{left:.1f},{top + plot_height:.1f} "
+            + point_text
+            + f" {width - right:.1f},{top + plot_height:.1f}"
+        )
+        body.append(f'<polygon points="{area_text}" fill="#fee2e2" opacity="0.72"/>')
+        body.append(
+            f'<polyline points="{point_text}" fill="none" stroke="#dc2626" stroke-width="2.5" '
+            'stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+
+    for offset in [0, 91, 182, 273, 364]:
+        day = start + timedelta(days=offset)
+        if day >= end_exclusive:
+            continue
+        x = left + (plot_width * offset / 364)
+        body.append(f'<text x="{x:.1f}" y="{height - 30}" text-anchor="middle" class="small">{day.strftime("%m-%d")}</text>')
+
+    body.append(f'<text x="32" y="{height - 18}" class="small">每個點代表一個本地日的播放次數</text>')
+    write_svg(path, width, height, body)
+
+
+def heat_color(value: int, max_value: int) -> str:
+    if value <= 0:
+        return "#ebedf0"
+    ratio = value / max(1, max_value)
+    if ratio < 0.25:
+        return "#fecaca"
+    if ratio < 0.5:
+        return "#f87171"
+    if ratio < 0.75:
+        return "#ef4444"
+    return "#991b1b"
+
+
+def render_calendar_heatmap(
+    path: Path,
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    today: date,
+) -> None:
+    start = today - timedelta(days=365)
+    end_exclusive = today
+    counts = daily_counts(records, timezone, start, end_exclusive)
+    max_value = max(counts.values()) if counts else 0
+
+    grid_start = start - timedelta(days=start.weekday())
+    grid_end = end_exclusive + timedelta(days=(6 - (end_exclusive - timedelta(days=1)).weekday()))
+    total_days = (grid_end - grid_start).days
+    columns = math.ceil(total_days / 7)
+
+    cell = 13
+    gap = 4
+    left = 64
+    top = 86
+    width = left + columns * (cell + gap) + 42
+    height = 236
+
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">年度聽歌熱度</text>',
+        f'<text x="32" y="80" class="subtitle">{format_date_range(start, end_exclusive)} · 顏色越深代表當日越常聽</text>',
+    ]
+
+    for row, label in [(0, "Mon"), (2, "Wed"), (4, "Fri"), (6, "Sun")]:
+        y = top + row * (cell + gap) + 10
+        body.append(f'<text x="32" y="{y}" class="small">{label}</text>')
+
+    month_seen: set[tuple[int, int]] = set()
+    for offset in range(total_days):
+        day = grid_start + timedelta(days=offset)
+        column = offset // 7
+        row = day.weekday()
+        x = left + column * (cell + gap)
+        y = top + row * (cell + gap)
+        value = counts.get(day, 0)
+        in_range = start <= day < end_exclusive
+        fill = heat_color(value, max_value) if in_range else "#f8fafc"
+        body.append(
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{fill}">'
+            f"<title>{day.isoformat()}: {value} scrobbles</title></rect>"
+        )
+        if in_range and day.day <= 7:
+            month_key = (day.year, day.month)
+            if month_key not in month_seen:
+                month_seen.add(month_key)
+                body.append(
+                    f'<text x="{x}" y="{top - 12}" class="small">{day.strftime("%b")}</text>'
+                )
+
+    legend_x = width - 220
+    legend_y = height - 40
+    body.append(f'<text x="{legend_x}" y="{legend_y + 11}" class="small">Less</text>')
+    for index, sample in enumerate([0, 1, max(1, max_value // 4), max(1, max_value // 2), max_value]):
+        x = legend_x + 42 + index * (cell + gap)
+        body.append(f'<rect x="{x}" y="{legend_y}" width="{cell}" height="{cell}" rx="3" fill="{heat_color(sample, max_value)}"/>')
+    body.append(f'<text x="{legend_x + 142}" y="{legend_y + 11}" class="small">More</text>')
+
+    write_svg(path, width, height, body)
+
+
+def render_artist_trend(
+    path: Path,
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    today: date,
+) -> None:
+    start = today - timedelta(days=90)
+    end_exclusive = today
+    window_records = filter_window(records, timezone, start, end_exclusive)
+    artist_totals: Counter[str] = Counter()
+    labels: dict[str, str] = {}
+
+    for record in window_records:
+        key_label = entity_key(record, "artists")
+        if key_label is None:
+            continue
+        key, label = key_label
+        artist_totals[key] += 1
+        labels[key] = label
+
+    top_artists = [key for key, _ in artist_totals.most_common(8)]
+    if not top_artists:
+        render_empty_chart(path, "Top 歌手趨勢", f"{format_date_range(start, end_exclusive)} · 前 90 天")
+        return
+
+    bins: list[tuple[date, date]] = []
+    cursor = start
+    while cursor < end_exclusive:
+        bin_end = min(end_exclusive, cursor + timedelta(days=7))
+        bins.append((cursor, bin_end))
+        cursor = bin_end
+
+    series: dict[str, list[int]] = {artist: [0 for _ in bins] for artist in top_artists}
+    for record in window_records:
+        played_on = local_date(record, timezone)
+        key_label = entity_key(record, "artists")
+        if key_label is None:
+            continue
+        key, _ = key_label
+        if key not in series:
+            continue
+        bin_index = min(len(bins) - 1, (played_on - start).days // 7)
+        series[key][bin_index] += 1
+
+    max_value = max(max(values) for values in series.values())
+    y_max = max(5, int(math.ceil(max_value / 5) * 5))
+    width = 1000
+    height = 480
+    left = 64
+    right = 248
+    top = 92
+    bottom = 72
+    plot_width = width - left - right
+    plot_height = height - top - bottom
+
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">Top 歌手趨勢</text>',
+        f'<text x="32" y="80" class="subtitle">{format_date_range(start, end_exclusive)} · 每 7 天彙總一次</text>',
+    ]
+
+    for tick in range(0, 6):
+        value = round(y_max * tick / 5)
+        y = top + plot_height - (plot_height * tick / 5)
+        body.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{GRID}"/>')
+        body.append(f'<text x="{left - 10}" y="{y + 4:.1f}" text-anchor="end" class="small">{value}</text>')
+
+    for index, artist_key in enumerate(top_artists):
+        values = series[artist_key]
+        color = SERIES_COLORS[index % len(SERIES_COLORS)]
+        points = []
+        for bin_index, value in enumerate(values):
+            x = left + (plot_width * bin_index / max(1, len(bins) - 1))
+            y = top + plot_height - (plot_height * value / y_max)
+            points.append((x, y))
+        point_text = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        body.append(
+            f'<polyline points="{point_text}" fill="none" stroke="{color}" stroke-width="2.4" '
+            'stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+        for x, y in points:
+            body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color}"/>')
+        legend_y = top + index * 28
+        body.append(f'<rect x="{width - right + 28}" y="{legend_y - 10}" width="12" height="12" rx="3" fill="{color}"/>')
+        body.append(
+            f'<text x="{width - right + 48}" y="{legend_y}" class="label">'
+            f"{esc(truncate(labels[artist_key], 23))}</text>"
+        )
+
+    for index, (bin_start, _) in enumerate(bins):
+        if index % 3 != 0 and index != len(bins) - 1:
+            continue
+        x = left + (plot_width * index / max(1, len(bins) - 1))
+        body.append(f'<text x="{x:.1f}" y="{height - 34}" text-anchor="middle" class="small">{bin_start.strftime("%m-%d")}</text>')
+
+    body.append(f'<text x="32" y="{height - 18}" class="small">線越高代表該週播放該歌手越多</text>')
+    write_svg(path, width, height, body)
+
+
+def build_readme_section(generated_at: datetime, timezone_name: str) -> str:
+    lines = [
+        "<!-- LASTFM-CHARTS:START -->",
+        f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
+        "",
+        "## 總覽",
+        "",
+        "![每日 scrobble 數](charts/daily-scrobbles-365d.svg)",
+        "",
+        "![年度聽歌熱度](charts/calendar-heatmap-365d.svg)",
+        "",
+        "![Top 歌手趨勢](charts/top-artists-trend-90d.svg)",
+        "",
+    ]
+
+    for entity, label in ENTITY_LABELS.items():
+        lines.extend([f"## Top {label}", ""])
+        for days in WINDOWS:
+            filename = f"charts/top-{entity}-{slug_window(days)}.svg"
+            lines.append(f"![{window_label(days)} Top {label}]({filename})")
+            lines.append("")
+
+    lines.append("<!-- LASTFM-CHARTS:END -->")
+    return "\n".join(lines)
+
+
+def update_readme(path: Path, section: str) -> None:
+    if path.exists():
+        content = path.read_text(encoding="utf-8")
+    else:
+        content = "\n".join(
+            [
+                "# lastfm-me",
+                "",
+                "每日從 Last.fm 抓取 scrobble，累積在此 repository，並產生歌曲、專輯、歌手排行榜與總覽圖。",
+                "",
+                "設定方式請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。",
+                "",
+                "<!-- LASTFM-CHARTS:START -->",
+                "<!-- LASTFM-CHARTS:END -->",
+                "",
+            ]
+        )
+
+    start_marker = "<!-- LASTFM-CHARTS:START -->"
+    end_marker = "<!-- LASTFM-CHARTS:END -->"
+    if start_marker in content and end_marker in content:
+        before = content.split(start_marker, 1)[0].rstrip()
+        after = content.split(end_marker, 1)[1].lstrip()
+        new_content = before + "\n\n" + section + "\n"
+        if after:
+            new_content += "\n" + after
+    else:
+        new_content = content.rstrip() + "\n\n" + section + "\n"
+
+    path.write_text(new_content, encoding="utf-8", newline="\n")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--data",
+        default=os.environ.get("LASTFM_DATA_PATH", str(DATA_PATH)),
+        help="JSONL data path. Defaults to data/scrobbles.jsonl.",
+    )
+    parser.add_argument(
+        "--charts-dir",
+        default=os.environ.get("LASTFM_CHARTS_DIR", str(CHARTS_DIR)),
+        help="Directory for SVG output. Defaults to charts.",
+    )
+    parser.add_argument(
+        "--readme",
+        default=os.environ.get("LASTFM_README_PATH", str(README_PATH)),
+        help="README path to update. Defaults to README.md.",
+    )
+    parser.add_argument(
+        "--timezone",
+        default=os.environ.get("LASTFM_TIMEZONE", "Asia/Taipei"),
+        help="IANA timezone for daily windows. Defaults to Asia/Taipei.",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    timezone = ZoneInfo(args.timezone)
+    data_path = Path(args.data)
+    charts_dir = Path(args.charts_dir)
+    readme_path = Path(args.readme)
+
+    records = read_scrobbles(data_path)
+    now_local = datetime.now(timezone)
+    today = now_local.date()
+    generated_at = now_local.replace(microsecond=0)
+
+    manifest: dict[str, Any] = {
+        "generated_at": generated_at.isoformat(),
+        "timezone": args.timezone,
+        "record_count": len(records),
+        "charts": [],
+    }
+
+    for entity, label in ENTITY_LABELS.items():
+        for days in WINDOWS:
+            start = today - timedelta(days=days)
+            end_exclusive = today
+            items, total_scrobbles = aggregate_top(
+                records=records,
+                entity=entity,
+                timezone=timezone,
+                start=start,
+                end_exclusive=end_exclusive,
+                limit=TOP_LIMITS[days],
+            )
+            filename = f"top-{entity}-{slug_window(days)}.svg"
+            path = charts_dir / filename
+            render_bar_chart(
+                path=path,
+                title=f"{window_label(days)} Top {label}",
+                subtitle=format_date_range(start, end_exclusive),
+                items=items,
+                total_scrobbles=total_scrobbles,
+                accent=ENTITY_COLORS[entity],
+            )
+            manifest["charts"].append(
+                {
+                    "path": str(path).replace("\\", "/"),
+                    "type": "bar",
+                    "entity": entity,
+                    "window_days": days,
+                    "items": len(items),
+                    "total_scrobbles": total_scrobbles,
+                }
+            )
+
+    render_daily_line_chart(charts_dir / "daily-scrobbles-365d.svg", records, timezone, today)
+    render_calendar_heatmap(charts_dir / "calendar-heatmap-365d.svg", records, timezone, today)
+    render_artist_trend(charts_dir / "top-artists-trend-90d.svg", records, timezone, today)
+    manifest["charts"].extend(
+        [
+            {"path": str(charts_dir / "daily-scrobbles-365d.svg").replace("\\", "/"), "type": "line"},
+            {"path": str(charts_dir / "calendar-heatmap-365d.svg").replace("\\", "/"), "type": "heatmap"},
+            {"path": str(charts_dir / "top-artists-trend-90d.svg").replace("\\", "/"), "type": "trend"},
+        ]
+    )
+
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    (charts_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    update_readme(readme_path, build_readme_section(generated_at, args.timezone))
+    print(f"Generated {len(manifest['charts'])} charts in {charts_dir}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

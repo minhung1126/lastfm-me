@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img">
+<style>
+text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif; }
+.title { font-size: 28px; font-weight: 750; }
+.subtitle { font-size: 15px; fill: #667085; }
+.label { font-size: 14px; fill: #172033; }
+.small { font-size: 12px; fill: #667085; }
+</style>
+<rect width="1000" height="260" rx="0" fill="#ffffff"/>
+<text x="32" y="52" class="title" fill="#172033">前 90 天 Top 歌曲</text>
+<text x="32" y="80" class="subtitle">2026-03-17 至 2026-06-14 · 0 scrobbles</text>
+<rect x="32" y="112" width="936" height="96" rx="8" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="500.0" y="165" text-anchor="middle" class="label" fill="#667085">目前沒有足夠資料</text>
+</svg>

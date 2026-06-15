@@ -1,0 +1,48 @@
+# AGENTS.md
+
+這個 repo 是一個 Last.fm scrobble 自動化專案。目標是定期抓取使用者 recent tracks，將資料保存在 repo 中，並每天產生可直接顯示在 README 的 SVG 圖表。
+
+## 工作原則
+
+- 主要語言是 Python，且目前刻意不使用第三方套件。
+- 不要把 API key、使用者 token、`.env` 或任何 secret commit 進 repo。
+- `data/scrobbles.jsonl` 和 `charts/` 是預期會被 Git 追蹤的輸出。
+- 不要手動編輯 `charts/*.svg`；請修改 `scripts/generate_charts.py` 後重新產生。
+- 文件以繁體中文為主。
+
+## 常用命令
+
+檢查語法：
+
+```powershell
+python -m compileall scripts
+```
+
+只產生圖表與 README：
+
+```powershell
+python scripts/generate_charts.py
+```
+
+抓取 Last.fm 資料並產生圖表：
+
+```powershell
+$env:LASTFM_API_KEY="..."
+$env:LASTFM_USERNAME="..."
+python scripts/fetch_lastfm.py
+python scripts/generate_charts.py
+```
+
+## 重要檔案
+
+- `scripts/fetch_lastfm.py`：Last.fm API 抓取、去重、JSONL 寫入。
+- `scripts/generate_charts.py`：統計、SVG 圖表、README 圖表區塊。
+- `.github/workflows/update-lastfm.yml`：每日自動更新。
+- `docs/development.md`：開發、部署、資料格式。
+- `docs/chart-design.md`：圖表意義、時間窗、設計選擇。
+
+## API 與資料注意事項
+
+Last.fm `user.getRecentTracks` 每頁最多 200 筆，但可以翻頁。此 repo 預設單次最多抓 100 頁，約 20,000 筆。若第一次回填 400 天仍抓不完，調高 `LASTFM_FETCH_MAX_PAGES` 或手動 workflow 的 `max_pages`。
+
+統計時間窗使用 `LASTFM_TIMEZONE`，預設 `Asia/Taipei`。所有排行榜排除今天，只看完整本地日。
