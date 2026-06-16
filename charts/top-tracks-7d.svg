@@ -8,7 +8,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="620" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 7 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2026-06-09 至 2026-06-15 · 79 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-09 至 2026-06-15 · 51 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="570" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. [스타시드: 아스니아 트리거 X QWER] Shine All Night (…</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
@@ -34,25 +34,25 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="32" y="339" class="label"> 8. QWER – ‘Halftime’ MV | FC온라인 [최애의 OST] -…</text>
 <rect x="360" y="325" width="272.0" height="18" rx="4" fill="#dc2626"/>
 <text x="642.0" y="339" class="label" font-weight="650">2</text>
-<text x="32" y="369" class="label"> 9. 이시연 (Lee Siyeon) - QWER, 김계란❤︎쵸단 열애로 해체 위…</text>
-<rect x="360" y="355" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="369" class="label" font-weight="650">2</text>
-<text x="32" y="399" class="label">10. (CN SUB) ㄴr는 가끔... 눈물을 흘린ㄷr...☆★ (과거로 간 Q…</text>
+<text x="32" y="369" class="label"> 9. [DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테…</text>
+<rect x="360" y="355" width="136.0" height="18" rx="4" fill="#dc2626"/>
+<text x="506.0" y="369" class="label" font-weight="650">1</text>
+<text x="32" y="399" class="label">10. ANIMA POWER - QWER | 동물특공대 - 리그 오브 레전드 -…</text>
 <rect x="360" y="385" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="399" class="label" font-weight="650">1</text>
-<text x="32" y="429" class="label">11. [DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테…</text>
+<text x="32" y="429" class="label">11. BAD DAY - Sabrina 胡恂舞</text>
 <rect x="360" y="415" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="429" class="label" font-weight="650">1</text>
-<text x="32" y="459" class="label">12. ANIMA POWER - QWER | 동물특공대 - 리그 오브 레전드 -…</text>
+<text x="32" y="459" class="label">12. BANI BANI - QWER</text>
 <rect x="360" y="445" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="459" class="label" font-weight="650">1</text>
-<text x="32" y="489" class="label">13. BAD DAY - Sabrina 胡恂舞</text>
+<text x="32" y="489" class="label">13. CEREMONY - QWER</text>
 <rect x="360" y="475" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="489" class="label" font-weight="650">1</text>
-<text x="32" y="519" class="label">14. BANI BANI - QWER</text>
+<text x="32" y="519" class="label">14. Dear - QWER</text>
 <rect x="360" y="505" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="519" class="label" font-weight="650">1</text>
-<text x="32" y="549" class="label">15. Bass Guitar - QWER 고민중독 2025 1ST. Fan Con…</text>
+<text x="32" y="549" class="label">15. FAKE IDOL - QWER</text>
 <rect x="360" y="535" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="549" class="label" font-weight="650">1</text>
 <text x="32" y="598" class="small">Top 15 · 橫向長條越長代表播放次數越多</text>
