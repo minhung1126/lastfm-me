@@ -8,7 +8,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="860" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 365 天 Top 專輯</text>
-<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 可排名 35 / 總播放 51 scrobbles</text>
+<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 可排名 35 / 總播放 47 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="810" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. 1st Mini Album &#x27;MANITO&#x27; - QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#0f766e"/>

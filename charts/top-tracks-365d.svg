@@ -8,7 +8,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="1070" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 365 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 51 scrobbles</text>
+<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 47 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="1020" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. [스타시드: 아스니아 트리거 X QWER] Shine All Night (…</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
@@ -94,10 +94,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="32" y="939" class="label">28. 停損點 - 吾橋有水 FloodingBridge</text>
 <rect x="360" y="925" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="939" class="label" font-weight="650">1</text>
-<text x="32" y="969" class="label">29. 加害者的心理歷程 - EP229</text>
+<text x="32" y="969" class="label">29. 我也曾經想過這樣殺了我自己 - 南西肯恩</text>
 <rect x="360" y="955" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="969" class="label" font-weight="650">1</text>
-<text x="32" y="999" class="label">30. 大眾對刑罰的迷思 - EP229</text>
+<text x="32" y="999" class="label">30. 我想再擁有自己 - 南西肯恩</text>
 <rect x="360" y="985" width="136.0" height="18" rx="4" fill="#dc2626"/>
 <text x="506.0" y="999" class="label" font-weight="650">1</text>
 <text x="32" y="1048" class="small">Top 30 · 橫向長條越長代表播放次數越多</text>
