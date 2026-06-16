@@ -26,7 +26,7 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 - `charts/manifest.json`
 - `README.md`，可保留由 `scripts/generate_charts.py` 產生的相對路徑圖表區塊
 
-`main` 的 README 使用 `https://raw.githubusercontent.com/minhung1126/lastfm-me/generated/charts/...` 讀取 SVG，所以 README 本身不需要每日更新。
+`main` 的 README 使用 `https://github.com/minhung1126/lastfm-me/blob/generated/charts/...?raw=1` 讀取 SVG，所以 README 本身不需要每日更新。這種同站 URL 對 private repo 比 `raw.githubusercontent.com` 更穩定。
 
 第一次切換到此模型時，請先從切換前仍含有資料與圖表的 commit 建立並推送 `generated` 分支，再合併移除 `main` 產物的變更：
 

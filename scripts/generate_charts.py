@@ -635,7 +635,11 @@ def chart_link(filename: str, asset_base_url: str) -> str:
     base = asset_base_url.rstrip("/")
     if not base:
         return f"charts/{filename}"
-    return f"{base}/{filename}"
+    base_path, separator, query = base.partition("?")
+    url = f"{base_path}/{filename}"
+    if separator:
+        url = f"{url}?{query}"
+    return url
 
 
 def build_readme_section(
