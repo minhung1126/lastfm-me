@@ -8,97 +8,97 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="1070" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 365 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 47 scrobbles</text>
+<text x="32" y="80" class="subtitle">2025-06-17 至 2026-06-16 · 110 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="1020" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. [스타시드: 아스니아 트리거 X QWER] Shine All Night (…</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
-<text x="914.0" y="129" class="label" font-weight="650">4</text>
-<text x="32" y="159" class="label"> 2. Discord - QWER</text>
-<rect x="360" y="145" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="159" class="label" font-weight="650">2</text>
-<text x="32" y="189" class="label"> 3. Harmony of stars - QWER</text>
-<rect x="360" y="175" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="189" class="label" font-weight="650">2</text>
+<text x="914.0" y="129" class="label" font-weight="650">5</text>
+<text x="32" y="159" class="label"> 2. [DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테…</text>
+<rect x="360" y="145" width="435.2" height="18" rx="4" fill="#dc2626"/>
+<text x="805.2" y="159" class="label" font-weight="650">4</text>
+<text x="32" y="189" class="label"> 3. Good Bye Bye - 토미오카 아이 l Cover by QWER -…</text>
+<rect x="360" y="175" width="435.2" height="18" rx="4" fill="#dc2626"/>
+<text x="805.2" y="189" class="label" font-weight="650">4</text>
 <text x="32" y="219" class="label"> 4. Make Our Highlight - QWER</text>
-<rect x="360" y="205" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="219" class="label" font-weight="650">2</text>
-<text x="32" y="249" class="label"> 5. Manito - QWER</text>
-<rect x="360" y="235" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="249" class="label" font-weight="650">2</text>
-<text x="32" y="279" class="label"> 6. Our Voyage - QWER</text>
-<rect x="360" y="265" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="279" class="label" font-weight="650">2</text>
-<text x="32" y="309" class="label"> 7. Pioneer - QWER</text>
-<rect x="360" y="295" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="309" class="label" font-weight="650">2</text>
-<text x="32" y="339" class="label"> 8. QWER – ‘Halftime’ MV | FC온라인 [최애의 OST] -…</text>
-<rect x="360" y="325" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="339" class="label" font-weight="650">2</text>
-<text x="32" y="369" class="label"> 9. [DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테…</text>
-<rect x="360" y="355" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="369" class="label" font-weight="650">1</text>
-<text x="32" y="399" class="label">10. ANIMA POWER - QWER | 동물특공대 - 리그 오브 레전드 -…</text>
-<rect x="360" y="385" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="399" class="label" font-weight="650">1</text>
-<text x="32" y="429" class="label">11. BAD DAY - Sabrina 胡恂舞</text>
-<rect x="360" y="415" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="429" class="label" font-weight="650">1</text>
-<text x="32" y="459" class="label">12. BANI BANI - QWER</text>
-<rect x="360" y="445" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="459" class="label" font-weight="650">1</text>
-<text x="32" y="489" class="label">13. CEREMONY - QWER</text>
-<rect x="360" y="475" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="489" class="label" font-weight="650">1</text>
-<text x="32" y="519" class="label">14. Dear - QWER</text>
-<rect x="360" y="505" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="519" class="label" font-weight="650">1</text>
-<text x="32" y="549" class="label">15. FAKE IDOL - QWER</text>
-<rect x="360" y="535" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="549" class="label" font-weight="650">1</text>
-<text x="32" y="579" class="label">16. Ferris Wheel - QWER</text>
-<rect x="360" y="565" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="579" class="label" font-weight="650">1</text>
-<text x="32" y="609" class="label">17. G9JB - QWER</text>
-<rect x="360" y="595" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="609" class="label" font-weight="650">1</text>
-<text x="32" y="639" class="label">18. Hold My Hand - Apink</text>
-<rect x="360" y="625" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="639" class="label" font-weight="650">1</text>
-<text x="32" y="669" class="label">19. I DO ME - KiiiKiii</text>
-<rect x="360" y="655" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="669" class="label" font-weight="650">1</text>
-<text x="32" y="699" class="label">20. Intro - QWER</text>
-<rect x="360" y="685" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="699" class="label" font-weight="650">1</text>
-<text x="32" y="729" class="label">21. It was love - Latency</text>
-<rect x="360" y="715" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="729" class="label" font-weight="650">1</text>
-<text x="32" y="759" class="label">22. LATENCY - Latency</text>
-<rect x="360" y="745" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="759" class="label" font-weight="650">1</text>
-<text x="32" y="789" class="label">23. My Name is Malguem - QWER</text>
-<rect x="360" y="775" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="789" class="label" font-weight="650">1</text>
-<text x="32" y="819" class="label">24. REBOUND - QWER</text>
-<rect x="360" y="805" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="819" class="label" font-weight="650">1</text>
-<text x="32" y="849" class="label">25. SODA - QWER</text>
-<rect x="360" y="835" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="849" class="label" font-weight="650">1</text>
-<text x="32" y="879" class="label">26. T.B.H - QWER</text>
-<rect x="360" y="865" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="879" class="label" font-weight="650">1</text>
-<text x="32" y="909" class="label">27. Yours Sincerely - QWER</text>
-<rect x="360" y="895" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="909" class="label" font-weight="650">1</text>
-<text x="32" y="939" class="label">28. 停損點 - 吾橋有水 FloodingBridge</text>
-<rect x="360" y="925" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="939" class="label" font-weight="650">1</text>
-<text x="32" y="969" class="label">29. 我也曾經想過這樣殺了我自己 - 南西肯恩</text>
-<rect x="360" y="955" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="969" class="label" font-weight="650">1</text>
-<text x="32" y="999" class="label">30. 我想再擁有自己 - 南西肯恩</text>
-<rect x="360" y="985" width="136.0" height="18" rx="4" fill="#dc2626"/>
-<text x="506.0" y="999" class="label" font-weight="650">1</text>
+<rect x="360" y="205" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="219" class="label" font-weight="650">3</text>
+<text x="32" y="249" class="label"> 5. 要不要跟我出去走一走 - 公館青少年 GGteens</text>
+<rect x="360" y="235" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="249" class="label" font-weight="650">3</text>
+<text x="32" y="279" class="label"> 6. ANIMA POWER - QWER | 동물특공대 - 리그 오브 레전드 -…</text>
+<rect x="360" y="265" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="279" class="label" font-weight="650">2</text>
+<text x="32" y="309" class="label"> 7. BAD DAY - Sabrina 胡恂舞</text>
+<rect x="360" y="295" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="309" class="label" font-weight="650">2</text>
+<text x="32" y="339" class="label"> 8. Blue Whale - QWER</text>
+<rect x="360" y="325" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="339" class="label" font-weight="650">2</text>
+<text x="32" y="369" class="label"> 9. Discord - QWER</text>
+<rect x="360" y="355" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="369" class="label" font-weight="650">2</text>
+<text x="32" y="399" class="label">10. Ferris Wheel - QWER</text>
+<rect x="360" y="385" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="399" class="label" font-weight="650">2</text>
+<text x="32" y="429" class="label">11. Harmony of stars - QWER</text>
+<rect x="360" y="415" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="429" class="label" font-weight="650">2</text>
+<text x="32" y="459" class="label">12. I DO ME - KiiiKiii</text>
+<rect x="360" y="445" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="459" class="label" font-weight="650">2</text>
+<text x="32" y="489" class="label">13. It was love - Latency</text>
+<rect x="360" y="475" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="489" class="label" font-weight="650">2</text>
+<text x="32" y="519" class="label">14. Manito - QWER</text>
+<rect x="360" y="505" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="519" class="label" font-weight="650">2</text>
+<text x="32" y="549" class="label">15. Our Voyage - QWER</text>
+<rect x="360" y="535" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="549" class="label" font-weight="650">2</text>
+<text x="32" y="579" class="label">16. Pioneer - QWER</text>
+<rect x="360" y="565" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="579" class="label" font-weight="650">2</text>
+<text x="32" y="609" class="label">17. QWER – ‘Halftime’ MV | FC온라인 [최애의 OST] -…</text>
+<rect x="360" y="595" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="609" class="label" font-weight="650">2</text>
+<text x="32" y="639" class="label">18. REBOUND - QWER</text>
+<rect x="360" y="625" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="639" class="label" font-weight="650">2</text>
+<text x="32" y="669" class="label">19. Secret Diary - QWER</text>
+<rect x="360" y="655" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="669" class="label" font-weight="650">2</text>
+<text x="32" y="699" class="label">20. T.B.H - QWER</text>
+<rect x="360" y="685" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="699" class="label" font-weight="650">2</text>
+<text x="32" y="729" class="label">21. UNREAL (LIZ Solo) - IVE</text>
+<rect x="360" y="715" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="729" class="label" font-weight="650">2</text>
+<text x="32" y="759" class="label">22. Youth Promise (청춘서약) - QWER</text>
+<rect x="360" y="745" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="759" class="label" font-weight="650">2</text>
+<text x="32" y="789" class="label">23. 九百九十次戀愛 - 公館青少年 GGteens</text>
+<rect x="360" y="775" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="789" class="label" font-weight="650">2</text>
+<text x="32" y="819" class="label">24. 我想再擁有自己 - 南西肯恩</text>
+<rect x="360" y="805" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="819" class="label" font-weight="650">2</text>
+<text x="32" y="849" class="label">25. 捲菸 - 美秀集團</text>
+<rect x="360" y="835" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="849" class="label" font-weight="650">2</text>
+<text x="32" y="879" class="label">26. 無可救藥的貓 - 南西肯恩</text>
+<rect x="360" y="865" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="879" class="label" font-weight="650">2</text>
+<text x="32" y="909" class="label">27. 等你會不會只是慣性 - 公館青少年 GGteens</text>
+<rect x="360" y="895" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="909" class="label" font-weight="650">2</text>
+<text x="32" y="939" class="label">28. 至少我們都還沒放棄 - 公館青少年 GGteens</text>
+<rect x="360" y="925" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="939" class="label" font-weight="650">2</text>
+<text x="32" y="969" class="label">29. 404 (New Era) - KiiiKiii</text>
+<rect x="360" y="955" width="108.8" height="18" rx="4" fill="#dc2626"/>
+<text x="478.8" y="969" class="label" font-weight="650">1</text>
+<text x="32" y="999" class="label">30. [4K] QWER – &#x27;Halftime&#x27; MV | FC온라인 [최애의 OS…</text>
+<rect x="360" y="985" width="108.8" height="18" rx="4" fill="#dc2626"/>
+<text x="478.8" y="999" class="label" font-weight="650">1</text>
 <text x="32" y="1048" class="small">Top 30 · 橫向長條越長代表播放次數越多</text>
 </svg>

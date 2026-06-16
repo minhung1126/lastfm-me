@@ -8,37 +8,37 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="470" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">昨日 Top 歌手</text>
-<text x="32" y="80" class="subtitle">2026-06-15 · 47 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-16 · 63 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="420" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed"/>
-<text x="914.0" y="129" class="label" font-weight="650">29</text>
-<text x="32" y="159" class="label"> 2. 南西肯恩</text>
-<rect x="360" y="145" width="75.0" height="18" rx="4" fill="#7c3aed"/>
-<text x="445.0" y="159" class="label" font-weight="650">4</text>
-<text x="32" y="189" class="label"> 3. EA SPORTS FC 온라인</text>
-<rect x="360" y="175" width="37.5" height="18" rx="4" fill="#7c3aed"/>
-<text x="407.5" y="189" class="label" font-weight="650">2</text>
-<text x="32" y="219" class="label"> 4. Latency</text>
-<rect x="360" y="205" width="37.5" height="18" rx="4" fill="#7c3aed"/>
-<text x="407.5" y="219" class="label" font-weight="650">2</text>
+<text x="914.0" y="129" class="label" font-weight="650">20</text>
+<text x="32" y="159" class="label"> 2. 公館青少年 GGteens</text>
+<rect x="360" y="145" width="299.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="669.2" y="159" class="label" font-weight="650">11</text>
+<text x="32" y="189" class="label"> 3. 南西肯恩</text>
+<rect x="360" y="175" width="190.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="560.4" y="189" class="label" font-weight="650">7</text>
+<text x="32" y="219" class="label"> 4. GFRIEND</text>
+<rect x="360" y="205" width="108.8" height="18" rx="4" fill="#7c3aed"/>
+<text x="478.8" y="219" class="label" font-weight="650">4</text>
 <text x="32" y="249" class="label"> 5. Sabrina 胡恂舞</text>
-<rect x="360" y="235" width="37.5" height="18" rx="4" fill="#7c3aed"/>
-<text x="407.5" y="249" class="label" font-weight="650">2</text>
-<text x="32" y="279" class="label"> 6. 公館青少年 GGteens</text>
-<rect x="360" y="265" width="37.5" height="18" rx="4" fill="#7c3aed"/>
-<text x="407.5" y="279" class="label" font-weight="650">2</text>
-<text x="32" y="309" class="label"> 7. Apink</text>
-<rect x="360" y="295" width="18.8" height="18" rx="4" fill="#7c3aed"/>
-<text x="388.8" y="309" class="label" font-weight="650">1</text>
-<text x="32" y="339" class="label"> 8. DAY6</text>
-<rect x="360" y="325" width="18.8" height="18" rx="4" fill="#7c3aed"/>
-<text x="388.8" y="339" class="label" font-weight="650">1</text>
-<text x="32" y="369" class="label"> 9. KiiiKiii</text>
-<rect x="360" y="355" width="18.8" height="18" rx="4" fill="#7c3aed"/>
-<text x="388.8" y="369" class="label" font-weight="650">1</text>
-<text x="32" y="399" class="label">10. 吾橋有水 FloodingBridge</text>
-<rect x="360" y="385" width="18.8" height="18" rx="4" fill="#7c3aed"/>
-<text x="388.8" y="399" class="label" font-weight="650">1</text>
+<rect x="360" y="235" width="108.8" height="18" rx="4" fill="#7c3aed"/>
+<text x="478.8" y="249" class="label" font-weight="650">4</text>
+<text x="32" y="279" class="label"> 6. IVE</text>
+<rect x="360" y="265" width="54.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="424.4" y="279" class="label" font-weight="650">2</text>
+<text x="32" y="309" class="label"> 7. KiiiKiii</text>
+<rect x="360" y="295" width="54.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="424.4" y="309" class="label" font-weight="650">2</text>
+<text x="32" y="339" class="label"> 8. 美秀集團</text>
+<rect x="360" y="325" width="54.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="424.4" y="339" class="label" font-weight="650">2</text>
+<text x="32" y="369" class="label"> 9. Apink</text>
+<rect x="360" y="355" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="369" class="label" font-weight="650">1</text>
+<text x="32" y="399" class="label">10. EA SPORTS FC 온라인</text>
+<rect x="360" y="385" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="399" class="label" font-weight="650">1</text>
 <text x="32" y="448" class="small">Top 10 · 橫向長條越長代表播放次數越多</text>
 </svg>

@@ -8,12 +8,12 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1007" height="323" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">年度聽歌熱度</text>
-<text x="32" y="80" class="subtitle">2025-06-16 至 2026-06-15 · 顏色越深代表當日越常聽</text>
+<text x="32" y="80" class="subtitle">2025-06-17 至 2026-06-16 · 顏色越深代表當日越常聽</text>
 <text x="32" y="136" class="small">Mon</text>
 <text x="32" y="170" class="small">Wed</text>
 <text x="32" y="204" class="small">Fri</text>
 <text x="32" y="238" class="small">Sun</text>
-<rect x="64" y="126" width="13" height="13" rx="3" fill="#ebedf0"><title>2025-06-16: 0 scrobbles</title></rect>
+<rect x="64" y="126" width="13" height="13" rx="3" fill="#f8fafc"><title>2025-06-16: 0 scrobbles</title></rect>
 <rect x="64" y="143" width="13" height="13" rx="3" fill="#ebedf0"><title>2025-06-17: 0 scrobbles</title></rect>
 <rect x="64" y="160" width="13" height="13" rx="3" fill="#ebedf0"><title>2025-06-18: 0 scrobbles</title></rect>
 <rect x="64" y="177" width="13" height="13" rx="3" fill="#ebedf0"><title>2025-06-19: 0 scrobbles</title></rect>
@@ -389,8 +389,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="931" y="194" width="13" height="13" rx="3" fill="#ebedf0"><title>2026-06-12: 0 scrobbles</title></rect>
 <rect x="931" y="211" width="13" height="13" rx="3" fill="#ebedf0"><title>2026-06-13: 0 scrobbles</title></rect>
 <rect x="931" y="228" width="13" height="13" rx="3" fill="#ebedf0"><title>2026-06-14: 0 scrobbles</title></rect>
-<rect x="948" y="126" width="13" height="13" rx="3" fill="#991b1b"><title>2026-06-15: 47 scrobbles</title></rect>
-<rect x="948" y="143" width="13" height="13" rx="3" fill="#f8fafc"><title>2026-06-16: 0 scrobbles</title></rect>
+<rect x="948" y="126" width="13" height="13" rx="3" fill="#ef4444"><title>2026-06-15: 47 scrobbles</title></rect>
+<rect x="948" y="143" width="13" height="13" rx="3" fill="#991b1b"><title>2026-06-16: 63 scrobbles</title></rect>
 <rect x="948" y="160" width="13" height="13" rx="3" fill="#f8fafc"><title>2026-06-17: 0 scrobbles</title></rect>
 <rect x="948" y="177" width="13" height="13" rx="3" fill="#f8fafc"><title>2026-06-18: 0 scrobbles</title></rect>
 <rect x="948" y="194" width="13" height="13" rx="3" fill="#f8fafc"><title>2026-06-19: 0 scrobbles</title></rect>
