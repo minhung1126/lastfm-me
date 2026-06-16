@@ -13,7 +13,7 @@ on:
         default: "100"
   schedule:
     # 00:37 Asia/Taipei. A non-round minute reduces GitHub Actions schedule delays/drops.
-    - cron: "37 0 * * *"
+    - cron: "20 0 * * *"
       timezone: "Asia/Taipei"
 
 permissions:
