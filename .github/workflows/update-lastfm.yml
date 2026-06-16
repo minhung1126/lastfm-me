@@ -12,8 +12,9 @@ on:
         required: false
         default: "100"
   schedule:
-    # 00:20 Asia/Taipei. GitHub cron uses UTC.
-    - cron: "20 16 * * *"
+    # 00:37 Asia/Taipei. A non-round minute reduces GitHub Actions schedule delays/drops.
+    - cron: "37 0 * * *"
+      timezone: "Asia/Taipei"
 
 permissions:
   contents: write

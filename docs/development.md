@@ -26,7 +26,7 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 
 ## 排程
 
-Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。這樣圖表會以完整的昨日作為最新一天，不會把今天尚未完成的資料算進去。
+Workflow 設定為每天台北時間 `00:37` 執行。GitHub Actions 的排程可能因平台負載而延遲，甚至偶爾丟棄 queued job；因此使用非整點附近的分鐘，降低排程尖峰造成的影響。圖表會以完整的昨日作為最新一天，不會把今天尚未完成的資料算進去。
 
 也可以在 GitHub Actions 手動執行 workflow。手動執行時可調整：
 
