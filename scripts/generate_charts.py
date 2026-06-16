@@ -631,26 +631,37 @@ def render_artist_trend(
     write_svg(path, width, height, body)
 
 
-def build_readme_section(generated_at: datetime, timezone_name: str) -> str:
+def chart_link(filename: str, asset_base_url: str) -> str:
+    base = asset_base_url.rstrip("/")
+    if not base:
+        return f"charts/{filename}"
+    return f"{base}/{filename}"
+
+
+def build_readme_section(
+    generated_at: datetime,
+    timezone_name: str,
+    asset_base_url: str = "",
+) -> str:
     lines = [
         "<!-- LASTFM-CHARTS:START -->",
         f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
         "",
         "## 總覽",
         "",
-        "![每日 scrobble 數](charts/daily-scrobbles-365d.svg)",
+        f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', asset_base_url)})",
         "",
-        "![年度聽歌熱度](charts/calendar-heatmap-365d.svg)",
+        f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', asset_base_url)})",
         "",
-        "![Top 歌手趨勢](charts/top-artists-trend-90d.svg)",
+        f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', asset_base_url)})",
         "",
     ]
 
     for entity, label in ENTITY_LABELS.items():
         lines.extend([f"## Top {label}", ""])
         for days in WINDOWS:
-            filename = f"charts/top-{entity}-{slug_window(days)}.svg"
-            lines.append(f"![{window_label(days)} Top {label}]({filename})")
+            filename = f"top-{entity}-{slug_window(days)}.svg"
+            lines.append(f"![{window_label(days)} Top {label}]({chart_link(filename, asset_base_url)})")
             lines.append("")
 
     lines.append("<!-- LASTFM-CHARTS:END -->")
@@ -711,6 +722,14 @@ def parse_args() -> argparse.Namespace:
         default=os.environ.get("LASTFM_TIMEZONE", "Asia/Taipei"),
         help="IANA timezone for daily windows. Defaults to Asia/Taipei.",
     )
+    parser.add_argument(
+        "--asset-base-url",
+        default=os.environ.get("LASTFM_CHART_ASSET_BASE_URL", ""),
+        help=(
+            "Base URL for chart links written to README. "
+            "Defaults to local charts/ paths."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -769,7 +788,10 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
-    update_readme(readme_path, build_readme_section(generated_at, args.timezone))
+    update_readme(
+        readme_path,
+        build_readme_section(generated_at, args.timezone, args.asset_base_url),
+    )
     print(f"Generated {len(manifest['charts'])} charts in {charts_dir}.")
     return 0
 

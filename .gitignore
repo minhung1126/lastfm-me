@@ -5,5 +5,8 @@ __pycache__/
 .ruff_cache/
 .env
 *.log
+/data/
+/charts/
+/.tmp/
 calendar-release-assets/
 calendar-release-charts/

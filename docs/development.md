@@ -1,19 +1,43 @@
 # 開發與維護細節
 
-這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積成 `data/scrobbles.jsonl`，再產生 `charts/` 裡的 SVG 圖表與 README 圖表區塊。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
+這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再產生同一分支 `charts/` 裡的 SVG 圖表。`main` 分支保留程式、文件與穩定 README；README 直接引用 `generated` 分支上的 SVG。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
 
 ## 架構
 
 - `scripts/fetch_lastfm.py`：呼叫 Last.fm `user.getRecentTracks`，抓取新 scrobble，去重後寫回 JSONL。
 - `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜與總覽 SVG。
-- `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON。
-- `charts/`：每日產生的圖表檔案，建議直接追蹤在 Git 裡。
+- `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
+- `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
 - `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
 - `scripts/generate_calendar_release_charts.py`：依單一日曆區間產生 release 專用 SVG 圖表。
-- `.github/workflows/update-lastfm.yml`：每日資料抓取、README 滾動圖表更新與 commit。
+- `.github/workflows/update-lastfm.yml`：每日資料抓取、滾動圖表產生與 `generated` 分支 commit。
 - `.github/workflows/release-calendar-reports.yml`：週、月、季、半年、年日曆報告 release 建立流程。
 
 Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
+
+## 分支模型
+
+`main` 是人類開發分支，只放程式、workflow、文件和穩定 README。每日自動更新不再 commit 到 `main`，避免 `data/scrobbles.jsonl`、`charts/*.svg` 和 README 更新時間造成開發時反覆 merge 或 rebase。
+
+`generated` 是機器產物分支，用來保存：
+
+- `data/scrobbles.jsonl`
+- `charts/*.svg`
+- `charts/manifest.json`
+- `README.md`，可保留由 `scripts/generate_charts.py` 產生的相對路徑圖表區塊
+
+`main` 的 README 使用 `https://raw.githubusercontent.com/minhung1126/lastfm-me/generated/charts/...` 讀取 SVG，所以 README 本身不需要每日更新。
+
+第一次切換到此模型時，請先從切換前仍含有資料與圖表的 commit 建立並推送 `generated` 分支，再合併移除 `main` 產物的變更：
+
+```powershell
+git fetch origin
+git switch -c generated origin/main
+git push -u origin generated
+git switch main
+```
+
+`generated` 第一次可以先從 `main` 複製出來；每日 workflow 會在下一次更新時移除 source-only 檔案，只保留 `data/`、`charts/` 和 generated README。若 `generated` 分支尚不存在，兩個 workflow 的 checkout step 會失敗，這是刻意避免空資料覆蓋既有歷史。
 
 ## GitHub Secrets
 
@@ -26,7 +50,7 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 
 ## 排程
 
-Workflow 設定為每天台北時間 `00:37` 執行。GitHub Actions 的排程可能因平台負載而延遲，甚至偶爾丟棄 queued job；因此使用非整點附近的分鐘，降低排程尖峰造成的影響。圖表會以完整的昨日作為最新一天，不會把今天尚未完成的資料算進去。
+Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。這樣圖表會以完整的昨日作為最新一天，不會把今天尚未完成的資料算進去。
 
 也可以在 GitHub Actions 手動執行 workflow。手動執行時可調整：
 
@@ -41,11 +65,11 @@ Workflow 設定為每天台北時間 `00:37` 執行。GitHub Actions 的排程�
 
 ## Release 快照
 
-日曆週期 release 由 `.github/workflows/release-calendar-reports.yml` 負責。這個 workflow 會在 `Update Last.fm rolling charts` 成功後自動執行，也可以手動執行。它不呼叫 Last.fm API、不修改 `data/scrobbles.jsonl`、不提交 `charts/`；它只 checkout default branch 的最新 commit，執行 `scripts/plan_calendar_releases.py` 產生 release 計畫，再呼叫 `scripts/generate_calendar_release_charts.py` 產生該區間專用圖表，最後用 GitHub CLI 建立 release 並直接上傳散的 SVG 與 manifest。
+日曆週期 release 由 `.github/workflows/release-calendar-reports.yml` 負責。這個 workflow 會在 `Update Last.fm rolling charts` 成功後自動執行，也可以手動執行。它不呼叫 Last.fm API、不修改 `data/scrobbles.jsonl`、不提交 `charts/`；它會 checkout `main` 取得最新程式，checkout `generated` 取得最新資料，執行 `scripts/plan_calendar_releases.py` 產生 release 計畫，再呼叫 `scripts/generate_calendar_release_charts.py --data generated/data/scrobbles.jsonl` 產生該區間專用圖表，最後用 GitHub CLI 建立 release 並直接上傳散的 SVG 與 manifest。
 
 Python 腳本只負責日曆週期判斷、SVG 產生與打包，不會呼叫 GitHub API，也不會改變 `charts/*.svg` 的產生規則。
 
-Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上散的 `daily-scrobbles.svg`、`top-tracks.svg`、`top-albums.svg`、`top-artists.svg` 和 `manifest.json` assets。GitHub 也會自動提供該 tag 對應的 repo source archive，裡面包含當下的 `data/scrobbles.jsonl`、`charts/` 與 README。
+Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上散的 `daily-scrobbles.svg`、`top-tracks.svg`、`top-albums.svg`、`top-artists.svg` 和 `manifest.json` assets。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
 
 每日滾動圖表與日曆週期報告分成不同 workflow。週期 workflow 透過 `workflow_run` 接在每日 workflow 成功後，避免週期報告重複抓 Last.fm 或與每日 commit 互搶；同時保留清楚的責任邊界。週期差異用不同 tag、release title 和 release asset 區分。
 
@@ -77,14 +101,16 @@ PowerShell 範例：
 $env:LASTFM_API_KEY="..."
 $env:LASTFM_USERNAME="..."
 $env:LASTFM_TIMEZONE="Asia/Taipei"
-python scripts/fetch_lastfm.py
-python scripts/generate_charts.py
+python scripts/fetch_lastfm.py --data ..\lastfm-me-generated\data\scrobbles.jsonl
+python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir ..\lastfm-me-generated\charts --readme ..\lastfm-me-generated\README.md
 ```
 
-只檢查圖表產生流程，不連 Last.fm：
+其中 `..\lastfm-me-generated` 建議用 `git worktree add ..\lastfm-me-generated generated` 建立，讓開發中的 `main` 不會被資料與 SVG 產物污染。
+
+只檢查圖表產生流程，不連 Last.fm，並把輸出放到暫存目錄：
 
 ```powershell
-python scripts/generate_charts.py
+python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir .tmp\charts --readme .tmp\README.md
 ```
 
 如果 `data/scrobbles.jsonl` 還沒有資料，仍會產生「目前沒有足夠資料」的 placeholder 圖。

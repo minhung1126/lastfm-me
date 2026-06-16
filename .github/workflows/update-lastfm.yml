@@ -12,9 +12,8 @@ on:
         required: false
         default: "100"
   schedule:
-    # 00:37 Asia/Taipei. A non-round minute reduces GitHub Actions schedule delays/drops.
-    - cron: "20 0 * * *"
-      timezone: "Asia/Taipei"
+    # 00:20 Asia/Taipei. GitHub cron uses UTC.
+    - cron: "20 16 * * *"
 
 permissions:
   contents: write
@@ -27,6 +26,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
+      GENERATED_BRANCH: generated
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
       LASTFM_TIMEZONE: Asia/Taipei
@@ -34,8 +34,16 @@ jobs:
       LASTFM_FETCH_MAX_PAGES: ${{ github.event.inputs.max_pages || '100' }}
 
     steps:
-      - name: Check out repository
+      - name: Check out source branch
         uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out generated branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GENERATED_BRANCH }}
+          path: generated
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -43,22 +51,35 @@ jobs:
           python-version: "3.12"
 
       - name: Validate scripts
+        working-directory: source
         run: python -m compileall scripts
 
+      - name: Keep generated branch output-only
+        working-directory: generated
+        run: |
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name .git \
+            ! -name data \
+            ! -name charts \
+            ! -name README.md \
+            -exec rm -rf {} +
+
       - name: Fetch Last.fm scrobbles
-        run: python scripts/fetch_lastfm.py
+        run: python source/scripts/fetch_lastfm.py --data generated/data/scrobbles.jsonl
 
       - name: Generate charts
-        run: python scripts/generate_charts.py
+        run: python source/scripts/generate_charts.py --data generated/data/scrobbles.jsonl --charts-dir generated/charts --readme generated/README.md
 
-      - name: Commit updates
+      - name: Commit generated updates
+        working-directory: generated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/scrobbles.jsonl charts README.md
+          git add -A
+          git add -f data/scrobbles.jsonl charts README.md
           if git diff --cached --quiet; then
             echo "No Last.fm updates to commit."
           else
-            git commit -m "Update Last.fm data and charts"
-            git push
+            git commit -m "Update Last.fm generated data and charts"
+            git push origin HEAD:${GENERATED_BRANCH}
           fi

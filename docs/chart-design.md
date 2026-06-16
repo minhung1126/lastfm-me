@@ -4,9 +4,9 @@
 
 ## 時間窗定義
 
-圖表使用 `LASTFM_TIMEZONE` 指定的本地時區，預設 `Asia/Taipei`。每日 workflow 在台北時間 00:37 執行，所以統計時間窗都排除今天，只看已完成日期。
+圖表使用 `LASTFM_TIMEZONE` 指定的本地時區，預設 `Asia/Taipei`。每日 workflow 在台北時間 00:20 執行，所以統計時間窗都排除今天，只看已完成日期。
 
-README 裡的圖表時間窗是滑動天數，例如前 7 天、前 30 天、前 365 天；GitHub Release 快照則使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
+README 裡的圖表時間窗是滑動天數，例如前 7 天、前 30 天、前 365 天；這些 SVG 由 `generated` 分支追蹤，`main` 的 README 只引用該分支的 raw URL。GitHub Release 快照則使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
 
 - `昨日`：昨天 00:00 到今天 00:00 前。
 - `前 7 天`：從 7 天前 00:00 到今天 00:00 前。
@@ -50,11 +50,11 @@ Top N 設計：
 - `charts/calendar-heatmap-365d.svg`
 - `charts/top-artists-trend-90d.svg`
 
-`charts/manifest.json` 會記錄產生時間、時區、資料筆數和圖表清單，方便之後接其他頁面或工具。
+`generated` 分支的 `charts/manifest.json` 會記錄產生時間、時區、資料筆數和圖表清單，方便之後接其他頁面或工具。
 
 ## Release 專用圖表
 
-日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡即時產生，直接以散檔 release assets 上傳，不追蹤在 Git 裡。每個 release 固定包含：
+日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡讀取 `generated` 分支資料後即時產生，直接以散檔 release assets 上傳，不追蹤在 `main` 裡。每個 release 固定包含：
 
 - `daily-scrobbles.svg`：該日曆區間每天的播放量。
 - `top-tracks.svg`：該日曆區間 Top 歌曲。

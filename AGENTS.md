@@ -6,8 +6,8 @@
 
 - 主要語言是 Python，且目前刻意不使用第三方套件。
 - 不要把 API key、使用者 token、`.env` 或任何 secret commit 進 repo。
-- `data/scrobbles.jsonl` 和 `charts/` 是預期會被 Git 追蹤的輸出。
-- 不要手動編輯 `charts/*.svg`；請修改 `scripts/generate_charts.py` 後重新產生。
+- `data/scrobbles.jsonl` 和 `charts/` 是預期由 `generated` 分支追蹤的輸出；`main` 只保留程式、workflow、文件與穩定 README。
+- 不要手動編輯 `charts/*.svg`；請修改 `scripts/generate_charts.py` 後在 `generated` 分支或暫存輸出目錄重新產生。
 - 文件以繁體中文為主。
 
 ## 常用命令
@@ -18,10 +18,11 @@
 python -m compileall scripts
 ```
 
-只產生圖表與 README：
+只產生圖表與 generated README：
 
 ```powershell
-python scripts/generate_charts.py
+git worktree add ..\lastfm-me-generated generated
+python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir ..\lastfm-me-generated\charts --readme ..\lastfm-me-generated\README.md
 ```
 
 檢查指定本地日期會產生哪些 release：
@@ -41,8 +42,8 @@ python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026
 ```powershell
 $env:LASTFM_API_KEY="..."
 $env:LASTFM_USERNAME="..."
-python scripts/fetch_lastfm.py
-python scripts/generate_charts.py
+python scripts/fetch_lastfm.py --data ..\lastfm-me-generated\data\scrobbles.jsonl
+python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir ..\lastfm-me-generated\charts --readme ..\lastfm-me-generated\README.md
 ```
 
 ## 重要檔案
@@ -51,7 +52,7 @@ python scripts/generate_charts.py
 - `scripts/generate_charts.py`：統計、SVG 圖表、README 圖表區塊。
 - `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
 - `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
-- `.github/workflows/update-lastfm.yml`：每日資料與 README 滾動圖表自動更新。
+- `.github/workflows/update-lastfm.yml`：每日資料與滾動圖表自動更新，產物只提交到 `generated` 分支。
 - `.github/workflows/release-calendar-reports.yml`：日曆週期 GitHub Release 自動建立。
 - `docs/development.md`：開發、部署、資料格式。
 - `docs/chart-design.md`：圖表意義、時間窗、設計選擇。
