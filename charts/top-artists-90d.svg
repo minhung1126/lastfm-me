@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="770" viewBox="0 0 1000 770" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img">
 <style>
 text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif; }
 .title { font-size: 28px; font-weight: 750; }
@@ -6,69 +6,72 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 .label { font-size: 14px; fill: #172033; }
 .small { font-size: 12px; fill: #667085; }
 </style>
-<rect width="1000" height="770" rx="0" fill="#ffffff"/>
+<rect width="1000" height="800" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 90 天 Top 歌手</text>
-<text x="32" y="80" class="subtitle">2026-03-19 至 2026-06-16 · 110 scrobbles</text>
-<line x1="360" y1="94" x2="360" y2="720" stroke="#e5e7eb"/>
+<text x="32" y="80" class="subtitle">2026-03-20 至 2026-06-17 · 144 scrobbles</text>
+<line x1="360" y1="94" x2="360" y2="750" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed"/>
-<text x="914.0" y="129" class="label" font-weight="650">49</text>
+<text x="914.0" y="129" class="label" font-weight="650">60</text>
 <text x="32" y="159" class="label"> 2. 公館青少年 GGteens</text>
-<rect x="360" y="145" width="144.3" height="18" rx="4" fill="#7c3aed"/>
-<text x="514.3" y="159" class="label" font-weight="650">13</text>
+<rect x="360" y="145" width="145.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="515.1" y="159" class="label" font-weight="650">16</text>
 <text x="32" y="189" class="label"> 3. 南西肯恩</text>
-<rect x="360" y="175" width="122.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="492.1" y="189" class="label" font-weight="650">11</text>
-<text x="32" y="219" class="label"> 4. Sabrina 胡恂舞</text>
-<rect x="360" y="205" width="66.6" height="18" rx="4" fill="#7c3aed"/>
-<text x="436.6" y="219" class="label" font-weight="650">6</text>
-<text x="32" y="249" class="label"> 5. GFRIEND</text>
-<rect x="360" y="235" width="44.4" height="18" rx="4" fill="#7c3aed"/>
-<text x="414.4" y="249" class="label" font-weight="650">4</text>
-<text x="32" y="279" class="label"> 6. EA SPORTS FC 온라인</text>
-<rect x="360" y="265" width="33.3" height="18" rx="4" fill="#7c3aed"/>
-<text x="403.3" y="279" class="label" font-weight="650">3</text>
+<rect x="360" y="175" width="136.0" height="18" rx="4" fill="#7c3aed"/>
+<text x="506.0" y="189" class="label" font-weight="650">15</text>
+<text x="32" y="219" class="label"> 4. GFRIEND</text>
+<rect x="360" y="205" width="81.6" height="18" rx="4" fill="#7c3aed"/>
+<text x="451.6" y="219" class="label" font-weight="650">9</text>
+<text x="32" y="249" class="label"> 5. Sabrina 胡恂舞</text>
+<rect x="360" y="235" width="54.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="424.4" y="249" class="label" font-weight="650">6</text>
+<text x="32" y="279" class="label"> 6. 美秀集團</text>
+<rect x="360" y="265" width="54.4" height="18" rx="4" fill="#7c3aed"/>
+<text x="424.4" y="279" class="label" font-weight="650">6</text>
 <text x="32" y="309" class="label"> 7. KiiiKiii</text>
-<rect x="360" y="295" width="33.3" height="18" rx="4" fill="#7c3aed"/>
-<text x="403.3" y="309" class="label" font-weight="650">3</text>
+<rect x="360" y="295" width="36.3" height="18" rx="4" fill="#7c3aed"/>
+<text x="406.3" y="309" class="label" font-weight="650">4</text>
 <text x="32" y="339" class="label"> 8. Latency</text>
-<rect x="360" y="325" width="33.3" height="18" rx="4" fill="#7c3aed"/>
-<text x="403.3" y="339" class="label" font-weight="650">3</text>
-<text x="32" y="369" class="label"> 9. 美秀集團</text>
-<rect x="360" y="355" width="33.3" height="18" rx="4" fill="#7c3aed"/>
-<text x="403.3" y="369" class="label" font-weight="650">3</text>
-<text x="32" y="399" class="label">10. Apink</text>
-<rect x="360" y="385" width="22.2" height="18" rx="4" fill="#7c3aed"/>
-<text x="392.2" y="399" class="label" font-weight="650">2</text>
+<rect x="360" y="325" width="36.3" height="18" rx="4" fill="#7c3aed"/>
+<text x="406.3" y="339" class="label" font-weight="650">4</text>
+<text x="32" y="369" class="label"> 9. Apink</text>
+<rect x="360" y="355" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="369" class="label" font-weight="650">3</text>
+<text x="32" y="399" class="label">10. EA SPORTS FC 온라인</text>
+<rect x="360" y="385" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="399" class="label" font-weight="650">3</text>
 <text x="32" y="429" class="label">11. IVE</text>
-<rect x="360" y="415" width="22.2" height="18" rx="4" fill="#7c3aed"/>
-<text x="392.2" y="429" class="label" font-weight="650">2</text>
-<text x="32" y="459" class="label">12. 吾橋有水 FloodingBridge</text>
-<rect x="360" y="445" width="22.2" height="18" rx="4" fill="#7c3aed"/>
-<text x="392.2" y="459" class="label" font-weight="650">2</text>
-<text x="32" y="489" class="label">13. 리그 오브 레전드</text>
-<rect x="360" y="475" width="22.2" height="18" rx="4" fill="#7c3aed"/>
-<text x="392.2" y="489" class="label" font-weight="650">2</text>
-<text x="32" y="519" class="label">14. DAY6</text>
-<rect x="360" y="505" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="519" class="label" font-weight="650">1</text>
-<text x="32" y="549" class="label">15. ECHORA和Sabrina</text>
-<rect x="360" y="535" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="549" class="label" font-weight="650">1</text>
-<text x="32" y="579" class="label">16. icyball 冰球樂團</text>
-<rect x="360" y="565" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="579" class="label" font-weight="650">1</text>
-<text x="32" y="609" class="label">17. YB</text>
-<rect x="360" y="595" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="609" class="label" font-weight="650">1</text>
-<text x="32" y="639" class="label">18. 公館青少年 GGteens和JOYCE 就以斯</text>
-<rect x="360" y="625" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="639" class="label" font-weight="650">1</text>
-<text x="32" y="669" class="label">19. 房鈺玲、蔡沂庭、張懷庭和廖宗筠</text>
-<rect x="360" y="655" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="669" class="label" font-weight="650">1</text>
-<text x="32" y="699" class="label">20. 陈壹千</text>
-<rect x="360" y="685" width="11.1" height="18" rx="4" fill="#7c3aed"/>
-<text x="381.1" y="699" class="label" font-weight="650">1</text>
-<text x="32" y="748" class="small">Top 20 · 橫向長條越長代表播放次數越多</text>
+<rect x="360" y="415" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="429" class="label" font-weight="650">3</text>
+<text x="32" y="459" class="label">12. YB</text>
+<rect x="360" y="445" width="27.2" height="18" rx="4" fill="#7c3aed"/>
+<text x="397.2" y="459" class="label" font-weight="650">3</text>
+<text x="32" y="489" class="label">13. ECHORA和Sabrina</text>
+<rect x="360" y="475" width="18.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="388.1" y="489" class="label" font-weight="650">2</text>
+<text x="32" y="519" class="label">14. 吾橋有水 FloodingBridge</text>
+<rect x="360" y="505" width="18.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="388.1" y="519" class="label" font-weight="650">2</text>
+<text x="32" y="549" class="label">15. 리그 오브 레전드</text>
+<rect x="360" y="535" width="18.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="388.1" y="549" class="label" font-weight="650">2</text>
+<text x="32" y="579" class="label">16. DAY6</text>
+<rect x="360" y="565" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="579" class="label" font-weight="650">1</text>
+<text x="32" y="609" class="label">17. icyball 冰球樂團</text>
+<rect x="360" y="595" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="609" class="label" font-weight="650">1</text>
+<text x="32" y="639" class="label">18. Kiss of Life</text>
+<rect x="360" y="625" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="639" class="label" font-weight="650">1</text>
+<text x="32" y="669" class="label">19. 公館青少年 GGteens和JOYCE 就以斯</text>
+<rect x="360" y="655" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="669" class="label" font-weight="650">1</text>
+<text x="32" y="699" class="label">20. 房鈺玲、蔡沂庭、張懷庭和廖宗筠</text>
+<rect x="360" y="685" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="699" class="label" font-weight="650">1</text>
+<text x="32" y="729" class="label">21. 陈壹千</text>
+<rect x="360" y="715" width="9.1" height="18" rx="4" fill="#7c3aed"/>
+<text x="379.1" y="729" class="label" font-weight="650">1</text>
+<text x="32" y="778" class="small">Top 21 · 橫向長條越長代表播放次數越多</text>
 </svg>
