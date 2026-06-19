@@ -8,20 +8,20 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="480" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">Top 歌手趨勢</text>
-<text x="32" y="80" class="subtitle">2026-03-21 至 2026-06-18 · 每 7 天彙總一次</text>
+<text x="32" y="80" class="subtitle">2026-03-22 至 2026-06-19 · 每 7 天彙總一次</text>
 <line x1="64" y1="392.0" x2="752" y2="392.0" stroke="#e5e7eb"/>
 <text x="54" y="396.0" text-anchor="end" class="small">0</text>
 <line x1="64" y1="332.0" x2="752" y2="332.0" stroke="#e5e7eb"/>
-<text x="54" y="336.0" text-anchor="end" class="small">19</text>
+<text x="54" y="336.0" text-anchor="end" class="small">23</text>
 <line x1="64" y1="272.0" x2="752" y2="272.0" stroke="#e5e7eb"/>
-<text x="54" y="276.0" text-anchor="end" class="small">38</text>
+<text x="54" y="276.0" text-anchor="end" class="small">46</text>
 <line x1="64" y1="212.0" x2="752" y2="212.0" stroke="#e5e7eb"/>
-<text x="54" y="216.0" text-anchor="end" class="small">57</text>
+<text x="54" y="216.0" text-anchor="end" class="small">69</text>
 <line x1="64" y1="152.0" x2="752" y2="152.0" stroke="#e5e7eb"/>
-<text x="54" y="156.0" text-anchor="end" class="small">76</text>
+<text x="54" y="156.0" text-anchor="end" class="small">92</text>
 <line x1="64" y1="92.0" x2="752" y2="92.0" stroke="#e5e7eb"/>
-<text x="54" y="96.0" text-anchor="end" class="small">95</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,98.3" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="96.0" text-anchor="end" class="small">115</text>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,97.2" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#dc2626"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#dc2626"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#dc2626"/>
@@ -34,10 +34,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#dc2626"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#dc2626"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#dc2626"/>
-<circle cx="752.0" cy="98.3" r="3" fill="#dc2626"/>
+<circle cx="752.0" cy="97.2" r="3" fill="#dc2626"/>
 <rect x="780" y="82" width="12" height="12" rx="3" fill="#dc2626"/>
 <text x="800" y="92" class="label">QWER</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,294.1" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,300.7" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#2563eb"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#2563eb"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#2563eb"/>
@@ -50,10 +50,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#2563eb"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#2563eb"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#2563eb"/>
-<circle cx="752.0" cy="294.1" r="3" fill="#2563eb"/>
+<circle cx="752.0" cy="300.7" r="3" fill="#2563eb"/>
 <rect x="780" y="110" width="12" height="12" rx="3" fill="#2563eb"/>
-<text x="800" y="120" class="label">南西肯恩</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,297.3" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="800" y="120" class="label">公館青少年 GGteens</text>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,305.9" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#16a34a"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#16a34a"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#16a34a"/>
@@ -66,10 +66,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#16a34a"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#16a34a"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#16a34a"/>
-<circle cx="752.0" cy="297.3" r="3" fill="#16a34a"/>
+<circle cx="752.0" cy="305.9" r="3" fill="#16a34a"/>
 <rect x="780" y="138" width="12" height="12" rx="3" fill="#16a34a"/>
-<text x="800" y="148" class="label">公館青少年 GGteens</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,338.3" fill="none" stroke="#9333ea" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="800" y="148" class="label">南西肯恩</text>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,337.2" fill="none" stroke="#9333ea" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#9333ea"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#9333ea"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#9333ea"/>
@@ -82,10 +82,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#9333ea"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#9333ea"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#9333ea"/>
-<circle cx="752.0" cy="338.3" r="3" fill="#9333ea"/>
+<circle cx="752.0" cy="337.2" r="3" fill="#9333ea"/>
 <rect x="780" y="166" width="12" height="12" rx="3" fill="#9333ea"/>
 <text x="800" y="176" class="label">GFRIEND</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,350.9" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,352.9" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#ea580c"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#ea580c"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#ea580c"/>
@@ -98,10 +98,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#ea580c"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#ea580c"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#ea580c"/>
-<circle cx="752.0" cy="350.9" r="3" fill="#ea580c"/>
+<circle cx="752.0" cy="352.9" r="3" fill="#ea580c"/>
 <rect x="780" y="194" width="12" height="12" rx="3" fill="#ea580c"/>
 <text x="800" y="204" class="label">Sabrina 胡恂舞</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,357.3" fill="none" stroke="#0891b2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,360.7" fill="none" stroke="#0891b2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#0891b2"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#0891b2"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#0891b2"/>
@@ -114,10 +114,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#0891b2"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#0891b2"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#0891b2"/>
-<circle cx="752.0" cy="357.3" r="3" fill="#0891b2"/>
+<circle cx="752.0" cy="360.7" r="3" fill="#0891b2"/>
 <rect x="780" y="222" width="12" height="12" rx="3" fill="#0891b2"/>
 <text x="800" y="232" class="label">美秀集團</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,363.6" fill="none" stroke="#be123c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,368.5" fill="none" stroke="#be123c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#be123c"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#be123c"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#be123c"/>
@@ -130,10 +130,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#be123c"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#be123c"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#be123c"/>
-<circle cx="752.0" cy="363.6" r="3" fill="#be123c"/>
+<circle cx="752.0" cy="368.5" r="3" fill="#be123c"/>
 <rect x="780" y="250" width="12" height="12" rx="3" fill="#be123c"/>
 <text x="800" y="260" class="label">Latency</text>
-<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,369.9" fill="none" stroke="#4d7c0f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,392.0 121.3,392.0 178.7,392.0 236.0,392.0 293.3,392.0 350.7,392.0 408.0,392.0 465.3,392.0 522.7,392.0 580.0,392.0 637.3,392.0 694.7,392.0 752.0,371.1" fill="none" stroke="#4d7c0f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="392.0" r="3" fill="#4d7c0f"/>
 <circle cx="121.3" cy="392.0" r="3" fill="#4d7c0f"/>
 <circle cx="178.7" cy="392.0" r="3" fill="#4d7c0f"/>
@@ -146,13 +146,13 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.0" cy="392.0" r="3" fill="#4d7c0f"/>
 <circle cx="637.3" cy="392.0" r="3" fill="#4d7c0f"/>
 <circle cx="694.7" cy="392.0" r="3" fill="#4d7c0f"/>
-<circle cx="752.0" cy="369.9" r="3" fill="#4d7c0f"/>
+<circle cx="752.0" cy="371.1" r="3" fill="#4d7c0f"/>
 <rect x="780" y="278" width="12" height="12" rx="3" fill="#4d7c0f"/>
-<text x="800" y="288" class="label">Apink</text>
-<text x="64.0" y="432" text-anchor="middle" class="small">03-21</text>
-<text x="236.0" y="432" text-anchor="middle" class="small">04-11</text>
-<text x="408.0" y="432" text-anchor="middle" class="small">05-02</text>
-<text x="580.0" y="432" text-anchor="middle" class="small">05-23</text>
-<text x="752.0" y="432" text-anchor="middle" class="small">06-13</text>
+<text x="800" y="288" class="label">IVE</text>
+<text x="64.0" y="432" text-anchor="middle" class="small">03-22</text>
+<text x="236.0" y="432" text-anchor="middle" class="small">04-12</text>
+<text x="408.0" y="432" text-anchor="middle" class="small">05-03</text>
+<text x="580.0" y="432" text-anchor="middle" class="small">05-24</text>
+<text x="752.0" y="432" text-anchor="middle" class="small">06-14</text>
 <text x="32" y="462" class="small">線越高代表該週播放該歌手越多</text>
 </svg>
