@@ -6,7 +6,7 @@
 
 圖表使用 `LASTFM_TIMEZONE` 指定的本地時區，預設 `Asia/Taipei`。每日 workflow 在台北時間 00:20 執行，所以統計時間窗都排除今天，只看已完成日期。
 
-README 裡的圖表時間窗是滑動天數，例如前 7 天、前 30 天、前 365 天；這些 SVG 由 `generated` 分支追蹤，`main` 的 README 只引用該分支的 raw URL。GitHub Release 快照則使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
+README 裡的圖表時間窗是滑動天數，例如前 7 天、前 30 天、前 365 天；這些 SVG 與依天數分組的 `periods/*.md` 由 `generated` 分支追蹤，`main` 的 README 只保留期間頁面連結。GitHub Release 快照則使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
 
 - `昨日`：昨天 00:00 到今天 00:00 前。
 - `前 7 天`：從 7 天前 00:00 到今天 00:00 前。
@@ -60,6 +60,8 @@ Recap 是額外的分析層，不取代原本 1、7、14、30、90、365 天排�
 日曆 release 使用相同檔名但不含 `-365d` 後綴，例如 `recap-overview.svg`。所有演算法只使用已保存的 scrobble，不會把播放筆數推估為聆聽分鐘。
 
 ## 檔名規則
+
+每個滑動時間窗有一個 Markdown 入口：`periods/1d.md`、`periods/7d.md`、`periods/14d.md`、`periods/30d.md`、`periods/90d.md`、`periods/365d.md`。每頁集中該期間的歌曲、專輯與歌手排行；90 天頁另放歌手趨勢，365 天頁另放年度總覽與 Recap。
 
 - `charts/top-tracks-1d.svg`
 - `charts/top-tracks-7d.svg`

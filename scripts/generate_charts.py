@@ -20,6 +20,7 @@ from recap_charts import generate_recap_charts_for_period
 DATA_PATH = Path("data/scrobbles.jsonl")
 CHARTS_DIR = Path("charts")
 README_PATH = Path("README.md")
+PERIOD_PAGES_DIRNAME = "periods"
 
 WINDOWS = [1, 7, 14, 30, 90, 365]
 TOP_LIMITS = {1: 10, 7: 15, 14: 15, 30: 20, 90: 25, 365: 30}
@@ -44,6 +45,19 @@ SERIES_COLORS = [
     "#4d7c0f",
 ]
 HEAT_COLORS = ["#ebedf0", "#fecaca", "#f87171", "#ef4444", "#991b1b"]
+
+RECAP_PAGE_CHARTS = [
+    ("recap-overview-365d.svg", "Recap 總覽"),
+    ("artist-sprint-365d.svg", "Top 歌手冠軍爭奪戰"),
+    ("period-comparison-365d.svg", "本期 vs 上期"),
+    ("weekly-listening-clock-365d.svg", "一週音樂作息"),
+    ("memorable-days-365d.svg", "五個值得記住的日子"),
+    ("listening-status-365d.svg", "初見、重逢、長情"),
+    ("track-relationship-365d.svg", "一首歌與你的關係"),
+    ("reunion-radar-365d.svg", "重逢雷達"),
+    ("forgotten-favorites-365d.svg", "被遺忘的前期愛歌"),
+    ("artist-dynasty-365d.svg", "歌手王朝"),
+]
 
 FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
 TEXT = "#172033"
@@ -644,53 +658,142 @@ def chart_link(filename: str, asset_base_url: str) -> str:
     return url
 
 
+def period_page_link(
+    days: int,
+    page_base_url: str = "",
+    *,
+    from_period_page: bool = False,
+) -> str:
+    filename = f"{slug_window(days)}.md"
+    base = page_base_url.rstrip("/")
+    if base:
+        return f"{base}/{filename}"
+    if from_period_page:
+        return filename
+    return f"{PERIOD_PAGES_DIRNAME}/{filename}"
+
+
+def build_period_navigation(
+    page_base_url: str = "",
+    *,
+    from_period_page: bool = False,
+) -> str:
+    links = [
+        f"[{window_label(days)}]({period_page_link(days, page_base_url, from_period_page=from_period_page)})"
+        for days in WINDOWS
+    ]
+    return " · ".join(links)
+
+
+def build_period_page(
+    days: int,
+    generated_at: datetime,
+    timezone_name: str,
+    asset_base_url: str = "",
+    page_base_url: str = "",
+) -> str:
+    if days not in WINDOWS:
+        raise ValueError(f"Unsupported period: {days}")
+
+    chart_base = asset_base_url or "../charts"
+    end_exclusive = generated_at.date()
+    start = end_exclusive - timedelta(days=days)
+    label = window_label(days)
+    lines = [
+        f"# {label}的聆聽紀錄",
+        "",
+        f"_統計期間：{format_date_range(start, end_exclusive)}；更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
+        "",
+        build_period_navigation(page_base_url, from_period_page=True),
+        "",
+        "[← 回到總目錄](../README.md)",
+        "",
+        "## Top 歌曲",
+        "",
+        f"![{label} Top 歌曲]({chart_link(f'top-tracks-{slug_window(days)}.svg', chart_base)})",
+        "",
+        "## Top 專輯",
+        "",
+        f"![{label} Top 專輯]({chart_link(f'top-albums-{slug_window(days)}.svg', chart_base)})",
+        "",
+        "## Top 歌手",
+        "",
+        f"![{label} Top 歌手]({chart_link(f'top-artists-{slug_window(days)}.svg', chart_base)})",
+        "",
+    ]
+
+    if days == 90:
+        lines.extend(
+            [
+                "## 歌手趨勢",
+                "",
+                f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', chart_base)})",
+                "",
+            ]
+        )
+
+    if days == 365:
+        lines.extend(
+            [
+                "## 年度總覽",
+                "",
+                f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', chart_base)})",
+                "",
+                f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', chart_base)})",
+                "",
+                "## Recap 分析",
+                "",
+            ]
+        )
+        for filename, alt_text in RECAP_PAGE_CHARTS:
+            lines.extend([f"![{alt_text}]({chart_link(filename, chart_base)})", ""])
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_period_pages(
+    pages_dir: Path,
+    generated_at: datetime,
+    timezone_name: str,
+    asset_base_url: str = "",
+    page_base_url: str = "",
+) -> list[Path]:
+    pages_dir.mkdir(parents=True, exist_ok=True)
+    paths: list[Path] = []
+    for days in WINDOWS:
+        path = pages_dir / f"{slug_window(days)}.md"
+        path.write_text(
+            build_period_page(
+                days,
+                generated_at,
+                timezone_name,
+                asset_base_url,
+                page_base_url,
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        paths.append(path)
+    return paths
+
+
 def build_readme_section(
     generated_at: datetime,
     timezone_name: str,
     asset_base_url: str = "",
+    page_base_url: str = "",
 ) -> str:
     lines = [
         "<!-- LASTFM-CHARTS:START -->",
         f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
         "",
-        "## 總覽",
+        "## 依期間查看",
         "",
-        f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', asset_base_url)})",
+        "每頁集中同一期間的歌曲、專輯與歌手紀錄；90 天頁另有歌手趨勢，365 天頁包含年度總覽與 Recap。",
         "",
-        f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', asset_base_url)})",
-        "",
-        f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', asset_base_url)})",
-        "",
-        "## Recap 分析",
-        "",
-        f"![Recap 總覽]({chart_link('recap-overview-365d.svg', asset_base_url)})",
-        "",
-        f"![Top 歌手冠軍爭奪戰]({chart_link('artist-sprint-365d.svg', asset_base_url)})",
-        "",
-        f"![本期 vs 上期]({chart_link('period-comparison-365d.svg', asset_base_url)})",
-        "",
-        f"![一週音樂作息]({chart_link('weekly-listening-clock-365d.svg', asset_base_url)})",
-        "",
-        f"![五個值得記住的日子]({chart_link('memorable-days-365d.svg', asset_base_url)})",
-        "",
-        f"![初見、重逢、長情]({chart_link('listening-status-365d.svg', asset_base_url)})",
-        "",
-        f"![一首歌與你的關係]({chart_link('track-relationship-365d.svg', asset_base_url)})",
-        "",
-        f"![重逢雷達]({chart_link('reunion-radar-365d.svg', asset_base_url)})",
-        "",
-        f"![被遺忘的前期愛歌]({chart_link('forgotten-favorites-365d.svg', asset_base_url)})",
-        "",
-        f"![歌手王朝]({chart_link('artist-dynasty-365d.svg', asset_base_url)})",
+        build_period_navigation(page_base_url),
         "",
     ]
-
-    for entity, label in ENTITY_LABELS.items():
-        lines.extend([f"## Top {label}", ""])
-        for days in WINDOWS:
-            filename = f"top-{entity}-{slug_window(days)}.svg"
-            lines.append(f"![{window_label(days)} Top {label}]({chart_link(filename, asset_base_url)})")
-            lines.append("")
 
     lines.append("<!-- LASTFM-CHARTS:END -->")
     return "\n".join(lines)
@@ -758,6 +861,19 @@ def parse_args() -> argparse.Namespace:
             "Defaults to local charts/ paths."
         ),
     )
+    parser.add_argument(
+        "--pages-dir",
+        default=os.environ.get("LASTFM_PERIOD_PAGES_DIR"),
+        help=(
+            "Directory for period Markdown pages. "
+            "Defaults to a periods/ directory beside README."
+        ),
+    )
+    parser.add_argument(
+        "--page-base-url",
+        default=os.environ.get("LASTFM_PERIOD_PAGE_BASE_URL", ""),
+        help="Optional base URL for period page links written to README and pages.",
+    )
     return parser.parse_args()
 
 
@@ -767,6 +883,7 @@ def main() -> int:
     data_path = Path(args.data)
     charts_dir = Path(args.charts_dir)
     readme_path = Path(args.readme)
+    pages_dir = Path(args.pages_dir) if args.pages_dir else readme_path.parent / PERIOD_PAGES_DIRNAME
 
     records = read_scrobbles(data_path)
     now_local = datetime.now(timezone)
@@ -822,6 +939,14 @@ def main() -> int:
     )
 
     charts_dir.mkdir(parents=True, exist_ok=True)
+    period_pages = write_period_pages(
+        pages_dir,
+        generated_at,
+        args.timezone,
+        args.asset_base_url,
+        args.page_base_url,
+    )
+    manifest["period_pages"] = [path.name for path in period_pages]
     (charts_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
@@ -829,9 +954,17 @@ def main() -> int:
     )
     update_readme(
         readme_path,
-        build_readme_section(generated_at, args.timezone, args.asset_base_url),
+        build_readme_section(
+            generated_at,
+            args.timezone,
+            args.asset_base_url,
+            args.page_base_url,
+        ),
     )
-    print(f"Generated {len(manifest['charts'])} charts in {charts_dir}.")
+    print(
+        f"Generated {len(manifest['charts'])} charts in {charts_dir} "
+        f"and {len(period_pages)} period pages in {pages_dir}."
+    )
     return 0
 
 

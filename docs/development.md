@@ -1,14 +1,15 @@
 # 開發與維護細節
 
-這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再產生同一分支 `charts/` 裡的 SVG 圖表。`main` 分支保留程式、文件與穩定 README；README 直接引用 `generated` 分支上的 SVG。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
+這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再產生同一分支 `charts/` 裡的 SVG 圖表與 `periods/` 期間頁面。`main` 分支保留程式、文件與穩定 README；README 依統計天數連到 `generated` 分支上的期間頁面。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
 
 ## 架構
 
 - `scripts/fetch_lastfm.py`：呼叫 Last.fm `user.getRecentTracks`，抓取新 scrobble，去重後寫回 JSONL。
-- `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜與總覽 SVG。
+- `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜、總覽 SVG 與期間 Markdown 頁面。
 - `scripts/recap_charts.py`：產生區間自適應的 Recap 分析 SVG；不負責決定 rolling window 或 release 日曆邊界。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
+- `periods/`：依 1、7、14、30、90、365 天分組的 Markdown 頁面；由 `generated` 分支追蹤。
 - `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
 - `scripts/generate_calendar_release_charts.py`：依單一日曆區間產生 release 專用 SVG 圖表。
 - `.github/workflows/update-lastfm.yml`：每日資料抓取、滾動圖表產生與 `generated` 分支 commit。
@@ -25,9 +26,10 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 - `data/scrobbles.jsonl`
 - `charts/*.svg`
 - `charts/manifest.json`
-- `README.md`，可保留由 `scripts/generate_charts.py` 產生的相對路徑圖表區塊
+- `periods/*.md`
+- `README.md`，保留由 `scripts/generate_charts.py` 產生的期間頁面連結
 
-`main` 的 README 使用 `https://github.com/minhung1126/lastfm-me/blob/generated/charts/...?raw=1` 讀取 SVG，所以 README 本身不需要每日更新。這種同站 URL 對 private repo 比 `raw.githubusercontent.com` 更穩定。
+`main` 的 README 使用 `https://github.com/minhung1126/lastfm-me/blob/generated/periods/...` 連到期間頁面，所以 README 本身不需要每日更新。期間頁面再以相對路徑讀取同一分支的 SVG，對 private repo 也能維持在 GitHub 的權限範圍內。
 
 第一次切換到此模型時，請先從切換前仍含有資料與圖表的 commit 建立並推送 `generated` 分支，再合併移除 `main` 產物的變更：
 
@@ -38,7 +40,7 @@ git push -u origin generated
 git switch main
 ```
 
-`generated` 第一次可以先從 `main` 複製出來；每日 workflow 會在下一次更新時移除 source-only 檔案，只保留 `data/`、`charts/` 和 generated README。若 `generated` 分支尚不存在，兩個 workflow 的 checkout step 會失敗，這是刻意避免空資料覆蓋既有歷史。
+`generated` 第一次可以先從 `main` 複製出來；每日 workflow 會在下一次更新時移除 source-only 檔案，只保留 `data/`、`charts/`、`periods/` 和 generated README。若 `generated` 分支尚不存在，兩個 workflow 的 checkout step 會失敗，這是刻意避免空資料覆蓋既有歷史。
 
 ## GitHub Secrets
 
@@ -105,6 +107,8 @@ $env:LASTFM_TIMEZONE="Asia/Taipei"
 python scripts/fetch_lastfm.py --data ..\lastfm-me-generated\data\scrobbles.jsonl
 python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir ..\lastfm-me-generated\charts --readme ..\lastfm-me-generated\README.md
 ```
+
+期間頁面預設產生在 README 旁的 `periods/`，上述命令因此會同時更新 `..\lastfm-me-generated\periods\*.md`。若要改位置，可加上 `--pages-dir`。
 
 其中 `..\lastfm-me-generated` 建議用 `git worktree add ..\lastfm-me-generated generated` 建立，讓開發中的 `main` 不會被資料與 SVG 產物污染。
 

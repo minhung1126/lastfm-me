@@ -6,8 +6,8 @@
 
 - 主要語言是 Python，且目前刻意不使用第三方套件。
 - 不要把 API key、使用者 token、`.env` 或任何 secret commit 進 repo。
-- `data/scrobbles.jsonl` 和 `charts/` 是預期由 `generated` 分支追蹤的輸出；`main` 只保留程式、workflow、文件與穩定 README。
-- 不要手動編輯 `charts/*.svg`；請修改 `scripts/generate_charts.py` 或 `scripts/recap_charts.py` 後在 `generated` 分支或暫存輸出目錄重新產生。
+- `data/scrobbles.jsonl`、`charts/` 和 `periods/` 是預期由 `generated` 分支追蹤的輸出；`main` 只保留程式、workflow、文件與穩定 README。
+- 不要手動編輯 `charts/*.svg` 或 `periods/*.md`；請修改 `scripts/generate_charts.py` 或 `scripts/recap_charts.py` 後在 `generated` 分支或暫存輸出目錄重新產生。
 - 文件以繁體中文為主。
 
 ## 常用命令
@@ -55,7 +55,7 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 ## 重要檔案
 
 - `scripts/fetch_lastfm.py`：Last.fm API 抓取、去重、JSONL 寫入。
-- `scripts/generate_charts.py`：統計、SVG 圖表、README 圖表區塊。
+- `scripts/generate_charts.py`：統計、SVG 圖表、期間 Markdown 與 README 導覽區塊。
 - `scripts/recap_charts.py`：區間自適應 Recap 統計與 SVG 圖表。
 - `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
 - `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
