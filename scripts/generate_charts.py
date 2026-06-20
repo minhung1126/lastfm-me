@@ -866,7 +866,27 @@ def parse_args() -> argparse.Namespace:
         default=os.environ.get("LASTFM_PERIOD_PAGE_BASE_URL", ""),
         help="Optional base URL for period page links written to README and pages.",
     )
+    parser.add_argument(
+        "--source-commit",
+        default=os.environ.get("LASTFM_SOURCE_COMMIT", ""),
+        help="Source commit used to generate the output. Defaults to unknown.",
+    )
     return parser.parse_args()
+
+
+def build_manifest(
+    generated_at: datetime,
+    timezone_name: str,
+    record_count: int,
+    source_commit: str,
+) -> dict[str, Any]:
+    return {
+        "generated_at": generated_at.isoformat(),
+        "source_commit": source_commit.strip() or "unknown",
+        "timezone": timezone_name,
+        "record_count": record_count,
+        "charts": [],
+    }
 
 
 def main() -> int:
@@ -882,12 +902,12 @@ def main() -> int:
     today = now_local.date()
     generated_at = now_local.replace(microsecond=0)
 
-    manifest: dict[str, Any] = {
-        "generated_at": generated_at.isoformat(),
-        "timezone": args.timezone,
-        "record_count": len(records),
-        "charts": [],
-    }
+    manifest = build_manifest(
+        generated_at,
+        args.timezone,
+        len(records),
+        args.source_commit,
+    )
 
     for entity in ENTITY_LABELS:
         for days in WINDOWS:

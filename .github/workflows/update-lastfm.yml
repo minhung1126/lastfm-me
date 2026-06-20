@@ -54,6 +54,10 @@ jobs:
         working-directory: source
         run: python -m compileall scripts
 
+      - name: Run unit tests
+        working-directory: source
+        run: python -m unittest discover -s tests -v
+
       - name: Keep generated branch output-only
         working-directory: generated
         run: |
@@ -69,7 +73,12 @@ jobs:
         run: python source/scripts/fetch_lastfm.py --data generated/data/scrobbles.jsonl
 
       - name: Generate charts
-        run: python source/scripts/generate_charts.py --data generated/data/scrobbles.jsonl --charts-dir generated/charts --readme generated/README.md
+        run: |
+          python source/scripts/generate_charts.py \
+            --data generated/data/scrobbles.jsonl \
+            --charts-dir generated/charts \
+            --readme generated/README.md \
+            --source-commit "$(git -C source rev-parse HEAD)"
 
       - name: Commit generated updates
         working-directory: generated

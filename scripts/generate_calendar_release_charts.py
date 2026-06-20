@@ -41,6 +41,7 @@ def write_manifest(
     start: date,
     end_exclusive: date,
     record_count: int,
+    source_commit: str,
     charts: list[dict[str, Any]],
 ) -> None:
     manifest = {
@@ -50,6 +51,7 @@ def write_manifest(
         "start_date": start.isoformat(),
         "end_date": (end_exclusive - timedelta(days=1)).isoformat(),
         "record_count": record_count,
+        "source_commit": source_commit.strip() or "unknown",
         "charts": charts,
     }
     path.write_text(
@@ -83,6 +85,11 @@ def parse_args() -> argparse.Namespace:
         "--cadence-label",
         required=True,
         help="Human-readable period label, such as 週報 or 月報.",
+    )
+    parser.add_argument(
+        "--source-commit",
+        default=os.environ.get("LASTFM_SOURCE_COMMIT", ""),
+        help="Source commit used to generate the output. Defaults to unknown.",
     )
     return parser.parse_args()
 
@@ -146,6 +153,7 @@ def main() -> int:
         start=start,
         end_exclusive=end_exclusive,
         record_count=len(records),
+        source_commit=args.source_commit,
         charts=charts,
     )
 

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -8,10 +10,29 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+from generate_calendar_release_charts import write_manifest  # noqa: E402
 from plan_calendar_releases import due_releases  # noqa: E402
 
 
 class CalendarReleaseTests(unittest.TestCase):
+    def test_release_manifest_records_source_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            manifest_path = Path(temporary_directory) / "manifest.json"
+            write_manifest(
+                path=manifest_path,
+                title="Last.fm 月報 2026-06",
+                cadence_label="月報",
+                timezone_name="Asia/Taipei",
+                start=date(2026, 6, 1),
+                end_exclusive=date(2026, 7, 1),
+                record_count=42,
+                source_commit="abc123",
+                charts=[],
+            )
+
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["source_commit"], "abc123")
+
     def test_regular_sunday_keeps_weekly_period(self) -> None:
         plans = due_releases(date(2026, 6, 21), "Asia/Taipei")
 

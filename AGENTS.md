@@ -27,6 +27,10 @@ python -m unittest discover -s tests -v
 只產生圖表與 generated README：
 
 ```powershell
+git fetch origin generated
+git switch generated
+git merge --ff-only origin/generated
+git switch main
 git worktree add ..\lastfm-me-generated generated
 python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.jsonl --charts-dir ..\lastfm-me-generated\charts --readme ..\lastfm-me-generated\README.md
 ```

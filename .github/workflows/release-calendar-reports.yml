@@ -49,6 +49,10 @@ jobs:
         working-directory: source
         run: python -m compileall scripts
 
+      - name: Run unit tests
+        working-directory: source
+        run: python -m unittest discover -s tests -v
+
       - name: Plan calendar releases
         id: calendar_releases
         working-directory: source
@@ -86,6 +90,7 @@ jobs:
                 --end "$end_date" \
                 --title "$title" \
                 --cadence-label "$cadence_label" \
+                --source-commit "$(git rev-parse HEAD)" \
                 --output-dir "$chart_dir"
 
               gh release create "$tag" \

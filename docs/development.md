@@ -110,7 +110,17 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 
 期間頁面預設產生在 README 旁的 `periods/`，上述命令因此會同時更新 `..\lastfm-me-generated\periods\*.md`。若要改位置，可加上 `--pages-dir`。
 
-其中 `..\lastfm-me-generated` 建議用 `git worktree add ..\lastfm-me-generated generated` 建立，讓開發中的 `main` 不會被資料與 SVG 產物污染。
+其中 `..\lastfm-me-generated` 建議用獨立 worktree 建立，讓開發中的 `main` 不會被資料與 SVG 產物污染。建立前先將本地 `generated` fast-forward 到遠端，避免從過期資料開始產生圖表：
+
+```powershell
+git fetch origin generated
+git switch generated
+git merge --ff-only origin/generated
+git switch main
+git worktree add ..\lastfm-me-generated generated
+```
+
+若 `git merge --ff-only` 失敗，表示本地 `generated` 含有未推送或已分叉的 commit；請先保留或處理這些變更，不要直接覆蓋。
 
 只檢查圖表產生流程，不連 Last.fm，並把輸出放到暫存目錄：
 

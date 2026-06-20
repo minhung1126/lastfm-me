@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from generate_charts import (  # noqa: E402
     WINDOWS,
+    build_manifest,
     build_period_page,
     build_readme_section,
     write_period_pages,
@@ -21,6 +22,17 @@ GENERATED_AT = datetime(2026, 6, 20, 0, 20, 0)
 
 
 class PeriodPageTests(unittest.TestCase):
+    def test_manifest_records_source_commit(self) -> None:
+        manifest = build_manifest(
+            GENERATED_AT,
+            "Asia/Taipei",
+            42,
+            "abc123",
+        )
+
+        self.assertEqual(manifest["source_commit"], "abc123")
+        self.assertEqual(manifest["record_count"], 42)
+
     def test_readme_keeps_overview_and_recap_but_indexes_rankings(self) -> None:
         section = build_readme_section(GENERATED_AT, "Asia/Taipei")
 
