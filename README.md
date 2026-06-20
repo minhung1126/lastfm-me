@@ -5,7 +5,7 @@
 設定方式與 release 規則請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
 
 <!-- LASTFM-CHARTS:START -->
-_更新時間：2026-06-20 18:49:34 (Asia/Taipei)_
+_更新時間：2026-06-20 19:06:05 (Asia/Taipei)_
 
 ## 總覽
 
@@ -37,46 +37,10 @@ _更新時間：2026-06-20 18:49:34 (Asia/Taipei)_
 
 ![歌手王朝](charts/artist-dynasty-365d.svg)
 
-## Top 歌曲
+## 依期間查看
 
-![昨日 Top 歌曲](charts/top-tracks-1d.svg)
+每頁集中同一期間的歌曲、專輯與歌手排行。
 
-![前 7 天 Top 歌曲](charts/top-tracks-7d.svg)
-
-![前 14 天 Top 歌曲](charts/top-tracks-14d.svg)
-
-![前 30 天 Top 歌曲](charts/top-tracks-30d.svg)
-
-![前 90 天 Top 歌曲](charts/top-tracks-90d.svg)
-
-![前 365 天 Top 歌曲](charts/top-tracks-365d.svg)
-
-## Top 專輯
-
-![昨日 Top 專輯](charts/top-albums-1d.svg)
-
-![前 7 天 Top 專輯](charts/top-albums-7d.svg)
-
-![前 14 天 Top 專輯](charts/top-albums-14d.svg)
-
-![前 30 天 Top 專輯](charts/top-albums-30d.svg)
-
-![前 90 天 Top 專輯](charts/top-albums-90d.svg)
-
-![前 365 天 Top 專輯](charts/top-albums-365d.svg)
-
-## Top 歌手
-
-![昨日 Top 歌手](charts/top-artists-1d.svg)
-
-![前 7 天 Top 歌手](charts/top-artists-7d.svg)
-
-![前 14 天 Top 歌手](charts/top-artists-14d.svg)
-
-![前 30 天 Top 歌手](charts/top-artists-30d.svg)
-
-![前 90 天 Top 歌手](charts/top-artists-90d.svg)
-
-![前 365 天 Top 歌手](charts/top-artists-365d.svg)
+[昨日](periods/1d.md) · [前 7 天](periods/7d.md) · [前 14 天](periods/14d.md) · [前 30 天](periods/30d.md) · [前 90 天](periods/90d.md) · [前 365 天](periods/365d.md)
 
 <!-- LASTFM-CHARTS:END -->
