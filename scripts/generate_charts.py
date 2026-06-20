@@ -722,32 +722,6 @@ def build_period_page(
         "",
     ]
 
-    if days == 90:
-        lines.extend(
-            [
-                "## 歌手趨勢",
-                "",
-                f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', chart_base)})",
-                "",
-            ]
-        )
-
-    if days == 365:
-        lines.extend(
-            [
-                "## 年度總覽",
-                "",
-                f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', chart_base)})",
-                "",
-                f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', chart_base)})",
-                "",
-                "## Recap 分析",
-                "",
-            ]
-        )
-        for filename, alt_text in RECAP_PAGE_CHARTS:
-            lines.extend([f"![{alt_text}]({chart_link(filename, chart_base)})", ""])
-
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -787,13 +761,31 @@ def build_readme_section(
         "<!-- LASTFM-CHARTS:START -->",
         f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
         "",
-        "## 依期間查看",
+        "## 總覽",
         "",
-        "每頁集中同一期間的歌曲、專輯與歌手紀錄；90 天頁另有歌手趨勢，365 天頁包含年度總覽與 Recap。",
+        f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', asset_base_url)})",
         "",
-        build_period_navigation(page_base_url),
+        f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', asset_base_url)})",
+        "",
+        f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', asset_base_url)})",
+        "",
+        "## Recap 分析",
         "",
     ]
+
+    for filename, alt_text in RECAP_PAGE_CHARTS:
+        lines.extend([f"![{alt_text}]({chart_link(filename, asset_base_url)})", ""])
+
+    lines.extend(
+        [
+            "## 依期間查看",
+            "",
+            "每頁集中同一期間的歌曲、專輯與歌手排行。",
+            "",
+            build_period_navigation(page_base_url),
+            "",
+        ]
+    )
 
     lines.append("<!-- LASTFM-CHARTS:END -->")
     return "\n".join(lines)

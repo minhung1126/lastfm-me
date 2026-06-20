@@ -1,6 +1,6 @@
 # 開發與維護細節
 
-這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再產生同一分支 `charts/` 裡的 SVG 圖表與 `periods/` 期間頁面。`main` 分支保留程式、文件與穩定 README；README 依統計天數連到 `generated` 分支上的期間頁面。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
+這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再產生同一分支 `charts/` 裡的 SVG 圖表與 `periods/` 期間頁面。`main` 分支保留程式、文件與穩定 README；README 直接顯示總覽與 Recap，並依統計天數連到 `generated` 分支上的排行榜期間頁面。日曆週期報告由另一個 workflow 在每日更新成功後接著建立。
 
 ## 架構
 
@@ -27,9 +27,9 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 - `charts/*.svg`
 - `charts/manifest.json`
 - `periods/*.md`
-- `README.md`，保留由 `scripts/generate_charts.py` 產生的期間頁面連結
+- `README.md`，保留由 `scripts/generate_charts.py` 產生的總覽、Recap 與期間頁面連結
 
-`main` 的 README 使用 `https://github.com/minhung1126/lastfm-me/blob/generated/periods/...` 連到期間頁面，所以 README 本身不需要每日更新。期間頁面再以相對路徑讀取同一分支的 SVG，對 private repo 也能維持在 GitHub 的權限範圍內。
+`main` 的 README 直接引用 `generated` 分支的總覽與 Recap SVG，並使用 `https://github.com/minhung1126/lastfm-me/blob/generated/periods/...` 連到排行榜期間頁面，所以 README 本身不需要每日更新。期間頁面再以相對路徑讀取同一分支的 SVG，對 private repo 也能維持在 GitHub 的權限範圍內。
 
 第一次切換到此模型時，請先從切換前仍含有資料與圖表的 commit 建立並推送 `generated` 分支，再合併移除 `main` 產物的變更：
 

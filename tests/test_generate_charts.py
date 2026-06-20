@@ -21,12 +21,14 @@ GENERATED_AT = datetime(2026, 6, 20, 0, 20, 0)
 
 
 class PeriodPageTests(unittest.TestCase):
-    def test_readme_is_a_period_index_instead_of_an_image_wall(self) -> None:
+    def test_readme_keeps_overview_and_recap_but_indexes_rankings(self) -> None:
         section = build_readme_section(GENERATED_AT, "Asia/Taipei")
 
+        self.assertIn("![每日 scrobble 數](charts/daily-scrobbles-365d.svg)", section)
+        self.assertIn("![Recap 總覽](charts/recap-overview-365d.svg)", section)
         self.assertIn("[昨日](periods/1d.md)", section)
         self.assertIn("[前 365 天](periods/365d.md)", section)
-        self.assertNotIn("![", section)
+        self.assertNotIn("top-tracks-1d.svg", section)
 
     def test_each_period_page_groups_all_rankings_for_that_window(self) -> None:
         page = build_period_page(7, GENERATED_AT, "Asia/Taipei")
@@ -37,14 +39,14 @@ class PeriodPageTests(unittest.TestCase):
         self.assertIn("../charts/top-artists-7d.svg", page)
         self.assertNotIn("top-tracks-14d.svg", page)
 
-    def test_special_analysis_is_kept_on_the_matching_period_page(self) -> None:
+    def test_overview_and_recap_are_not_duplicated_in_period_pages(self) -> None:
         ninety_days = build_period_page(90, GENERATED_AT, "Asia/Taipei")
         year = build_period_page(365, GENERATED_AT, "Asia/Taipei")
 
-        self.assertIn("top-artists-trend-90d.svg", ninety_days)
+        self.assertNotIn("top-artists-trend-90d.svg", ninety_days)
         self.assertNotIn("recap-overview-365d.svg", ninety_days)
-        self.assertIn("daily-scrobbles-365d.svg", year)
-        self.assertIn("recap-overview-365d.svg", year)
+        self.assertNotIn("daily-scrobbles-365d.svg", year)
+        self.assertNotIn("recap-overview-365d.svg", year)
 
     def test_writer_creates_one_markdown_file_per_window(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
