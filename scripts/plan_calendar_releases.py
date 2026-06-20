@@ -60,7 +60,7 @@ def release_body(
             "",
             f"- 期間：{format_range(start, end)}（{timezone_name}）",
             f"- Tag：`{tag}`",
-            "- Release assets：`daily-scrobbles.svg`、`top-tracks.svg`、`top-albums.svg`、`top-artists.svg`、`manifest.json`",
+            "- Release assets：每日播放、Top 排行榜、Recap 分析共 14 張 SVG，以及 `manifest.json`",
             "- Source code：GitHub 會自動提供此 tag 對應的 repo source archive，包含 `data/scrobbles.jsonl`、`charts/` 與 README 的當下快照",
             "",
             "所有統計日期都以設定的 Last.fm 本地時區計算，並且只包含已完成的本地日。",

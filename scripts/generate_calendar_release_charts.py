@@ -17,6 +17,7 @@ from generate_charts import (
     render_top_charts_for_period,
     top_limit_for_days,
 )
+from recap_charts import generate_recap_charts_for_period
 
 
 DEFAULT_DATA_PATH = Path("data/scrobbles.jsonl")
@@ -122,6 +123,17 @@ def main() -> int:
             end_exclusive=end_exclusive,
             title_prefix=args.cadence_label,
             top_limit=top_limit,
+            relative_manifest_paths=True,
+        )
+    )
+    charts.extend(
+        generate_recap_charts_for_period(
+            records=records,
+            timezone=timezone,
+            output_dir=output_dir,
+            start=start,
+            end_exclusive=end_exclusive,
+            period_label=args.cadence_label,
             relative_manifest_paths=True,
         )
     )

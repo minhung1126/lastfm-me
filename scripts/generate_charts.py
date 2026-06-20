@@ -14,6 +14,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from recap_charts import generate_recap_charts_for_period
+
 
 DATA_PATH = Path("data/scrobbles.jsonl")
 CHARTS_DIR = Path("charts")
@@ -659,6 +661,28 @@ def build_readme_section(
         "",
         f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', asset_base_url)})",
         "",
+        "## Recap 分析",
+        "",
+        f"![Recap 總覽]({chart_link('recap-overview-365d.svg', asset_base_url)})",
+        "",
+        f"![Top 歌手冠軍爭奪戰]({chart_link('artist-sprint-365d.svg', asset_base_url)})",
+        "",
+        f"![本期 vs 上期]({chart_link('period-comparison-365d.svg', asset_base_url)})",
+        "",
+        f"![一週音樂作息]({chart_link('weekly-listening-clock-365d.svg', asset_base_url)})",
+        "",
+        f"![五個值得記住的日子]({chart_link('memorable-days-365d.svg', asset_base_url)})",
+        "",
+        f"![初見、重逢、長情]({chart_link('listening-status-365d.svg', asset_base_url)})",
+        "",
+        f"![一首歌與你的關係]({chart_link('track-relationship-365d.svg', asset_base_url)})",
+        "",
+        f"![重逢雷達]({chart_link('reunion-radar-365d.svg', asset_base_url)})",
+        "",
+        f"![被遺忘的前期愛歌]({chart_link('forgotten-favorites-365d.svg', asset_base_url)})",
+        "",
+        f"![歌手王朝]({chart_link('artist-dynasty-365d.svg', asset_base_url)})",
+        "",
     ]
 
     for entity, label in ENTITY_LABELS.items():
@@ -784,6 +808,17 @@ def main() -> int:
             {"path": str(charts_dir / "calendar-heatmap-365d.svg").replace("\\", "/"), "type": "heatmap"},
             {"path": str(charts_dir / "top-artists-trend-90d.svg").replace("\\", "/"), "type": "trend"},
         ]
+    )
+    manifest["charts"].extend(
+        generate_recap_charts_for_period(
+            records=records,
+            timezone=timezone,
+            output_dir=charts_dir,
+            start=today - timedelta(days=365),
+            end_exclusive=today,
+            period_label="前 365 天",
+            filename_suffix="-365d",
+        )
     )
 
     charts_dir.mkdir(parents=True, exist_ok=True)

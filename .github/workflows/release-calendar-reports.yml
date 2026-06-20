@@ -89,10 +89,7 @@ jobs:
                 --output-dir "$chart_dir"
 
               gh release create "$tag" \
-                "$chart_dir/daily-scrobbles.svg" \
-                "$chart_dir/top-tracks.svg" \
-                "$chart_dir/top-albums.svg" \
-                "$chart_dir/top-artists.svg" \
+                "$chart_dir"/*.svg \
                 "$chart_dir/manifest.json" \
                 --target "$TARGET_COMMIT" \
                 --title "$title" \

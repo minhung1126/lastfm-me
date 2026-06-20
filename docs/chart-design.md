@@ -40,6 +40,25 @@ Top N 設計：
 
 `top-artists-trend-90d.svg`：前 90 天 Top 歌手趨勢。先找出 90 天內播放最多的前 8 位歌手，再用每 7 天一組的折線表示口味變化。
 
+## Recap 分析
+
+Recap 是額外的分析層，不取代原本 1、7、14、30、90、365 天排行榜，也不改變週、月、季、半年、年的日曆邊界。README 固定顯示前 365 天；日曆 release 則使用該 release 原本的精確起訖日。
+
+區間內的時間分箱會自動調整：14 天以下按日、120 天以下每 7 天、較長區間按月。分箱只影響圖形呈現，不會擴張或縮短統計期間。
+
+- `recap-overview-365d.svg`：總播放、活躍日、歌曲、歌手、專輯、重播率、最長連續活躍日與最忙碌日。
+- `artist-sprint-365d.svg`：期間總播放前五名歌手在各分箱中的排名變化；未進入當期前五名顯示為榜外。
+- `period-comparison-365d.svg`：本期與緊接在前、相同長度區間的比較。若舊資料尚未保存完整，仍只依可見資料計算並明確標示。
+- `weekly-listening-clock-365d.svg`：星期與本地小時組成的 7×24 熱度圖。
+- `memorable-days-365d.svg`：以固定規則選出播放最多、最專一、探索最多、專輯沉浸與久別重逢日；同一天可能獲得多個稱號。
+- `listening-status-365d.svg`：將播放分成資料庫初見、相隔至少 90 天重逢、近期熟客。初見不代表人生第一次聽到。
+- `track-relationship-365d.svg`：以前 24 首歌曲的播放次數與活躍日數呈現短暫熱戀、長期陪伴、偶然想起與穩定熟客。
+- `reunion-radar-365d.svg`：列出本期回歸、且能在保存資料中找到至少相隔 14 天前次播放的歌曲。
+- `forgotten-favorites-365d.svg`：從期間前段 Top 20 找出最近四分之一期間未再播放的歌曲；365 天圖的最近區段約為 90 天。
+- `artist-dynasty-365d.svg`：顯示各分箱的冠軍歌手、冠軍期數與最長連霸。
+
+日曆 release 使用相同檔名但不含 `-365d` 後綴，例如 `recap-overview.svg`。所有演算法只使用已保存的 scrobble，不會把播放筆數推估為聆聽分鐘。
+
 ## 檔名規則
 
 - `charts/top-tracks-1d.svg`
@@ -54,12 +73,13 @@ Top N 設計：
 
 ## Release 專用圖表
 
-日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡讀取 `generated` 分支資料後即時產生，直接以散檔 release assets 上傳，不追蹤在 `main` 裡。每個 release 固定包含：
+日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡讀取 `generated` 分支資料後即時產生，直接以散檔 release assets 上傳，不追蹤在 `main` 裡。每個 release 固定包含 14 張 SVG：
 
 - `daily-scrobbles.svg`：該日曆區間每天的播放量。
 - `top-tracks.svg`：該日曆區間 Top 歌曲。
 - `top-albums.svg`：該日曆區間 Top 專輯。
 - `top-artists.svg`：該日曆區間 Top 歌手。
+- 10 張無 `-365d` 後綴的 Recap 圖表。
 - `manifest.json`：區間、時區、資料筆數與圖表清單。
 
-README 圖表與 release 專用圖表共用 `scripts/generate_charts.py` 裡的日期區間渲染函式。README 仍用滑動天數視窗；release 則把日曆週期的起訖日傳入同一套函式。
+排行榜與每日播放圖共用 `scripts/generate_charts.py` 的日期區間渲染函式；Recap 圖表共用 `scripts/recap_charts.py`。README 仍用滑動天數視窗；release 則把日曆週期的起訖日原樣傳入。

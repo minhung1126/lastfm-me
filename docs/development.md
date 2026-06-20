@@ -6,6 +6,7 @@
 
 - `scripts/fetch_lastfm.py`：呼叫 Last.fm `user.getRecentTracks`，抓取新 scrobble，去重後寫回 JSONL。
 - `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜與總覽 SVG。
+- `scripts/recap_charts.py`：產生區間自適應的 Recap 分析 SVG；不負責決定 rolling window 或 release 日曆邊界。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
 - `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
@@ -69,7 +70,7 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 
 Python 腳本只負責日曆週期判斷、SVG 產生與打包，不會呼叫 GitHub API，也不會改變 `charts/*.svg` 的產生規則。
 
-Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上散的 `daily-scrobbles.svg`、`top-tracks.svg`、`top-albums.svg`、`top-artists.svg` 和 `manifest.json` assets。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
+Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上每日播放、三張 Top 排行榜、十張 Recap 分析圖與 `manifest.json`，共 14 張 SVG。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
 
 每日滾動圖表與日曆週期報告分成不同 workflow。週期 workflow 透過 `workflow_run` 接在每日 workflow 成功後，避免週期報告重複抓 Last.fm 或與每日 commit 互搶；同時保留清楚的責任邊界。週期差異用不同 tag、release title 和 release asset 區分。
 
@@ -154,4 +155,10 @@ Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；
 
 ## 依賴
 
-目前沒有第三方 Python 套件。圖表由 `scripts/generate_charts.py` 直接輸出 SVG，降低 GitHub Actions 失敗面積。
+目前沒有第三方 Python 套件。圖表由 `scripts/generate_charts.py` 與 `scripts/recap_charts.py` 直接輸出 SVG，降低 GitHub Actions 失敗面積。
+
+Recap 的單元測試也只使用標準函式庫：
+
+```powershell
+python -m unittest discover -s tests -v
+```
