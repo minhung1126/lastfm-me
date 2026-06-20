@@ -29,7 +29,7 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 - `periods/*.md`
 - `README.md`，保留由 `scripts/generate_charts.py` 產生的總覽、Recap 與期間頁面連結
 
-`main` 的 README 直接引用 `generated` 分支的總覽與 Recap SVG，並使用 `https://github.com/minhung1126/lastfm-me/blob/generated/periods/...` 連到排行榜期間頁面，所以 README 本身不需要每日更新。期間頁面再以相對路徑讀取同一分支的 SVG，對 private repo 也能維持在 GitHub 的權限範圍內。
+`main` 的 README 直接引用 `generated` 分支的總覽與 Recap SVG，並把圖片點擊目標明確設為同一分支的檔案頁；排行榜則使用 `https://github.com/minhung1126/lastfm-me/blob/generated/periods/...` 連到期間頁面，所以 README 本身不需要每日更新。期間頁面再以相對路徑讀取同一分支的 SVG，對 private repo 也能維持在 GitHub 的權限範圍內。
 
 第一次切換到此模型時，請先從切換前仍含有資料與圖表的 commit 建立並推送 `generated` 分支，再合併移除 `main` 產物的變更：
 
