@@ -8,67 +8,67 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="770" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 30 天 Top 專輯</text>
-<text x="32" y="80" class="subtitle">2026-05-21 至 2026-06-19 · 可排名 250 / 總播放 295 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-05-22 至 2026-06-20 · 可排名 361 / 總播放 414 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="720" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. 1st Mini Album &#x27;MANITO&#x27; - QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#0f766e"/>
-<text x="914.0" y="129" class="label" font-weight="650">25</text>
+<text x="914.0" y="129" class="label" font-weight="650">29</text>
 <text x="32" y="159" class="label"> 2. 3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
-<rect x="360" y="145" width="391.7" height="18" rx="4" fill="#0f766e"/>
-<text x="761.7" y="159" class="label" font-weight="650">18</text>
-<text x="32" y="189" class="label"> 3. 1st Single Album &#x27;Harmony from Discord&#x27; -…</text>
-<rect x="360" y="175" width="217.6" height="18" rx="4" fill="#0f766e"/>
-<text x="587.6" y="189" class="label" font-weight="650">10</text>
-<text x="32" y="219" class="label"> 4. 我其實一點都不酷 - 公館青少年 GGteens</text>
-<rect x="360" y="205" width="217.6" height="18" rx="4" fill="#0f766e"/>
-<text x="587.6" y="219" class="label" font-weight="650">10</text>
-<text x="32" y="249" class="label"> 5. 一個不屬於自己的地方 - 南西肯恩</text>
-<rect x="360" y="235" width="195.8" height="18" rx="4" fill="#0f766e"/>
-<text x="565.8" y="249" class="label" font-weight="650">9</text>
+<rect x="360" y="145" width="375.2" height="18" rx="4" fill="#0f766e"/>
+<text x="745.2" y="159" class="label" font-weight="650">20</text>
+<text x="32" y="189" class="label"> 3. 3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
+<rect x="360" y="175" width="337.7" height="18" rx="4" fill="#0f766e"/>
+<text x="707.7" y="189" class="label" font-weight="650">18</text>
+<text x="32" y="219" class="label"> 4. LATE O&#x27; CLOCK - Latency</text>
+<rect x="360" y="205" width="318.9" height="18" rx="4" fill="#0f766e"/>
+<text x="688.9" y="219" class="label" font-weight="650">17</text>
+<text x="32" y="249" class="label"> 5. 1st Single Album &#x27;Harmony from Discord&#x27; -…</text>
+<rect x="360" y="235" width="262.6" height="18" rx="4" fill="#0f766e"/>
+<text x="632.6" y="249" class="label" font-weight="650">14</text>
 <text x="32" y="279" class="label"> 6. 2nd Mini Album &#x27;Algorithm&#x27;s Blossom&#x27; - QW…</text>
-<rect x="360" y="265" width="174.1" height="18" rx="4" fill="#0f766e"/>
-<text x="544.1" y="279" class="label" font-weight="650">8</text>
-<text x="32" y="309" class="label"> 7. 3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
-<rect x="360" y="295" width="174.1" height="18" rx="4" fill="#0f766e"/>
-<text x="544.1" y="309" class="label" font-weight="650">8</text>
-<text x="32" y="339" class="label"> 8. 4th Mini Album &#x27;CEREMONY&#x27; - QWER</text>
-<rect x="360" y="325" width="174.1" height="18" rx="4" fill="#0f766e"/>
-<text x="544.1" y="339" class="label" font-weight="650">8</text>
-<text x="32" y="369" class="label"> 9. 今天明天 - 公館青少年 GGteens</text>
-<rect x="360" y="355" width="174.1" height="18" rx="4" fill="#0f766e"/>
-<text x="544.1" y="369" class="label" font-weight="650">8</text>
-<text x="32" y="399" class="label">10. RE : LOVE - Apink</text>
-<rect x="360" y="385" width="152.3" height="18" rx="4" fill="#0f766e"/>
-<text x="522.3" y="399" class="label" font-weight="650">7</text>
-<text x="32" y="429" class="label">11. REVIVE+ - IVE</text>
-<rect x="360" y="415" width="152.3" height="18" rx="4" fill="#0f766e"/>
-<text x="522.3" y="429" class="label" font-weight="650">7</text>
-<text x="32" y="459" class="label">12. 那麼我想再擁有自己 - 南西肯恩</text>
-<rect x="360" y="445" width="152.3" height="18" rx="4" fill="#0f766e"/>
-<text x="522.3" y="459" class="label" font-weight="650">7</text>
+<rect x="360" y="265" width="262.6" height="18" rx="4" fill="#0f766e"/>
+<text x="632.6" y="279" class="label" font-weight="650">14</text>
+<text x="32" y="309" class="label"> 7. 4th Mini Album &#x27;CEREMONY&#x27; - QWER</text>
+<rect x="360" y="295" width="243.9" height="18" rx="4" fill="#0f766e"/>
+<text x="613.9" y="309" class="label" font-weight="650">13</text>
+<text x="32" y="339" class="label"> 8. 我其實一點都不酷 - 公館青少年 GGteens</text>
+<rect x="360" y="325" width="243.9" height="18" rx="4" fill="#0f766e"/>
+<text x="613.9" y="339" class="label" font-weight="650">13</text>
+<text x="32" y="369" class="label"> 9. 一個不屬於自己的地方 - 南西肯恩</text>
+<rect x="360" y="355" width="225.1" height="18" rx="4" fill="#0f766e"/>
+<text x="595.1" y="369" class="label" font-weight="650">12</text>
+<text x="32" y="399" class="label">10. REVIVE+ - IVE</text>
+<rect x="360" y="385" width="187.6" height="18" rx="4" fill="#0f766e"/>
+<text x="557.6" y="399" class="label" font-weight="650">10</text>
+<text x="32" y="429" class="label">11. 今天明天 - 公館青少年 GGteens</text>
+<rect x="360" y="415" width="187.6" height="18" rx="4" fill="#0f766e"/>
+<text x="557.6" y="429" class="label" font-weight="650">10</text>
+<text x="32" y="459" class="label">12. 花皮 - Sabrina 胡恂舞</text>
+<rect x="360" y="445" width="187.6" height="18" rx="4" fill="#0f766e"/>
+<text x="557.6" y="459" class="label" font-weight="650">10</text>
 <text x="32" y="489" class="label">13. 青少年觀察日記 - 公館青少年 GGteens</text>
-<rect x="360" y="475" width="152.3" height="18" rx="4" fill="#0f766e"/>
-<text x="522.3" y="489" class="label" font-weight="650">7</text>
-<text x="32" y="519" class="label">14. 花皮 - Sabrina 胡恂舞</text>
-<rect x="360" y="505" width="130.6" height="18" rx="4" fill="#0f766e"/>
-<text x="500.6" y="519" class="label" font-weight="650">6</text>
-<text x="32" y="549" class="label">15. LATE O&#x27; CLOCK - Latency</text>
-<rect x="360" y="535" width="108.8" height="18" rx="4" fill="#0f766e"/>
-<text x="478.8" y="549" class="label" font-weight="650">5</text>
-<text x="32" y="579" class="label">16. 美秀集團同名專輯 - 美秀集團</text>
-<rect x="360" y="565" width="108.8" height="18" rx="4" fill="#0f766e"/>
-<text x="478.8" y="579" class="label" font-weight="650">5</text>
-<text x="32" y="609" class="label">17. 蛻而求其刺 - 吾橋有水 FloodingBridge</text>
-<rect x="360" y="595" width="108.8" height="18" rx="4" fill="#0f766e"/>
-<text x="478.8" y="609" class="label" font-weight="650">5</text>
-<text x="32" y="639" class="label">18. Ceremony - QWER</text>
-<rect x="360" y="625" width="87.0" height="18" rx="4" fill="#0f766e"/>
-<text x="457.0" y="639" class="label" font-weight="650">4</text>
-<text x="32" y="669" class="label">19. I Do Me - KiiiKiii</text>
-<rect x="360" y="655" width="87.0" height="18" rx="4" fill="#0f766e"/>
-<text x="457.0" y="669" class="label" font-weight="650">4</text>
-<text x="32" y="699" class="label">20. It was love - Latency</text>
-<rect x="360" y="685" width="87.0" height="18" rx="4" fill="#0f766e"/>
-<text x="457.0" y="699" class="label" font-weight="650">4</text>
+<rect x="360" y="475" width="168.8" height="18" rx="4" fill="#0f766e"/>
+<text x="538.8" y="489" class="label" font-weight="650">9</text>
+<text x="32" y="519" class="label">14. RE : LOVE - Apink</text>
+<rect x="360" y="505" width="150.1" height="18" rx="4" fill="#0f766e"/>
+<text x="520.1" y="519" class="label" font-weight="650">8</text>
+<text x="32" y="549" class="label">15. 那麼我想再擁有自己 - 南西肯恩</text>
+<rect x="360" y="535" width="150.1" height="18" rx="4" fill="#0f766e"/>
+<text x="520.1" y="549" class="label" font-weight="650">8</text>
+<text x="32" y="579" class="label">16. 蛻而求其刺 - 吾橋有水 FloodingBridge</text>
+<rect x="360" y="565" width="131.3" height="18" rx="4" fill="#0f766e"/>
+<text x="501.3" y="579" class="label" font-weight="650">7</text>
+<text x="32" y="609" class="label">17. Why Be? - YB</text>
+<rect x="360" y="595" width="112.6" height="18" rx="4" fill="#0f766e"/>
+<text x="482.6" y="609" class="label" font-weight="650">6</text>
+<text x="32" y="639" class="label">18. Youth Promise (청춘서약) - QWER</text>
+<rect x="360" y="625" width="112.6" height="18" rx="4" fill="#0f766e"/>
+<text x="482.6" y="639" class="label" font-weight="650">6</text>
+<text x="32" y="669" class="label">19. 你是平靜的 - 南西肯恩</text>
+<rect x="360" y="655" width="112.6" height="18" rx="4" fill="#0f766e"/>
+<text x="482.6" y="669" class="label" font-weight="650">6</text>
+<text x="32" y="699" class="label">20. 美秀集團同名專輯 - 美秀集團</text>
+<rect x="360" y="685" width="112.6" height="18" rx="4" fill="#0f766e"/>
+<text x="482.6" y="699" class="label" font-weight="650">6</text>
 <text x="32" y="748" class="small">Top 20 · 橫向長條越長代表播放次數越多</text>
 </svg>

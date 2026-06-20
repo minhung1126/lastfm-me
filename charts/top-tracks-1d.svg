@@ -8,37 +8,37 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="470" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">昨日 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2026-06-19 · 36 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-20 · 119 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="420" stroke="#e5e7eb"/>
-<text x="32" y="129" class="label"> 1. Dear (눈물참기) - QWER</text>
+<text x="32" y="129" class="label"> 1. D-DAY - QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
-<text x="914.0" y="129" class="label" font-weight="650">18</text>
-<text x="32" y="159" class="label"> 2. #QWER - QWER</text>
-<rect x="360" y="145" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="159" class="label" font-weight="650">1</text>
-<text x="32" y="189" class="label"> 3. FINGERTIP - GFRIEND</text>
-<rect x="360" y="175" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="189" class="label" font-weight="650">1</text>
-<text x="32" y="219" class="label"> 4. Let’s Love - QWER</text>
-<rect x="360" y="205" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="219" class="label" font-weight="650">1</text>
-<text x="32" y="249" class="label"> 5. Season of Memories - GFRIEND</text>
-<rect x="360" y="235" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="249" class="label" font-weight="650">1</text>
-<text x="32" y="279" class="label"> 6. Sticky - Kiss of Life</text>
-<rect x="360" y="265" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="279" class="label" font-weight="650">1</text>
-<text x="32" y="309" class="label"> 7. UNREAL (LIZ Solo) - IVE</text>
-<rect x="360" y="295" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="309" class="label" font-weight="650">1</text>
-<text x="32" y="339" class="label"> 8. 九百九十次戀愛 - 公館青少年 GGteens</text>
-<rect x="360" y="325" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="339" class="label" font-weight="650">1</text>
-<text x="32" y="369" class="label"> 9. 今天明天 - 公館青少年 GGteens</text>
-<rect x="360" y="355" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="369" class="label" font-weight="650">1</text>
-<text x="32" y="399" class="label">10. 其實我一點都不酷 - 公館青少年 GGteens</text>
-<rect x="360" y="385" width="30.2" height="18" rx="4" fill="#dc2626"/>
-<text x="400.2" y="399" class="label" font-weight="650">1</text>
+<text x="914.0" y="129" class="label" font-weight="650">5</text>
+<text x="32" y="159" class="label"> 2. Goodbye My Sadness - QWER</text>
+<rect x="360" y="145" width="544.0" height="18" rx="4" fill="#dc2626"/>
+<text x="914.0" y="159" class="label" font-weight="650">5</text>
+<text x="32" y="189" class="label"> 3. Youth Promise (청춘서약) - QWER</text>
+<rect x="360" y="175" width="435.2" height="18" rx="4" fill="#dc2626"/>
+<text x="805.2" y="189" class="label" font-weight="650">4</text>
+<text x="32" y="219" class="label"> 4. Dear - QWER</text>
+<rect x="360" y="205" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="219" class="label" font-weight="650">3</text>
+<text x="32" y="249" class="label"> 5. It was love - Latency</text>
+<rect x="360" y="235" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="249" class="label" font-weight="650">3</text>
+<text x="32" y="279" class="label"> 6. LATENCY - Latency</text>
+<rect x="360" y="265" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="279" class="label" font-weight="650">3</text>
+<text x="32" y="309" class="label"> 7. MALIBU - Latency</text>
+<rect x="360" y="295" width="326.4" height="18" rx="4" fill="#dc2626"/>
+<text x="696.4" y="309" class="label" font-weight="650">3</text>
+<text x="32" y="339" class="label"> 8. Be Happy - QWER</text>
+<rect x="360" y="325" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="339" class="label" font-weight="650">2</text>
+<text x="32" y="369" class="label"> 9. Blue Whale - Jeong Eun Ji</text>
+<rect x="360" y="355" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="369" class="label" font-weight="650">2</text>
+<text x="32" y="399" class="label">10. Discord - QWER</text>
+<rect x="360" y="385" width="217.6" height="18" rx="4" fill="#dc2626"/>
+<text x="587.6" y="399" class="label" font-weight="650">2</text>
 <text x="32" y="448" class="small">Top 10 · 橫向長條越長代表播放次數越多</text>
 </svg>

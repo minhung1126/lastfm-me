@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="260" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">重逢雷達</text>
-<text x="32" y="80" class="subtitle">2025-06-20 至 2026-06-19 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-21 至 2026-06-20 · 前 365 天</text>
 <rect x="32" y="112" width="936" height="96" rx="10" fill="#f8fafc" stroke="#e5e7eb"/>
 <text x="500" y="165" text-anchor="middle" class="label" fill="#667085">目前沒有可確認、相隔至少 14 天的回歸歌曲</text>
 </svg>

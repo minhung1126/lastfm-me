@@ -9,12 +9,12 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="455" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">五個值得記住的日子</text>
-<text x="32" y="80" class="subtitle">2025-06-20 至 2026-06-19 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-21 至 2026-06-20 · 前 365 天</text>
 <rect x="32" y="112" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="112" width="8" height="49" rx="4" fill="#dc2626"/>
 <text x="56" y="133" class="small">播放最多</text>
-<text x="56" y="153" class="label" font-weight="700">2026-06-18</text>
-<text x="310" y="143" class="label" font-weight="700">115 scrobbles</text>
+<text x="56" y="153" class="label" font-weight="700">2026-06-20</text>
+<text x="310" y="143" class="label" font-weight="700">119 scrobbles</text>
 <text x="540" y="143" class="small">這天的播放量最高</text>
 <rect x="32" y="174" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="174" width="8" height="49" rx="4" fill="#2563eb"/>
@@ -37,8 +37,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="32" y="360" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="360" width="8" height="49" rx="4" fill="#ea580c"/>
 <text x="56" y="381" class="small">久別重逢</text>
-<text x="56" y="401" class="label" font-weight="700">2026-06-18</text>
-<text x="310" y="391" class="label" font-weight="700">相隔 3 天</text>
+<text x="56" y="401" class="label" font-weight="700">2026-06-20</text>
+<text x="310" y="391" class="label" font-weight="700">相隔 5 天</text>
 <text x="540" y="391" class="small">依資料庫可見的前次播放計算</text>
 <text x="32" y="432" class="small">同一天可能同時獲得多個稱號；所有判斷均為固定規則，可重現而不使用生成式摘要</text>
 </svg>
