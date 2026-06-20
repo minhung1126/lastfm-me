@@ -173,9 +173,69 @@
     {
       "path": "generated/charts/top-artists-trend-90d.svg",
       "type": "trend"
+    },
+    {
+      "path": "generated/charts/recap-overview-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "summary"
+    },
+    {
+      "path": "generated/charts/artist-sprint-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "rank-sprint"
+    },
+    {
+      "path": "generated/charts/period-comparison-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "comparison"
+    },
+    {
+      "path": "generated/charts/weekly-listening-clock-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "hour-heatmap"
+    },
+    {
+      "path": "generated/charts/memorable-days-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "highlights"
+    },
+    {
+      "path": "generated/charts/listening-status-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "status"
+    },
+    {
+      "path": "generated/charts/track-relationship-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "scatter"
+    },
+    {
+      "path": "generated/charts/reunion-radar-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "reunion"
+    },
+    {
+      "path": "generated/charts/forgotten-favorites-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "forgotten"
+    },
+    {
+      "path": "generated/charts/artist-dynasty-365d.svg",
+      "period_end": "2026-06-19",
+      "period_start": "2025-06-20",
+      "type": "dynasty"
     }
   ],
-  "generated_at": "2026-06-20T02:12:33+08:00",
-  "record_count": 295,
+  "generated_at": "2026-06-20T18:49:34+08:00",
+  "record_count": 363,
   "timezone": "Asia/Taipei"
 }

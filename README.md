@@ -5,7 +5,7 @@
 設定方式與 release 規則請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
 
 <!-- LASTFM-CHARTS:START -->
-_更新時間：2026-06-20 02:12:33 (Asia/Taipei)_
+_更新時間：2026-06-20 18:49:34 (Asia/Taipei)_
 
 ## 總覽
 
@@ -14,6 +14,28 @@ _更新時間：2026-06-20 02:12:33 (Asia/Taipei)_
 ![年度聽歌熱度](charts/calendar-heatmap-365d.svg)
 
 ![Top 歌手趨勢](charts/top-artists-trend-90d.svg)
+
+## Recap 分析
+
+![Recap 總覽](charts/recap-overview-365d.svg)
+
+![Top 歌手冠軍爭奪戰](charts/artist-sprint-365d.svg)
+
+![本期 vs 上期](charts/period-comparison-365d.svg)
+
+![一週音樂作息](charts/weekly-listening-clock-365d.svg)
+
+![五個值得記住的日子](charts/memorable-days-365d.svg)
+
+![初見、重逢、長情](charts/listening-status-365d.svg)
+
+![一首歌與你的關係](charts/track-relationship-365d.svg)
+
+![重逢雷達](charts/reunion-radar-365d.svg)
+
+![被遺忘的前期愛歌](charts/forgotten-favorites-365d.svg)
+
+![歌手王朝](charts/artist-dynasty-365d.svg)
 
 ## Top 歌曲
 
