@@ -9,12 +9,12 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="455" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">五個值得記住的日子</text>
-<text x="32" y="80" class="subtitle">2025-06-21 至 2026-06-20 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-22 至 2026-06-21 · 前 365 天</text>
 <rect x="32" y="112" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="112" width="8" height="49" rx="4" fill="#dc2626"/>
 <text x="56" y="133" class="small">播放最多</text>
-<text x="56" y="153" class="label" font-weight="700">2026-06-20</text>
-<text x="310" y="143" class="label" font-weight="700">119 scrobbles</text>
+<text x="56" y="153" class="label" font-weight="700">2026-06-21</text>
+<text x="310" y="143" class="label" font-weight="700">120 scrobbles</text>
 <text x="540" y="143" class="small">這天的播放量最高</text>
 <rect x="32" y="174" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="174" width="8" height="49" rx="4" fill="#2563eb"/>
@@ -31,8 +31,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="32" y="298" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="298" width="8" height="49" rx="4" fill="#9333ea"/>
 <text x="56" y="319" class="small">專輯沉浸</text>
-<text x="56" y="339" class="label" font-weight="700">2026-06-19</text>
-<text x="310" y="329" class="label" font-weight="700">連續 18 首</text>
+<text x="56" y="339" class="label" font-weight="700">2026-06-21</text>
+<text x="310" y="329" class="label" font-weight="700">連續 39 首</text>
 <text x="540" y="329" class="small">3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
 <rect x="32" y="360" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="360" width="8" height="49" rx="4" fill="#ea580c"/>
