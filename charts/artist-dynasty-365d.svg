@@ -9,8 +9,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="340" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">歌手王朝</text>
-<text x="32" y="80" class="subtitle">2025-06-22 至 2026-06-21 · 每月冠軍 · 前 365 天</text>
-<rect x="32.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-06-22：沒有播放</title></rect>
+<text x="32" y="80" class="subtitle">2025-06-23 至 2026-06-22 · 每月冠軍 · 前 365 天</text>
+<rect x="32.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-06-23：沒有播放</title></rect>
 <rect x="104.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-07-01：沒有播放</title></rect>
 <rect x="176.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-08-01：沒有播放</title></rect>
 <rect x="248.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-09-01：沒有播放</title></rect>
@@ -23,7 +23,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="752.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-04-01：沒有播放</title></rect>
 <rect x="824.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-05-01：沒有播放</title></rect>
 <rect x="896.0" y="128" width="72.5" height="72" fill="#dc2626"><title>2026-06-01：QWER</title></rect>
-<text x="68.0" y="220" text-anchor="middle" class="small">06-22</text>
+<text x="68.0" y="220" text-anchor="middle" class="small">06-23</text>
 <text x="212.0" y="220" text-anchor="middle" class="small">08-01</text>
 <text x="356.0" y="220" text-anchor="middle" class="small">10-01</text>
 <text x="500.0" y="220" text-anchor="middle" class="small">12-01</text>

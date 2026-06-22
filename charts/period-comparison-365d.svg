@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="430" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">本期 vs 上期</text>
-<text x="32" y="80" class="subtitle">本期 2025-06-22 至 2026-06-21 · 上期 2024-06-22 至 2025-06-21</text>
+<text x="32" y="80" class="subtitle">本期 2025-06-23 至 2026-06-22 · 上期 2024-06-23 至 2025-06-22</text>
 <text x="470" y="116" text-anchor="end" class="small">本期</text>
 <text x="620" y="116" text-anchor="end" class="small">上期</text>
 <text x="790" y="116" text-anchor="end" class="small">變化</text>
