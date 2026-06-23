@@ -8,7 +8,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="620" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 7 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2026-06-16 至 2026-06-22 · 487 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-17 至 2026-06-23 · 438 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="570" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. Dear (눈물참기) - QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
@@ -16,44 +16,44 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="32" y="159" class="label"> 2. D-DAY - QWER</text>
 <rect x="360" y="145" width="423.1" height="18" rx="4" fill="#dc2626"/>
 <text x="793.1" y="159" class="label" font-weight="650">14</text>
-<text x="32" y="189" class="label"> 3. Dear - QWER</text>
-<rect x="360" y="175" width="332.4" height="18" rx="4" fill="#dc2626"/>
-<text x="702.4" y="189" class="label" font-weight="650">11</text>
-<text x="32" y="219" class="label"> 4. #QWER - QWER</text>
-<rect x="360" y="205" width="302.2" height="18" rx="4" fill="#dc2626"/>
-<text x="672.2" y="219" class="label" font-weight="650">10</text>
-<text x="32" y="249" class="label"> 5. Be Happy - QWER</text>
+<text x="32" y="189" class="label"> 3. Our Voyage - QWER</text>
+<rect x="360" y="175" width="362.7" height="18" rx="4" fill="#dc2626"/>
+<text x="732.7" y="189" class="label" font-weight="650">12</text>
+<text x="32" y="219" class="label"> 4. Dear - QWER</text>
+<rect x="360" y="205" width="332.4" height="18" rx="4" fill="#dc2626"/>
+<text x="702.4" y="219" class="label" font-weight="650">11</text>
+<text x="32" y="249" class="label"> 5. #QWER - QWER</text>
 <rect x="360" y="235" width="302.2" height="18" rx="4" fill="#dc2626"/>
 <text x="672.2" y="249" class="label" font-weight="650">10</text>
-<text x="32" y="279" class="label"> 6. OVERDRIVE - QWER</text>
+<text x="32" y="279" class="label"> 6. Be Happy - QWER</text>
 <rect x="360" y="265" width="302.2" height="18" rx="4" fill="#dc2626"/>
 <text x="672.2" y="279" class="label" font-weight="650">10</text>
-<text x="32" y="309" class="label"> 7. Yours Sincerely - QWER</text>
-<rect x="360" y="295" width="272.0" height="18" rx="4" fill="#dc2626"/>
-<text x="642.0" y="309" class="label" font-weight="650">9</text>
-<text x="32" y="339" class="label"> 8. Goodbye My Sadness - QWER</text>
-<rect x="360" y="325" width="241.8" height="18" rx="4" fill="#dc2626"/>
-<text x="611.8" y="339" class="label" font-weight="650">8</text>
-<text x="32" y="369" class="label"> 9. It was love - Latency</text>
-<rect x="360" y="355" width="241.8" height="18" rx="4" fill="#dc2626"/>
-<text x="611.8" y="369" class="label" font-weight="650">8</text>
+<text x="32" y="309" class="label"> 7. OVERDRIVE - QWER</text>
+<rect x="360" y="295" width="302.2" height="18" rx="4" fill="#dc2626"/>
+<text x="672.2" y="309" class="label" font-weight="650">10</text>
+<text x="32" y="339" class="label"> 8. Yours Sincerely - QWER</text>
+<rect x="360" y="325" width="272.0" height="18" rx="4" fill="#dc2626"/>
+<text x="642.0" y="339" class="label" font-weight="650">9</text>
+<text x="32" y="369" class="label"> 9. Goodbye My Sadness - QWER</text>
+<rect x="360" y="355" width="211.6" height="18" rx="4" fill="#dc2626"/>
+<text x="581.6" y="369" class="label" font-weight="650">7</text>
 <text x="32" y="399" class="label">10. Harmony of stars - QWER</text>
 <rect x="360" y="385" width="211.6" height="18" rx="4" fill="#dc2626"/>
 <text x="581.6" y="399" class="label" font-weight="650">7</text>
-<text x="32" y="429" class="label">11. Youth Promise (청춘서약) - QWER</text>
+<text x="32" y="429" class="label">11. It was love - Latency</text>
 <rect x="360" y="415" width="211.6" height="18" rx="4" fill="#dc2626"/>
 <text x="581.6" y="429" class="label" font-weight="650">7</text>
 <text x="32" y="459" class="label">12. 나는 나비 - YB</text>
-<rect x="360" y="445" width="211.6" height="18" rx="4" fill="#dc2626"/>
-<text x="581.6" y="459" class="label" font-weight="650">7</text>
-<text x="32" y="489" class="label">13. Good Bye Bye - 토미오카 아이 l Cover by QWER -…</text>
-<rect x="360" y="475" width="181.3" height="18" rx="4" fill="#dc2626"/>
-<text x="551.3" y="489" class="label" font-weight="650">6</text>
-<text x="32" y="519" class="label">14. Secret Diary - QWER</text>
-<rect x="360" y="505" width="181.3" height="18" rx="4" fill="#dc2626"/>
-<text x="551.3" y="519" class="label" font-weight="650">6</text>
-<text x="32" y="549" class="label">15. UNREAL (LIZ Solo) - IVE</text>
-<rect x="360" y="535" width="181.3" height="18" rx="4" fill="#dc2626"/>
-<text x="551.3" y="549" class="label" font-weight="650">6</text>
+<rect x="360" y="445" width="181.3" height="18" rx="4" fill="#dc2626"/>
+<text x="551.3" y="459" class="label" font-weight="650">6</text>
+<text x="32" y="489" class="label">13. LATENCY - Latency</text>
+<rect x="360" y="475" width="151.1" height="18" rx="4" fill="#dc2626"/>
+<text x="521.1" y="489" class="label" font-weight="650">5</text>
+<text x="32" y="519" class="label">14. MALIBU - Latency</text>
+<rect x="360" y="505" width="151.1" height="18" rx="4" fill="#dc2626"/>
+<text x="521.1" y="519" class="label" font-weight="650">5</text>
+<text x="32" y="549" class="label">15. Youth Promise (청춘서약) - QWER</text>
+<rect x="360" y="535" width="151.1" height="18" rx="4" fill="#dc2626"/>
+<text x="521.1" y="549" class="label" font-weight="650">5</text>
 <text x="32" y="598" class="small">Top 15 · 橫向長條越長代表播放次數越多</text>
 </svg>

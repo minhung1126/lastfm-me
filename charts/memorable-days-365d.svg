@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="455" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">五個值得記住的日子</text>
-<text x="32" y="80" class="subtitle">2025-06-23 至 2026-06-22 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-24 至 2026-06-23 · 前 365 天</text>
 <rect x="32" y="112" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="112" width="8" height="49" rx="4" fill="#dc2626"/>
 <text x="56" y="133" class="small">播放最多</text>
@@ -19,9 +19,9 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="32" y="174" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="174" width="8" height="49" rx="4" fill="#2563eb"/>
 <text x="56" y="195" class="small">最專一</text>
-<text x="56" y="215" class="label" font-weight="700">2026-06-19</text>
-<text x="310" y="205" class="label" font-weight="700">18 次播放同一首</text>
-<text x="540" y="205" class="small">Dear (눈물참기) - QWER</text>
+<text x="56" y="215" class="label" font-weight="700">2026-06-23</text>
+<text x="310" y="205" class="label" font-weight="700">8 次播放同一首</text>
+<text x="540" y="205" class="small">Our Voyage - QWER</text>
 <rect x="32" y="236" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="236" width="8" height="49" rx="4" fill="#16a34a"/>
 <text x="56" y="257" class="small">探索最多</text>
@@ -37,8 +37,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="32" y="360" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="360" width="8" height="49" rx="4" fill="#ea580c"/>
 <text x="56" y="381" class="small">久別重逢</text>
-<text x="56" y="401" class="label" font-weight="700">2026-06-20</text>
-<text x="310" y="391" class="label" font-weight="700">相隔 5 天</text>
+<text x="56" y="401" class="label" font-weight="700">2026-06-23</text>
+<text x="310" y="391" class="label" font-weight="700">相隔 6 天</text>
 <text x="540" y="391" class="small">依資料庫可見的前次播放計算</text>
 <text x="32" y="432" class="small">同一天可能同時獲得多個稱號；所有判斷均為固定規則，可重現而不使用生成式摘要</text>
 </svg>
