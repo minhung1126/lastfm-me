@@ -9,45 +9,45 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="500" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">一首歌與你的關係</text>
-<text x="32" y="80" class="subtitle">2025-06-24 至 2026-06-23 · 播放強度 × 活躍天數 · 前 365 天</text>
-<line x1="666.7" y1="112" x2="666.7" y2="418" stroke="#e5e7eb" stroke-dasharray="5 5"/>
-<line x1="76" y1="282.0" x2="962" y2="282.0" stroke="#e5e7eb" stroke-dasharray="5 5"/>
+<text x="32" y="80" class="subtitle">2025-06-25 至 2026-06-24 · 播放強度 × 活躍天數 · 前 365 天</text>
+<line x1="814.3" y1="112" x2="814.3" y2="418" stroke="#e5e7eb" stroke-dasharray="5 5"/>
+<line x1="76" y1="273.5" x2="962" y2="273.5" stroke="#e5e7eb" stroke-dasharray="5 5"/>
 <text x="86" y="132" class="small">短暫熱戀</text>
-<text x="676.7" y="132" class="small">長期陪伴</text>
+<text x="824.3" y="132" class="small">長期陪伴</text>
 <text x="86" y="408" class="small">偶然想起</text>
-<text x="676.7" y="408" class="small">穩定熟客</text>
+<text x="824.3" y="408" class="small">穩定熟客</text>
 <circle cx="223.7" cy="112.0" r="10.9" fill="#dc2626" opacity="0.72"><title>Dear (눈물참기) - QWER：18 次，1 個活躍日</title></circle>
 <text x="238.6" y="116.0" class="small">Dear (눈물참기) - QWER</text>
-<circle cx="814.3" cy="180.0" r="10.2" fill="#2563eb" opacity="0.72"><title>Our Voyage - QWER：14 次，5 個活躍日</title></circle>
-<text x="828.6" y="184.0" class="small">Our Voyage - QWER</text>
-<circle cx="519.0" cy="180.0" r="10.2" fill="#16a34a" opacity="0.72"><title>D-DAY - QWER：14 次，3 個活躍日</title></circle>
-<text x="533.2" y="184.0" class="small">D-DAY - QWER</text>
+<circle cx="962.0" cy="163.0" r="10.4" fill="#2563eb" opacity="0.72"><title>Our Voyage - QWER：15 次，6 個活躍日</title></circle>
+<text x="976.4" y="167.0" class="small">Our Voyage - QWER</text>
+<circle cx="666.7" cy="163.0" r="10.4" fill="#16a34a" opacity="0.72"><title>D-DAY - QWER：15 次，4 個活躍日</title></circle>
+<text x="681.1" y="167.0" class="small">D-DAY - QWER</text>
 <circle cx="666.7" cy="214.0" r="9.8" fill="#9333ea" opacity="0.72"><title>Dear - QWER：12 次，4 個活躍日</title></circle>
 <text x="680.5" y="218.0" class="small">Dear - QWER</text>
-<circle cx="666.7" cy="248.0" r="9.4" fill="#ea580c" opacity="0.72"><title>Yours Sincerely - QWER：10 次，4 個活躍日</title></circle>
-<text x="680.1" y="252.0" class="small">Yours Sincerely - QWER</text>
-<circle cx="519.0" cy="248.0" r="9.4" fill="#0891b2" opacity="0.72"><title>Be Happy - QWER：10 次，3 個活躍日</title></circle>
-<text x="532.4" y="252.0" class="small">Be Happy - QWER</text>
-<circle cx="666.7" cy="248.0" r="9.4" fill="#be123c" opacity="0.72"><title>#QWER - QWER：10 次，4 個活躍日</title></circle>
-<text x="680.1" y="252.0" class="small">#QWER - QWER</text>
-<circle cx="519.0" cy="248.0" r="9.4" fill="#4d7c0f" opacity="0.72"><title>OVERDRIVE - QWER：10 次，3 個活躍日</title></circle>
-<text x="532.4" y="252.0" class="small">OVERDRIVE - QWER</text>
-<circle cx="666.7" cy="265.0" r="9.2" fill="#dc2626" opacity="0.72"><title>Harmony of stars - QWER：9 次，4 個活躍日</title></circle>
-<circle cx="962.0" cy="265.0" r="9.2" fill="#2563eb" opacity="0.72"><title>It was love - Latency：9 次，6 個活躍日</title></circle>
-<circle cx="814.3" cy="282.0" r="9.0" fill="#16a34a" opacity="0.72"><title>[스타시드: 아스니아 트리거 X QWER] Shine All Night (STARSEED Edition) - QWER：8 次，5 個活躍日</title></circle>
-<circle cx="814.3" cy="282.0" r="9.0" fill="#9333ea" opacity="0.72"><title>[DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테마곡 - QWER：8 次，5 個活躍日</title></circle>
-<circle cx="666.7" cy="282.0" r="9.0" fill="#ea580c" opacity="0.72"><title>Goodbye My Sadness - QWER：8 次，4 個活躍日</title></circle>
-<circle cx="519.0" cy="299.0" r="8.7" fill="#0891b2" opacity="0.72"><title>Youth Promise (청춘서약) - QWER：7 次，3 個活躍日</title></circle>
-<circle cx="814.3" cy="299.0" r="8.7" fill="#be123c" opacity="0.72"><title>나는 나비 - YB：7 次，5 個活躍日</title></circle>
-<circle cx="962.0" cy="316.0" r="8.4" fill="#4d7c0f" opacity="0.72"><title>T.B.H - QWER：6 次，6 個活躍日</title></circle>
-<circle cx="666.7" cy="316.0" r="8.4" fill="#dc2626" opacity="0.72"><title>Pioneer - QWER：6 次，4 個活躍日</title></circle>
-<circle cx="962.0" cy="316.0" r="8.4" fill="#2563eb" opacity="0.72"><title>I DO ME - KiiiKiii：6 次，6 個活躍日</title></circle>
-<circle cx="814.3" cy="316.0" r="8.4" fill="#16a34a" opacity="0.72"><title>停損點 - 吾橋有水 FloodingBridge：6 次，5 個活躍日</title></circle>
-<circle cx="666.7" cy="316.0" r="8.4" fill="#9333ea" opacity="0.72"><title>LATENCY - Latency：6 次，4 個活躍日</title></circle>
-<circle cx="962.0" cy="316.0" r="8.4" fill="#ea580c" opacity="0.72"><title>至少我們都還沒放棄 - 公館青少年 GGteens：6 次，6 個活躍日</title></circle>
-<circle cx="962.0" cy="316.0" r="8.4" fill="#0891b2" opacity="0.72"><title>捲菸 - 美秀集團：6 次，6 個活躍日</title></circle>
-<circle cx="519.0" cy="316.0" r="8.4" fill="#be123c" opacity="0.72"><title>Good Bye Bye - 토미오카 아이 l Cover by QWER - QWER：6 次，3 個活躍日</title></circle>
-<circle cx="814.3" cy="316.0" r="8.4" fill="#4d7c0f" opacity="0.72"><title>青少年觀察日記 - 公館青少年 GGteens：6 次，5 個活躍日</title></circle>
+<circle cx="666.7" cy="214.0" r="9.8" fill="#ea580c" opacity="0.72"><title>OVERDRIVE - QWER：12 次，4 個活躍日</title></circle>
+<text x="680.5" y="218.0" class="small">OVERDRIVE - QWER</text>
+<circle cx="814.3" cy="231.0" r="9.6" fill="#0891b2" opacity="0.72"><title>Yours Sincerely - QWER：11 次，5 個活躍日</title></circle>
+<text x="828.0" y="235.0" class="small">Yours Sincerely - QWER</text>
+<circle cx="814.3" cy="231.0" r="9.6" fill="#be123c" opacity="0.72"><title>#QWER - QWER：11 次，5 個活躍日</title></circle>
+<text x="828.0" y="235.0" class="small">#QWER - QWER</text>
+<circle cx="814.3" cy="248.0" r="9.4" fill="#4d7c0f" opacity="0.72"><title>Goodbye My Sadness - QWER：10 次，5 個活躍日</title></circle>
+<text x="827.8" y="252.0" class="small">Goodbye My Sadness - QW…</text>
+<circle cx="519.0" cy="248.0" r="9.4" fill="#dc2626" opacity="0.72"><title>Be Happy - QWER：10 次，3 個活躍日</title></circle>
+<circle cx="666.7" cy="265.0" r="9.2" fill="#2563eb" opacity="0.72"><title>Harmony of stars - QWER：9 次，4 個活躍日</title></circle>
+<circle cx="962.0" cy="265.0" r="9.2" fill="#16a34a" opacity="0.72"><title>It was love - Latency：9 次，6 個活躍日</title></circle>
+<circle cx="962.0" cy="265.0" r="9.2" fill="#9333ea" opacity="0.72"><title>나는 나비 - YB：9 次，6 個活躍日</title></circle>
+<circle cx="814.3" cy="282.0" r="9.0" fill="#ea580c" opacity="0.72"><title>[스타시드: 아스니아 트리거 X QWER] Shine All Night (STARSEED Edition) - QWER：8 次，5 個活躍日</title></circle>
+<circle cx="814.3" cy="282.0" r="9.0" fill="#0891b2" opacity="0.72"><title>[DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테마곡 - QWER：8 次，5 個活躍日</title></circle>
+<circle cx="962.0" cy="282.0" r="9.0" fill="#be123c" opacity="0.72"><title>青少年觀察日記 - 公館青少年 GGteens：8 次，6 個活躍日</title></circle>
+<circle cx="814.3" cy="299.0" r="8.7" fill="#4d7c0f" opacity="0.72"><title>LATENCY - Latency：7 次，5 個活躍日</title></circle>
+<circle cx="814.3" cy="299.0" r="8.7" fill="#dc2626" opacity="0.72"><title>無可救藥的貓 - 南西肯恩：7 次，5 個活躍日</title></circle>
+<circle cx="519.0" cy="299.0" r="8.7" fill="#2563eb" opacity="0.72"><title>Youth Promise (청춘서약) - QWER：7 次，3 個活躍日</title></circle>
+<circle cx="962.0" cy="316.0" r="8.4" fill="#16a34a" opacity="0.72"><title>T.B.H - QWER：6 次，6 個活躍日</title></circle>
+<circle cx="666.7" cy="316.0" r="8.4" fill="#9333ea" opacity="0.72"><title>Pioneer - QWER：6 次，4 個活躍日</title></circle>
+<circle cx="814.3" cy="316.0" r="8.4" fill="#ea580c" opacity="0.72"><title>Manito - QWER：6 次，5 個活躍日</title></circle>
+<circle cx="962.0" cy="316.0" r="8.4" fill="#0891b2" opacity="0.72"><title>I DO ME - KiiiKiii：6 次，6 個活躍日</title></circle>
+<circle cx="814.3" cy="316.0" r="8.4" fill="#be123c" opacity="0.72"><title>停損點 - 吾橋有水 FloodingBridge：6 次，5 個活躍日</title></circle>
+<circle cx="962.0" cy="316.0" r="8.4" fill="#4d7c0f" opacity="0.72"><title>至少我們都還沒放棄 - 公館青少年 GGteens：6 次，6 個活躍日</title></circle>
 <text x="519.0" y="458" text-anchor="middle" class="small">出現於多少個本地日 →</text>
 <text x="24" y="265.0" text-anchor="middle" class="small" transform="rotate(-90 24 265.0)">播放次數 →</text>
 <text x="32" y="481" class="small">虛線使用本圖前 24 首歌曲的中位數，只代表期間內的相對關係</text>
