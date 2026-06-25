@@ -9,18 +9,18 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="430" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">本期 vs 上期</text>
-<text x="32" y="80" class="subtitle">本期 2025-06-25 至 2026-06-24 · 上期 2024-06-25 至 2025-06-24</text>
+<text x="32" y="80" class="subtitle">本期 2025-06-26 至 2026-06-25 · 上期 2024-06-26 至 2025-06-25</text>
 <text x="470" y="116" text-anchor="end" class="small">本期</text>
 <text x="620" y="116" text-anchor="end" class="small">上期</text>
 <text x="790" y="116" text-anchor="end" class="small">變化</text>
 <rect x="32" y="120" width="936" height="36" rx="6" fill="#f8fafc"/>
 <text x="48" y="145" class="label">Scrobbles</text>
-<text x="470" y="145" text-anchor="end" class="label" font-weight="700">579</text>
+<text x="470" y="145" text-anchor="end" class="label" font-weight="700">598</text>
 <text x="620" y="145" text-anchor="end" class="label">0</text>
 <text x="790" y="145" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="163" width="936" height="36" rx="6" fill="#ffffff"/>
 <text x="48" y="188" class="label">活躍日</text>
-<text x="470" y="188" text-anchor="end" class="label" font-weight="700">9 天</text>
+<text x="470" y="188" text-anchor="end" class="label" font-weight="700">10 天</text>
 <text x="620" y="188" text-anchor="end" class="label">0 天</text>
 <text x="790" y="188" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="206" width="936" height="36" rx="6" fill="#f8fafc"/>
@@ -30,7 +30,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="790" y="231" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="249" width="936" height="36" rx="6" fill="#ffffff"/>
 <text x="48" y="274" class="label">專輯</text>
-<text x="470" y="274" text-anchor="end" class="label" font-weight="700">76</text>
+<text x="470" y="274" text-anchor="end" class="label" font-weight="700">77</text>
 <text x="620" y="274" text-anchor="end" class="label">0</text>
 <text x="790" y="274" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="292" width="936" height="36" rx="6" fill="#f8fafc"/>

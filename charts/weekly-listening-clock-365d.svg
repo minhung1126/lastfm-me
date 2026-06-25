@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="390" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">一週音樂作息</text>
-<text x="32" y="80" class="subtitle">2025-06-25 至 2026-06-24 · 本地時間 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-26 至 2026-06-25 · 本地時間 · 前 365 天</text>
 <text x="109.5" y="103" text-anchor="middle" class="small">00</text>
 <text x="214.5" y="103" text-anchor="middle" class="small">03</text>
 <text x="319.5" y="103" text-anchor="middle" class="small">06</text>
@@ -33,11 +33,11 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="477" y="116" width="31" height="25" rx="5" fill="#f8fafc"><title>週一 11:00：0 scrobbles</title></rect>
 <rect x="512" y="116" width="31" height="25" rx="5" fill="#f8fafc"><title>週一 12:00：0 scrobbles</title></rect>
 <rect x="547" y="116" width="31" height="25" rx="5" fill="#f8fafc"><title>週一 13:00：0 scrobbles</title></rect>
-<rect x="582" y="116" width="31" height="25" rx="5" fill="#3b82f6"><title>週一 14:00：10 scrobbles</title></rect>
+<rect x="582" y="116" width="31" height="25" rx="5" fill="#93c5fd"><title>週一 14:00：10 scrobbles</title></rect>
 <rect x="617" y="116" width="31" height="25" rx="5" fill="#dbeafe"><title>週一 15:00：3 scrobbles</title></rect>
 <rect x="652" y="116" width="31" height="25" rx="5" fill="#dbeafe"><title>週一 16:00：2 scrobbles</title></rect>
-<rect x="687" y="116" width="31" height="25" rx="5" fill="#3b82f6"><title>週一 17:00：11 scrobbles</title></rect>
-<rect x="722" y="116" width="31" height="25" rx="5" fill="#3b82f6"><title>週一 18:00：10 scrobbles</title></rect>
+<rect x="687" y="116" width="31" height="25" rx="5" fill="#93c5fd"><title>週一 17:00：11 scrobbles</title></rect>
+<rect x="722" y="116" width="31" height="25" rx="5" fill="#93c5fd"><title>週一 18:00：10 scrobbles</title></rect>
 <rect x="757" y="116" width="31" height="25" rx="5" fill="#dbeafe"><title>週一 19:00：1 scrobbles</title></rect>
 <rect x="792" y="116" width="31" height="25" rx="5" fill="#f8fafc"><title>週一 20:00：0 scrobbles</title></rect>
 <rect x="827" y="116" width="31" height="25" rx="5" fill="#dbeafe"><title>週一 21:00：2 scrobbles</title></rect>
@@ -46,7 +46,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="60" y="164" text-anchor="middle" class="label">週二</text>
 <rect x="92" y="145" width="31" height="25" rx="5" fill="#dbeafe"><title>週二 00:00：1 scrobbles</title></rect>
 <rect x="127" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 01:00：0 scrobbles</title></rect>
-<rect x="162" y="145" width="31" height="25" rx="5" fill="#3b82f6"><title>週二 02:00：10 scrobbles</title></rect>
+<rect x="162" y="145" width="31" height="25" rx="5" fill="#93c5fd"><title>週二 02:00：10 scrobbles</title></rect>
 <rect x="197" y="145" width="31" height="25" rx="5" fill="#93c5fd"><title>週二 03:00：8 scrobbles</title></rect>
 <rect x="232" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 04:00：0 scrobbles</title></rect>
 <rect x="267" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 05:00：0 scrobbles</title></rect>
@@ -55,7 +55,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="372" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 08:00：0 scrobbles</title></rect>
 <rect x="407" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 09:00：0 scrobbles</title></rect>
 <rect x="442" y="145" width="31" height="25" rx="5" fill="#93c5fd"><title>週二 10:00：6 scrobbles</title></rect>
-<rect x="477" y="145" width="31" height="25" rx="5" fill="#3b82f6"><title>週二 11:00：10 scrobbles</title></rect>
+<rect x="477" y="145" width="31" height="25" rx="5" fill="#93c5fd"><title>週二 11:00：10 scrobbles</title></rect>
 <rect x="512" y="145" width="31" height="25" rx="5" fill="#3b82f6"><title>週二 12:00：12 scrobbles</title></rect>
 <rect x="547" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 13:00：0 scrobbles</title></rect>
 <rect x="582" y="145" width="31" height="25" rx="5" fill="#f8fafc"><title>週二 14:00：0 scrobbles</title></rect>
@@ -70,7 +70,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="897" y="145" width="31" height="25" rx="5" fill="#3b82f6"><title>週二 23:00：12 scrobbles</title></rect>
 <text x="60" y="193" text-anchor="middle" class="label">週三</text>
 <rect x="92" y="174" width="31" height="25" rx="5" fill="#dbeafe"><title>週三 00:00：1 scrobbles</title></rect>
-<rect x="127" y="174" width="31" height="25" rx="5" fill="#3b82f6"><title>週三 01:00：11 scrobbles</title></rect>
+<rect x="127" y="174" width="31" height="25" rx="5" fill="#93c5fd"><title>週三 01:00：11 scrobbles</title></rect>
 <rect x="162" y="174" width="31" height="25" rx="5" fill="#dbeafe"><title>週三 02:00：1 scrobbles</title></rect>
 <rect x="197" y="174" width="31" height="25" rx="5" fill="#f8fafc"><title>週三 03:00：0 scrobbles</title></rect>
 <rect x="232" y="174" width="31" height="25" rx="5" fill="#f8fafc"><title>週三 04:00：0 scrobbles</title></rect>
@@ -108,19 +108,19 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="477" y="203" width="31" height="25" rx="5" fill="#f8fafc"><title>週四 11:00：0 scrobbles</title></rect>
 <rect x="512" y="203" width="31" height="25" rx="5" fill="#f8fafc"><title>週四 12:00：0 scrobbles</title></rect>
 <rect x="547" y="203" width="31" height="25" rx="5" fill="#3b82f6"><title>週四 13:00：12 scrobbles</title></rect>
-<rect x="582" y="203" width="31" height="25" rx="5" fill="#3b82f6"><title>週四 14:00：10 scrobbles</title></rect>
+<rect x="582" y="203" width="31" height="25" rx="5" fill="#93c5fd"><title>週四 14:00：10 scrobbles</title></rect>
 <rect x="617" y="203" width="31" height="25" rx="5" fill="#f8fafc"><title>週四 15:00：0 scrobbles</title></rect>
 <rect x="652" y="203" width="31" height="25" rx="5" fill="#f8fafc"><title>週四 16:00：0 scrobbles</title></rect>
-<rect x="687" y="203" width="31" height="25" rx="5" fill="#f8fafc"><title>週四 17:00：0 scrobbles</title></rect>
-<rect x="722" y="203" width="31" height="25" rx="5" fill="#3b82f6"><title>週四 18:00：12 scrobbles</title></rect>
-<rect x="757" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 19:00：16 scrobbles</title></rect>
-<rect x="792" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 20:00：16 scrobbles</title></rect>
-<rect x="827" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 21:00：16 scrobbles</title></rect>
+<rect x="687" y="203" width="31" height="25" rx="5" fill="#dbeafe"><title>週四 17:00：2 scrobbles</title></rect>
+<rect x="722" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 18:00：17 scrobbles</title></rect>
+<rect x="757" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 19:00：21 scrobbles</title></rect>
+<rect x="792" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 20:00：22 scrobbles</title></rect>
+<rect x="827" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 21:00：17 scrobbles</title></rect>
 <rect x="862" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 22:00：17 scrobbles</title></rect>
-<rect x="897" y="203" width="31" height="25" rx="5" fill="#1d4ed8"><title>週四 23:00：16 scrobbles</title></rect>
+<rect x="897" y="203" width="31" height="25" rx="5" fill="#3b82f6"><title>週四 23:00：16 scrobbles</title></rect>
 <text x="60" y="251" text-anchor="middle" class="label">週五</text>
 <rect x="92" y="232" width="31" height="25" rx="5" fill="#1d4ed8"><title>週五 00:00：17 scrobbles</title></rect>
-<rect x="127" y="232" width="31" height="25" rx="5" fill="#93c5fd"><title>週五 01:00：5 scrobbles</title></rect>
+<rect x="127" y="232" width="31" height="25" rx="5" fill="#dbeafe"><title>週五 01:00：5 scrobbles</title></rect>
 <rect x="162" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 02:00：0 scrobbles</title></rect>
 <rect x="197" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 03:00：0 scrobbles</title></rect>
 <rect x="232" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 04:00：0 scrobbles</title></rect>
@@ -138,7 +138,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="652" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 16:00：0 scrobbles</title></rect>
 <rect x="687" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 17:00：0 scrobbles</title></rect>
 <rect x="722" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 18:00：0 scrobbles</title></rect>
-<rect x="757" y="232" width="31" height="25" rx="5" fill="#3b82f6"><title>週五 19:00：10 scrobbles</title></rect>
+<rect x="757" y="232" width="31" height="25" rx="5" fill="#93c5fd"><title>週五 19:00：10 scrobbles</title></rect>
 <rect x="792" y="232" width="31" height="25" rx="5" fill="#dbeafe"><title>週五 20:00：4 scrobbles</title></rect>
 <rect x="827" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 21:00：0 scrobbles</title></rect>
 <rect x="862" y="232" width="31" height="25" rx="5" fill="#f8fafc"><title>週五 22:00：0 scrobbles</title></rect>
@@ -157,17 +157,17 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="442" y="261" width="31" height="25" rx="5" fill="#93c5fd"><title>週六 10:00：9 scrobbles</title></rect>
 <rect x="477" y="261" width="31" height="25" rx="5" fill="#f8fafc"><title>週六 11:00：0 scrobbles</title></rect>
 <rect x="512" y="261" width="31" height="25" rx="5" fill="#93c5fd"><title>週六 12:00：8 scrobbles</title></rect>
-<rect x="547" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 13:00：11 scrobbles</title></rect>
+<rect x="547" y="261" width="31" height="25" rx="5" fill="#93c5fd"><title>週六 13:00：11 scrobbles</title></rect>
 <rect x="582" y="261" width="31" height="25" rx="5" fill="#dbeafe"><title>週六 14:00：1 scrobbles</title></rect>
 <rect x="617" y="261" width="31" height="25" rx="5" fill="#f8fafc"><title>週六 15:00：0 scrobbles</title></rect>
-<rect x="652" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 16:00：11 scrobbles</title></rect>
-<rect x="687" y="261" width="31" height="25" rx="5" fill="#1d4ed8"><title>週六 17:00：15 scrobbles</title></rect>
+<rect x="652" y="261" width="31" height="25" rx="5" fill="#93c5fd"><title>週六 16:00：11 scrobbles</title></rect>
+<rect x="687" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 17:00：15 scrobbles</title></rect>
 <rect x="722" y="261" width="31" height="25" rx="5" fill="#1d4ed8"><title>週六 18:00：17 scrobbles</title></rect>
 <rect x="757" y="261" width="31" height="25" rx="5" fill="#dbeafe"><title>週六 19:00：4 scrobbles</title></rect>
-<rect x="792" y="261" width="31" height="25" rx="5" fill="#1d4ed8"><title>週六 20:00：15 scrobbles</title></rect>
+<rect x="792" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 20:00：15 scrobbles</title></rect>
 <rect x="827" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 21:00：12 scrobbles</title></rect>
 <rect x="862" y="261" width="31" height="25" rx="5" fill="#dbeafe"><title>週六 22:00：1 scrobbles</title></rect>
-<rect x="897" y="261" width="31" height="25" rx="5" fill="#1d4ed8"><title>週六 23:00：15 scrobbles</title></rect>
+<rect x="897" y="261" width="31" height="25" rx="5" fill="#3b82f6"><title>週六 23:00：15 scrobbles</title></rect>
 <text x="60" y="309" text-anchor="middle" class="label">週日</text>
 <rect x="92" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 00:00：7 scrobbles</title></rect>
 <rect x="127" y="290" width="31" height="25" rx="5" fill="#f8fafc"><title>週日 01:00：0 scrobbles</title></rect>
@@ -182,16 +182,16 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="442" y="290" width="31" height="25" rx="5" fill="#f8fafc"><title>週日 10:00：0 scrobbles</title></rect>
 <rect x="477" y="290" width="31" height="25" rx="5" fill="#f8fafc"><title>週日 11:00：0 scrobbles</title></rect>
 <rect x="512" y="290" width="31" height="25" rx="5" fill="#dbeafe"><title>週日 12:00：3 scrobbles</title></rect>
-<rect x="547" y="290" width="31" height="25" rx="5" fill="#3b82f6"><title>週日 13:00：10 scrobbles</title></rect>
+<rect x="547" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 13:00：10 scrobbles</title></rect>
 <rect x="582" y="290" width="31" height="25" rx="5" fill="#1d4ed8"><title>週日 14:00：19 scrobbles</title></rect>
 <rect x="617" y="290" width="31" height="25" rx="5" fill="#f8fafc"><title>週日 15:00：0 scrobbles</title></rect>
-<rect x="652" y="290" width="31" height="25" rx="5" fill="#3b82f6"><title>週日 16:00：10 scrobbles</title></rect>
+<rect x="652" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 16:00：10 scrobbles</title></rect>
 <rect x="687" y="290" width="31" height="25" rx="5" fill="#1d4ed8"><title>週日 17:00：17 scrobbles</title></rect>
-<rect x="722" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 18:00：5 scrobbles</title></rect>
-<rect x="757" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 19:00：5 scrobbles</title></rect>
-<rect x="792" y="290" width="31" height="25" rx="5" fill="#3b82f6"><title>週日 20:00：10 scrobbles</title></rect>
+<rect x="722" y="290" width="31" height="25" rx="5" fill="#dbeafe"><title>週日 18:00：5 scrobbles</title></rect>
+<rect x="757" y="290" width="31" height="25" rx="5" fill="#dbeafe"><title>週日 19:00：5 scrobbles</title></rect>
+<rect x="792" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 20:00：10 scrobbles</title></rect>
 <rect x="827" y="290" width="31" height="25" rx="5" fill="#3b82f6"><title>週日 21:00：13 scrobbles</title></rect>
 <rect x="862" y="290" width="31" height="25" rx="5" fill="#93c5fd"><title>週日 22:00：7 scrobbles</title></rect>
 <rect x="897" y="290" width="31" height="25" rx="5" fill="#3b82f6"><title>週日 23:00：14 scrobbles</title></rect>
-<text x="32" y="366" class="small">最密集時段：週日 14:00 · 19 scrobbles</text>
+<text x="32" y="366" class="small">最密集時段：週四 20:00 · 22 scrobbles</text>
 </svg>
