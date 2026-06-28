@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="450" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">Top 歌手冠軍爭奪戰</text>
-<text x="32" y="80" class="subtitle">2025-06-28 至 2026-06-27 · 每月排名 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-29 至 2026-06-28 · 每月排名 · 前 365 天</text>
 <line x1="72" y1="110.0" x2="750" y2="110.0" stroke="#e5e7eb"/>
 <text x="60" y="114.0" text-anchor="end" class="small">#1</text>
 <line x1="72" y1="162.8" x2="750" y2="162.8" stroke="#e5e7eb"/>
@@ -70,7 +70,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="750.0" cy="215.6" r="3.5" fill="#16a34a"/>
 <rect x="776" y="169" width="14" height="14" rx="4" fill="#16a34a"/>
 <text x="800" y="180" class="label">公館青少年 GGteens</text>
-<polyline points="72.0,374.0 128.5,374.0 185.0,374.0 241.5,374.0 298.0,374.0 354.5,374.0 411.0,374.0 467.5,374.0 524.0,374.0 580.5,374.0 637.0,374.0 693.5,374.0 750.0,268.4" fill="none" stroke="#9333ea" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="72.0,374.0 128.5,374.0 185.0,374.0 241.5,374.0 298.0,374.0 354.5,374.0 411.0,374.0 467.5,374.0 524.0,374.0 580.5,374.0 637.0,374.0 693.5,374.0 750.0,321.2" fill="none" stroke="#9333ea" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="72.0" cy="374.0" r="3.5" fill="#9333ea"/>
 <circle cx="128.5" cy="374.0" r="3.5" fill="#9333ea"/>
 <circle cx="185.0" cy="374.0" r="3.5" fill="#9333ea"/>
@@ -83,10 +83,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.5" cy="374.0" r="3.5" fill="#9333ea"/>
 <circle cx="637.0" cy="374.0" r="3.5" fill="#9333ea"/>
 <circle cx="693.5" cy="374.0" r="3.5" fill="#9333ea"/>
-<circle cx="750.0" cy="268.4" r="3.5" fill="#9333ea"/>
+<circle cx="750.0" cy="321.2" r="3.5" fill="#9333ea"/>
 <rect x="776" y="204" width="14" height="14" rx="4" fill="#9333ea"/>
-<text x="800" y="215" class="label">GFRIEND</text>
-<polyline points="72.0,374.0 128.5,374.0 185.0,374.0 241.5,374.0 298.0,374.0 354.5,374.0 411.0,374.0 467.5,374.0 524.0,374.0 580.5,374.0 637.0,374.0 693.5,374.0 750.0,321.2" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
+<text x="800" y="215" class="label">Latency</text>
+<polyline points="72.0,374.0 128.5,374.0 185.0,374.0 241.5,374.0 298.0,374.0 354.5,374.0 411.0,374.0 467.5,374.0 524.0,374.0 580.5,374.0 637.0,374.0 693.5,374.0 750.0,268.4" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="72.0" cy="374.0" r="3.5" fill="#ea580c"/>
 <circle cx="128.5" cy="374.0" r="3.5" fill="#ea580c"/>
 <circle cx="185.0" cy="374.0" r="3.5" fill="#ea580c"/>
@@ -99,10 +99,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <circle cx="580.5" cy="374.0" r="3.5" fill="#ea580c"/>
 <circle cx="637.0" cy="374.0" r="3.5" fill="#ea580c"/>
 <circle cx="693.5" cy="374.0" r="3.5" fill="#ea580c"/>
-<circle cx="750.0" cy="321.2" r="3.5" fill="#ea580c"/>
+<circle cx="750.0" cy="268.4" r="3.5" fill="#ea580c"/>
 <rect x="776" y="239" width="14" height="14" rx="4" fill="#ea580c"/>
-<text x="800" y="250" class="label">Sabrina 胡恂舞</text>
-<text x="72.0" y="410" text-anchor="middle" class="small">06-28</text>
+<text x="800" y="250" class="label">GFRIEND</text>
+<text x="72.0" y="410" text-anchor="middle" class="small">06-29</text>
 <text x="185.0" y="410" text-anchor="middle" class="small">08-01</text>
 <text x="298.0" y="410" text-anchor="middle" class="small">10-01</text>
 <text x="411.0" y="410" text-anchor="middle" class="small">12-01</text>

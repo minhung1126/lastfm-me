@@ -8,7 +8,16 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="260" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">昨日 Top 專輯</text>
-<text x="32" y="80" class="subtitle">2026-06-27 · 0 scrobbles</text>
-<rect x="32" y="112" width="936" height="96" rx="8" fill="#f8fafc" stroke="#e5e7eb"/>
-<text x="500.0" y="165" text-anchor="middle" class="label" fill="#667085">目前沒有足夠資料</text>
+<text x="32" y="80" class="subtitle">2026-06-28 · 7 scrobbles</text>
+<line x1="360" y1="94" x2="360" y2="210" stroke="#e5e7eb"/>
+<text x="32" y="129" class="label"> 1. LATE O’ CLOCK - Latency</text>
+<rect x="360" y="115" width="544.0" height="18" rx="4" fill="#0f766e"/>
+<text x="914.0" y="129" class="label" font-weight="650">4</text>
+<text x="32" y="159" class="label"> 2. LATE O&#x27; CLOCK - Latency</text>
+<rect x="360" y="145" width="272.0" height="18" rx="4" fill="#0f766e"/>
+<text x="642.0" y="159" class="label" font-weight="650">2</text>
+<text x="32" y="189" class="label"> 3. It was love - Latency</text>
+<rect x="360" y="175" width="136.0" height="18" rx="4" fill="#0f766e"/>
+<text x="506.0" y="189" class="label" font-weight="650">1</text>
+<text x="32" y="238" class="small">Top 3 · 橫向長條越長代表播放次數越多</text>
 </svg>
