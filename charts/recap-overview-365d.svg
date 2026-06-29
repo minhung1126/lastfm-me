@@ -9,14 +9,14 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="300" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">Recap 總覽</text>
-<text x="32" y="80" class="subtitle">2025-06-29 至 2026-06-28 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-06-30 至 2026-06-29 · 前 365 天</text>
 <rect x="32" y="112" width="176" height="126" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
 <text x="48" y="139" class="small">SCROBBLES</text>
-<text x="48" y="181" class="metric">609</text>
+<text x="48" y="181" class="metric">622</text>
 <text x="48" y="214" class="small">期間總播放</text>
 <rect x="222" y="112" width="176" height="126" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
 <text x="238" y="139" class="small">活躍日</text>
-<text x="238" y="181" class="metric">12</text>
+<text x="238" y="181" class="metric">13</text>
 <text x="238" y="214" class="small">最長連續 7 天</text>
 <rect x="412" y="112" width="176" height="126" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
 <text x="428" y="139" class="small">歌曲</text>

@@ -8,10 +8,10 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="200" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">昨日 Top 歌手</text>
-<text x="32" y="80" class="subtitle">2026-06-28 · 7 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-29 · 13 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="150" stroke="#e5e7eb"/>
-<text x="32" y="129" class="label"> 1. Latency</text>
+<text x="32" y="129" class="label"> 1. QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed"/>
-<text x="914.0" y="129" class="label" font-weight="650">7</text>
+<text x="914.0" y="129" class="label" font-weight="650">13</text>
 <text x="32" y="178" class="small">Top 1 · 橫向長條越長代表播放次數越多</text>
 </svg>
