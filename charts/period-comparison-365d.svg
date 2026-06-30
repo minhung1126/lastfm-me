@@ -9,18 +9,18 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="430" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">本期 vs 上期</text>
-<text x="32" y="80" class="subtitle">本期 2025-06-30 至 2026-06-29 · 上期 2024-06-30 至 2025-06-29</text>
+<text x="32" y="80" class="subtitle">本期 2025-07-01 至 2026-06-30 · 上期 2024-07-01 至 2025-06-30</text>
 <text x="470" y="116" text-anchor="end" class="small">本期</text>
 <text x="620" y="116" text-anchor="end" class="small">上期</text>
 <text x="790" y="116" text-anchor="end" class="small">變化</text>
 <rect x="32" y="120" width="936" height="36" rx="6" fill="#f8fafc"/>
 <text x="48" y="145" class="label">Scrobbles</text>
-<text x="470" y="145" text-anchor="end" class="label" font-weight="700">622</text>
+<text x="470" y="145" text-anchor="end" class="label" font-weight="700">643</text>
 <text x="620" y="145" text-anchor="end" class="label">0</text>
 <text x="790" y="145" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="163" width="936" height="36" rx="6" fill="#ffffff"/>
 <text x="48" y="188" class="label">活躍日</text>
-<text x="470" y="188" text-anchor="end" class="label" font-weight="700">13 天</text>
+<text x="470" y="188" text-anchor="end" class="label" font-weight="700">14 天</text>
 <text x="620" y="188" text-anchor="end" class="label">0 天</text>
 <text x="790" y="188" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="206" width="936" height="36" rx="6" fill="#f8fafc"/>
@@ -40,7 +40,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <text x="790" y="317" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <rect x="32" y="335" width="936" height="36" rx="6" fill="#ffffff"/>
 <text x="48" y="360" class="label">重播率</text>
-<text x="470" y="360" text-anchor="end" class="label" font-weight="700">80%</text>
+<text x="470" y="360" text-anchor="end" class="label" font-weight="700">81%</text>
 <text x="620" y="360" text-anchor="end" class="label">0%</text>
 <text x="790" y="360" text-anchor="end" class="label" fill="#2563eb" font-weight="700">新增</text>
 <text x="32" y="405" class="small">上期使用緊接在本期之前、長度完全相同的區間；資料不足時仍依可見紀錄計算</text>

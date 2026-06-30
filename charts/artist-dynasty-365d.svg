@@ -9,27 +9,26 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="340" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">歌手王朝</text>
-<text x="32" y="80" class="subtitle">2025-06-30 至 2026-06-29 · 每月冠軍 · 前 365 天</text>
-<rect x="32.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-06-30：沒有播放</title></rect>
-<rect x="104.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-07-01：沒有播放</title></rect>
-<rect x="176.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-08-01：沒有播放</title></rect>
-<rect x="248.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-09-01：沒有播放</title></rect>
-<rect x="320.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-10-01：沒有播放</title></rect>
-<rect x="392.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-11-01：沒有播放</title></rect>
-<rect x="464.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2025-12-01：沒有播放</title></rect>
-<rect x="536.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-01-01：沒有播放</title></rect>
-<rect x="608.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-02-01：沒有播放</title></rect>
-<rect x="680.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-03-01：沒有播放</title></rect>
-<rect x="752.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-04-01：沒有播放</title></rect>
-<rect x="824.0" y="128" width="72.5" height="72" fill="#e5e7eb"><title>2026-05-01：沒有播放</title></rect>
-<rect x="896.0" y="128" width="72.5" height="72" fill="#dc2626"><title>2026-06-01：QWER</title></rect>
-<text x="68.0" y="220" text-anchor="middle" class="small">06-30</text>
-<text x="212.0" y="220" text-anchor="middle" class="small">08-01</text>
-<text x="356.0" y="220" text-anchor="middle" class="small">10-01</text>
-<text x="500.0" y="220" text-anchor="middle" class="small">12-01</text>
-<text x="644.0" y="220" text-anchor="middle" class="small">02-01</text>
-<text x="788.0" y="220" text-anchor="middle" class="small">04-01</text>
-<text x="932.0" y="220" text-anchor="middle" class="small">06-01</text>
+<text x="32" y="80" class="subtitle">2025-07-01 至 2026-06-30 · 每月冠軍 · 前 365 天</text>
+<rect x="32.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-07-01：沒有播放</title></rect>
+<rect x="110.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-08-01：沒有播放</title></rect>
+<rect x="188.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-09-01：沒有播放</title></rect>
+<rect x="266.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-10-01：沒有播放</title></rect>
+<rect x="344.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-11-01：沒有播放</title></rect>
+<rect x="422.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2025-12-01：沒有播放</title></rect>
+<rect x="500.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2026-01-01：沒有播放</title></rect>
+<rect x="578.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2026-02-01：沒有播放</title></rect>
+<rect x="656.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2026-03-01：沒有播放</title></rect>
+<rect x="734.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2026-04-01：沒有播放</title></rect>
+<rect x="812.0" y="128" width="78.5" height="72" fill="#e5e7eb"><title>2026-05-01：沒有播放</title></rect>
+<rect x="890.0" y="128" width="78.5" height="72" fill="#dc2626"><title>2026-06-01：QWER</title></rect>
+<text x="71.0" y="220" text-anchor="middle" class="small">07-01</text>
+<text x="227.0" y="220" text-anchor="middle" class="small">09-01</text>
+<text x="383.0" y="220" text-anchor="middle" class="small">11-01</text>
+<text x="539.0" y="220" text-anchor="middle" class="small">01-01</text>
+<text x="695.0" y="220" text-anchor="middle" class="small">03-01</text>
+<text x="851.0" y="220" text-anchor="middle" class="small">05-01</text>
+<text x="929.0" y="220" text-anchor="middle" class="small">06-01</text>
 <rect x="32" y="247" width="14" height="14" rx="4" fill="#dc2626"/>
 <text x="54" y="258" class="label">QWER · 1 冠</text>
 <text x="32" y="326" class="small">最長連霸：QWER · 1 期；同播放數時以名稱穩定排序決勝</text>
