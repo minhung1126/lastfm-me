@@ -8,52 +8,52 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="620" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 7 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2026-06-24 至 2026-06-30 · 95 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-25 至 2026-07-01 · 69 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="570" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. LATENCY - Latency</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
 <text x="914.0" y="129" class="label" font-weight="650">7</text>
-<text x="32" y="159" class="label"> 2. Dear - QWER</text>
-<rect x="360" y="145" width="466.3" height="18" rx="4" fill="#dc2626"/>
-<text x="836.3" y="159" class="label" font-weight="650">6</text>
-<text x="32" y="189" class="label"> 3. SAY LOVE - Latency</text>
+<text x="32" y="159" class="label"> 2. SAY LOVE - Latency</text>
+<rect x="360" y="145" width="544.0" height="18" rx="4" fill="#dc2626"/>
+<text x="914.0" y="159" class="label" font-weight="650">7</text>
+<text x="32" y="189" class="label"> 3. Dear - QWER</text>
 <rect x="360" y="175" width="466.3" height="18" rx="4" fill="#dc2626"/>
 <text x="836.3" y="189" class="label" font-weight="650">6</text>
-<text x="32" y="219" class="label"> 4. #QWER - QWER</text>
-<rect x="360" y="205" width="388.6" height="18" rx="4" fill="#dc2626"/>
-<text x="758.6" y="219" class="label" font-weight="650">5</text>
-<text x="32" y="249" class="label"> 5. D-DAY - QWER</text>
+<text x="32" y="219" class="label"> 4. MALIBU - Latency</text>
+<rect x="360" y="205" width="466.3" height="18" rx="4" fill="#dc2626"/>
+<text x="836.3" y="219" class="label" font-weight="650">6</text>
+<text x="32" y="249" class="label"> 5. It was love - Latency</text>
 <rect x="360" y="235" width="388.6" height="18" rx="4" fill="#dc2626"/>
 <text x="758.6" y="249" class="label" font-weight="650">5</text>
-<text x="32" y="279" class="label"> 6. MALIBU - Latency</text>
-<rect x="360" y="265" width="388.6" height="18" rx="4" fill="#dc2626"/>
-<text x="758.6" y="279" class="label" font-weight="650">5</text>
-<text x="32" y="309" class="label"> 7. OVERDRIVE - QWER</text>
-<rect x="360" y="295" width="388.6" height="18" rx="4" fill="#dc2626"/>
-<text x="758.6" y="309" class="label" font-weight="650">5</text>
-<text x="32" y="339" class="label"> 8. It was love - Latency</text>
+<text x="32" y="279" class="label"> 6. #QWER - QWER</text>
+<rect x="360" y="265" width="310.9" height="18" rx="4" fill="#dc2626"/>
+<text x="680.9" y="279" class="label" font-weight="650">4</text>
+<text x="32" y="309" class="label"> 7. D-DAY - QWER</text>
+<rect x="360" y="295" width="310.9" height="18" rx="4" fill="#dc2626"/>
+<text x="680.9" y="309" class="label" font-weight="650">4</text>
+<text x="32" y="339" class="label"> 8. STARRY NIGHT - Latency</text>
 <rect x="360" y="325" width="310.9" height="18" rx="4" fill="#dc2626"/>
 <text x="680.9" y="339" class="label" font-weight="650">4</text>
 <text x="32" y="369" class="label"> 9. Be Happy - QWER</text>
 <rect x="360" y="355" width="233.1" height="18" rx="4" fill="#dc2626"/>
 <text x="603.1" y="369" class="label" font-weight="650">3</text>
-<text x="32" y="399" class="label">10. Goodbye My Sadness - QWER</text>
+<text x="32" y="399" class="label">10. Harmony of stars - QWER</text>
 <rect x="360" y="385" width="233.1" height="18" rx="4" fill="#dc2626"/>
 <text x="603.1" y="399" class="label" font-weight="650">3</text>
-<text x="32" y="429" class="label">11. Harmony of stars - QWER</text>
+<text x="32" y="429" class="label">11. OVERDRIVE - QWER</text>
 <rect x="360" y="415" width="233.1" height="18" rx="4" fill="#dc2626"/>
 <text x="603.1" y="429" class="label" font-weight="650">3</text>
-<text x="32" y="459" class="label">12. STARRY NIGHT - Latency</text>
-<rect x="360" y="445" width="233.1" height="18" rx="4" fill="#dc2626"/>
-<text x="603.1" y="459" class="label" font-weight="650">3</text>
-<text x="32" y="489" class="label">13. Manito - QWER</text>
-<rect x="360" y="475" width="155.4" height="18" rx="4" fill="#dc2626"/>
-<text x="525.4" y="489" class="label" font-weight="650">2</text>
-<text x="32" y="519" class="label">14. Our Voyage - QWER</text>
-<rect x="360" y="505" width="155.4" height="18" rx="4" fill="#dc2626"/>
-<text x="525.4" y="519" class="label" font-weight="650">2</text>
-<text x="32" y="549" class="label">15. Yours Sincerely - QWER</text>
-<rect x="360" y="535" width="155.4" height="18" rx="4" fill="#dc2626"/>
-<text x="525.4" y="549" class="label" font-weight="650">2</text>
+<text x="32" y="459" class="label">12. [DNFM] &#x27;Embracing me&#x27; QWER Ver. l 여프리스트 테…</text>
+<rect x="360" y="445" width="77.7" height="18" rx="4" fill="#dc2626"/>
+<text x="447.7" y="459" class="label" font-weight="650">1</text>
+<text x="32" y="489" class="label">13. FAKE IDOL - QWER</text>
+<rect x="360" y="475" width="77.7" height="18" rx="4" fill="#dc2626"/>
+<text x="447.7" y="489" class="label" font-weight="650">1</text>
+<text x="32" y="519" class="label">14. Ferris Wheel - QWER</text>
+<rect x="360" y="505" width="77.7" height="18" rx="4" fill="#dc2626"/>
+<text x="447.7" y="519" class="label" font-weight="650">1</text>
+<text x="32" y="549" class="label">15. Goodbye My Sadness - QWER</text>
+<rect x="360" y="535" width="77.7" height="18" rx="4" fill="#dc2626"/>
+<text x="447.7" y="549" class="label" font-weight="650">1</text>
 <text x="32" y="598" class="small">Top 15 · 橫向長條越長代表播放次數越多</text>
 </svg>

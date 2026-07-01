@@ -8,17 +8,17 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="770" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 30 天 Top 專輯</text>
-<text x="32" y="80" class="subtitle">2026-06-01 至 2026-06-30 · 可排名 579 / 總播放 643 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-02 至 2026-07-01 · 可排名 584 / 總播放 648 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="720" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. 3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#0f766e"/>
 <text x="914.0" y="129" class="label" font-weight="650">89</text>
-<text x="32" y="159" class="label"> 2. 1st Mini Album &#x27;MANITO&#x27; - QWER</text>
-<rect x="360" y="145" width="244.5" height="18" rx="4" fill="#0f766e"/>
-<text x="614.5" y="159" class="label" font-weight="650">40</text>
-<text x="32" y="189" class="label"> 3. LATE O&#x27; CLOCK - Latency</text>
-<rect x="360" y="175" width="238.4" height="18" rx="4" fill="#0f766e"/>
-<text x="608.4" y="189" class="label" font-weight="650">39</text>
+<text x="32" y="159" class="label"> 2. LATE O&#x27; CLOCK - Latency</text>
+<rect x="360" y="145" width="262.8" height="18" rx="4" fill="#0f766e"/>
+<text x="632.8" y="159" class="label" font-weight="650">43</text>
+<text x="32" y="189" class="label"> 3. 1st Mini Album &#x27;MANITO&#x27; - QWER</text>
+<rect x="360" y="175" width="244.5" height="18" rx="4" fill="#0f766e"/>
+<text x="614.5" y="189" class="label" font-weight="650">40</text>
 <text x="32" y="219" class="label"> 4. 4th Mini Album &#x27;CEREMONY&#x27; - QWER</text>
 <rect x="360" y="205" width="165.0" height="18" rx="4" fill="#0f766e"/>
 <text x="535.0" y="219" class="label" font-weight="650">27</text>

@@ -8,7 +8,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="950" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 365 天 Top 歌手</text>
-<text x="32" y="80" class="subtitle">2025-07-01 至 2026-06-30 · 643 scrobbles</text>
+<text x="32" y="80" class="subtitle">2025-07-02 至 2026-07-01 · 648 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="900" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. QWER</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#7c3aed"/>
@@ -20,8 +20,8 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 <rect x="360" y="175" width="116.2" height="18" rx="4" fill="#7c3aed"/>
 <text x="486.2" y="189" class="label" font-weight="650">60</text>
 <text x="32" y="219" class="label"> 4. Latency</text>
-<rect x="360" y="205" width="96.8" height="18" rx="4" fill="#7c3aed"/>
-<text x="466.8" y="219" class="label" font-weight="650">50</text>
+<rect x="360" y="205" width="106.5" height="18" rx="4" fill="#7c3aed"/>
+<text x="476.5" y="219" class="label" font-weight="650">55</text>
 <text x="32" y="249" class="label"> 5. GFRIEND</text>
 <rect x="360" y="235" width="63.9" height="18" rx="4" fill="#7c3aed"/>
 <text x="433.9" y="249" class="label" font-weight="650">33</text>
