@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="500" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">一首歌與你的關係</text>
-<text x="32" y="80" class="subtitle">2025-07-02 至 2026-07-01 · 播放強度 × 活躍天數 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-07-03 至 2026-07-02 · 播放強度 × 活躍天數 · 前 365 天</text>
 <line x1="666.7" y1="112" x2="666.7" y2="418" stroke="#e5e7eb" stroke-dasharray="5 5"/>
 <line x1="76" y1="240.8" x2="962" y2="240.8" stroke="#e5e7eb" stroke-dasharray="5 5"/>
 <text x="86" y="132" class="small">短暫熱戀</text>
