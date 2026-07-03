@@ -8,14 +8,14 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="320" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 7 天 Top 專輯</text>
-<text x="32" y="80" class="subtitle">2026-06-26 至 2026-07-02 · 50 scrobbles</text>
+<text x="32" y="80" class="subtitle">2026-06-27 至 2026-07-03 · 46 scrobbles</text>
 <line x1="360" y1="94" x2="360" y2="270" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. LATE O&#x27; CLOCK - Latency</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#0f766e"/>
 <text x="914.0" y="129" class="label" font-weight="650">22</text>
 <text x="32" y="159" class="label"> 2. 3rd Mini Album &#x27;In a million noises, I&#x27;ll…</text>
-<rect x="360" y="145" width="494.5" height="18" rx="4" fill="#0f766e"/>
-<text x="864.5" y="159" class="label" font-weight="650">20</text>
+<rect x="360" y="145" width="395.6" height="18" rx="4" fill="#0f766e"/>
+<text x="765.6" y="159" class="label" font-weight="650">16</text>
 <text x="32" y="189" class="label"> 3. LATE O’ CLOCK - Latency</text>
 <rect x="360" y="175" width="148.4" height="18" rx="4" fill="#0f766e"/>
 <text x="518.4" y="189" class="label" font-weight="650">6</text>
