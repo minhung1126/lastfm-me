@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="455" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">五個值得記住的日子</text>
-<text x="32" y="80" class="subtitle">2025-07-06 至 2026-07-05 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-07-07 至 2026-07-06 · 前 365 天</text>
 <rect x="32" y="112" width="936" height="49" rx="9" fill="#f8fafc" stroke="#e5e7eb"/>
 <rect x="32" y="112" width="8" height="49" rx="4" fill="#dc2626"/>
 <text x="56" y="133" class="small">播放最多</text>
