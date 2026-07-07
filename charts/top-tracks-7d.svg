@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img">
 <style>
 text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif; }
 .title { font-size: 28px; font-weight: 750; }
@@ -6,39 +6,30 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 .label { font-size: 14px; fill: #172033; }
 .small { font-size: 12px; fill: #667085; }
 </style>
-<rect width="1000" height="470" rx="0" fill="#ffffff"/>
+<rect width="1000" height="380" rx="0" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">前 7 天 Top 歌曲</text>
-<text x="32" y="80" class="subtitle">2026-06-30 至 2026-07-06 · 32 scrobbles</text>
-<line x1="360" y1="94" x2="360" y2="420" stroke="#e5e7eb"/>
+<text x="32" y="80" class="subtitle">2026-07-01 至 2026-07-07 · 11 scrobbles</text>
+<line x1="360" y1="94" x2="360" y2="330" stroke="#e5e7eb"/>
 <text x="32" y="129" class="label"> 1. It was love - Latency</text>
 <rect x="360" y="115" width="544.0" height="18" rx="4" fill="#dc2626"/>
-<text x="914.0" y="129" class="label" font-weight="650">6</text>
+<text x="914.0" y="129" class="label" font-weight="650">3</text>
 <text x="32" y="159" class="label"> 2. LATENCY - Latency</text>
-<rect x="360" y="145" width="544.0" height="18" rx="4" fill="#dc2626"/>
-<text x="914.0" y="159" class="label" font-weight="650">6</text>
+<rect x="360" y="145" width="362.7" height="18" rx="4" fill="#dc2626"/>
+<text x="732.7" y="159" class="label" font-weight="650">2</text>
 <text x="32" y="189" class="label"> 3. MALIBU - Latency</text>
-<rect x="360" y="175" width="453.3" height="18" rx="4" fill="#dc2626"/>
-<text x="823.3" y="189" class="label" font-weight="650">5</text>
-<text x="32" y="219" class="label"> 4. SAY LOVE - Latency</text>
-<rect x="360" y="205" width="453.3" height="18" rx="4" fill="#dc2626"/>
-<text x="823.3" y="219" class="label" font-weight="650">5</text>
-<text x="32" y="249" class="label"> 5. STARRY NIGHT - Latency</text>
-<rect x="360" y="235" width="362.7" height="18" rx="4" fill="#dc2626"/>
-<text x="732.7" y="249" class="label" font-weight="650">4</text>
-<text x="32" y="279" class="label"> 6. Dear - QWER</text>
+<rect x="360" y="175" width="362.7" height="18" rx="4" fill="#dc2626"/>
+<text x="732.7" y="189" class="label" font-weight="650">2</text>
+<text x="32" y="219" class="label"> 4. Be Happy - QWER</text>
+<rect x="360" y="205" width="181.3" height="18" rx="4" fill="#dc2626"/>
+<text x="551.3" y="219" class="label" font-weight="650">1</text>
+<text x="32" y="249" class="label"> 5. Dear - QWER</text>
+<rect x="360" y="235" width="181.3" height="18" rx="4" fill="#dc2626"/>
+<text x="551.3" y="249" class="label" font-weight="650">1</text>
+<text x="32" y="279" class="label"> 6. SAY LOVE - Latency</text>
 <rect x="360" y="265" width="181.3" height="18" rx="4" fill="#dc2626"/>
-<text x="551.3" y="279" class="label" font-weight="650">2</text>
-<text x="32" y="309" class="label"> 7. #QWER - QWER</text>
-<rect x="360" y="295" width="90.7" height="18" rx="4" fill="#dc2626"/>
-<text x="460.7" y="309" class="label" font-weight="650">1</text>
-<text x="32" y="339" class="label"> 8. Be Happy - QWER</text>
-<rect x="360" y="325" width="90.7" height="18" rx="4" fill="#dc2626"/>
-<text x="460.7" y="339" class="label" font-weight="650">1</text>
-<text x="32" y="369" class="label"> 9. D-DAY - QWER</text>
-<rect x="360" y="355" width="90.7" height="18" rx="4" fill="#dc2626"/>
-<text x="460.7" y="369" class="label" font-weight="650">1</text>
-<text x="32" y="399" class="label">10. Youth Promise (청춘서약) - QWER</text>
-<rect x="360" y="385" width="90.7" height="18" rx="4" fill="#dc2626"/>
-<text x="460.7" y="399" class="label" font-weight="650">1</text>
-<text x="32" y="448" class="small">Top 10 · 橫向長條越長代表播放次數越多</text>
+<text x="551.3" y="279" class="label" font-weight="650">1</text>
+<text x="32" y="309" class="label"> 7. STARRY NIGHT - Latency</text>
+<rect x="360" y="295" width="181.3" height="18" rx="4" fill="#dc2626"/>
+<text x="551.3" y="309" class="label" font-weight="650">1</text>
+<text x="32" y="358" class="small">Top 7 · 橫向長條越長代表播放次數越多</text>
 </svg>

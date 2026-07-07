@@ -9,7 +9,7 @@ text { font-family: Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif;
 </style>
 <rect width="1000" height="390" fill="#ffffff"/>
 <text x="32" y="52" class="title" fill="#172033">一週音樂作息</text>
-<text x="32" y="80" class="subtitle">2025-07-07 至 2026-07-06 · 本地時間 · 前 365 天</text>
+<text x="32" y="80" class="subtitle">2025-07-08 至 2026-07-07 · 本地時間 · 前 365 天</text>
 <text x="109.5" y="103" text-anchor="middle" class="small">00</text>
 <text x="214.5" y="103" text-anchor="middle" class="small">03</text>
 <text x="319.5" y="103" text-anchor="middle" class="small">06</text>
