@@ -44,7 +44,13 @@ SERIES_COLORS = [
     "#be123c",
     "#4d7c0f",
 ]
-HEAT_COLORS = ["#ebedf0", "#fecaca", "#f87171", "#ef4444", "#991b1b"]
+HEAT_COLORS = [
+    "var(--heat-c0)",
+    "var(--heat-c1)",
+    "var(--heat-c2)",
+    "var(--heat-c3)",
+    "var(--heat-c4)",
+]
 
 RECAP_PAGE_CHARTS = [
     ("recap-overview-365d.svg", "Recap 總覽"),
@@ -60,10 +66,10 @@ RECAP_PAGE_CHARTS = [
 ]
 
 FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
-TEXT = "#172033"
-MUTED = "#667085"
-GRID = "#e5e7eb"
-BACKGROUND = "#ffffff"
+TEXT = "var(--text)"
+MUTED = "var(--muted)"
+GRID = "var(--grid)"
+BACKGROUND = "var(--bg)"
 
 
 def esc(value: Any) -> str:
@@ -209,11 +215,43 @@ def svg_root(width: int, height: int, body: list[str]) -> str:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img">',
             "<style>",
-            f"text {{ font-family: {FONT_STACK}; }}",
-            ".title { font-size: 28px; font-weight: 750; }",
-            ".subtitle { font-size: 15px; fill: #667085; }",
-            ".label { font-size: 14px; fill: #172033; }",
-            ".small { font-size: 12px; fill: #667085; }",
+            ":root {",
+            "  --bg: #ffffff;",
+            "  --text: #172033;",
+            "  --muted: #667085;",
+            "  --grid: #e5e7eb;",
+            "  --card-bg: #f8fafc;",
+            "  --heat-c0: #ebedf0;",
+            "  --heat-c1: #fecaca;",
+            "  --heat-c2: #f87171;",
+            "  --heat-c3: #ef4444;",
+            "  --heat-c4: #991b1b;",
+            "  --heat-empty: #f8fafc;",
+            "  --line-stroke: #dc2626;",
+            "  --line-fill: #fee2e2;",
+            "}",
+            "@media (prefers-color-scheme: dark) {",
+            "  :root {",
+            "    --bg: #0d1117;",
+            "    --text: #c9d1d9;",
+            "    --muted: #8b949e;",
+            "    --grid: #30363d;",
+            "    --card-bg: #161b22;",
+            "    --heat-c0: #161b22;",
+            "    --heat-c1: #3b1818;",
+            "    --heat-c2: #6f1d1d;",
+            "    --heat-c3: #b91c1c;",
+            "    --heat-c4: #f87171;",
+            "    --heat-empty: #161b22;",
+            "    --line-stroke: #f87171;",
+            "    --line-fill: #450a0a;",
+            "  }",
+            "}",
+            f"text {{ font-family: {FONT_STACK}; fill: var(--text); }}",
+            ".title { font-size: 28px; font-weight: 750; fill: var(--text); }",
+            ".subtitle { font-size: 15px; fill: var(--muted); }",
+            ".label { font-size: 14px; fill: var(--text); }",
+            ".small { font-size: 12px; fill: var(--muted); }",
             "</style>",
             f'<rect width="{width}" height="{height}" rx="0" fill="{BACKGROUND}"/>',
             *body,
@@ -225,7 +263,9 @@ def svg_root(width: int, height: int, body: list[str]) -> str:
 
 def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(svg_root(width, height, body), encoding="utf-8", newline="\n")
+    raw_svg = svg_root(width, height, body)
+    minified = "".join(line.strip() for line in raw_svg.splitlines() if line.strip())
+    path.write_text(minified, encoding="utf-8", newline="\n")
 
 
 def render_empty_chart(
@@ -239,7 +279,7 @@ def render_empty_chart(
     body = [
         f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
         f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
-        f'<rect x="32" y="112" width="{width - 64}" height="96" rx="8" fill="#f8fafc" stroke="{GRID}"/>',
+        f'<rect x="32" y="112" width="{width - 64}" height="96" rx="8" fill="var(--card-bg)" stroke="{GRID}"/>',
         f'<text x="{width / 2}" y="165" text-anchor="middle" class="label" fill="{MUTED}">'
         f"{esc(message)}</text>",
     ]
@@ -431,9 +471,9 @@ def render_daily_line_chart_for_period(
             + point_text
             + f" {width - right:.1f},{top + plot_height:.1f}"
         )
-        body.append(f'<polygon points="{area_text}" fill="#fee2e2" opacity="0.72"/>')
+        body.append(f'<polygon points="{area_text}" fill="var(--line-fill)" opacity="0.72"/>')
         body.append(
-            f'<polyline points="{point_text}" fill="none" stroke="#dc2626" stroke-width="2.5" '
+            f'<polyline points="{point_text}" fill="none" stroke="var(--line-stroke)" stroke-width="2.5" '
             'stroke-linejoin="round" stroke-linecap="round"/>'
         )
 
@@ -525,7 +565,7 @@ def render_calendar_heatmap(
         y = top + row * (cell + gap)
         value = counts.get(day, 0)
         in_range = start <= day < end_exclusive
-        fill = heat_color(value, max_value) if in_range else "#f8fafc"
+        fill = heat_color(value, max_value) if in_range else "var(--heat-empty)"
         body.append(
             f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{fill}">'
             f"<title>{day.isoformat()}: {value} scrobbles</title></rect>"

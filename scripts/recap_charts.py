@@ -14,10 +14,10 @@ from zoneinfo import ZoneInfo
 
 
 FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
-TEXT = "#172033"
-MUTED = "#667085"
-GRID = "#e5e7eb"
-BACKGROUND = "#ffffff"
+TEXT = "var(--text)"
+MUTED = "var(--muted)"
+GRID = "var(--grid)"
+BACKGROUND = "var(--bg)"
 COLORS = [
     "#dc2626",
     "#2563eb",
@@ -106,14 +106,48 @@ def svg_root(width: int, height: int, body: list[str]) -> str:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img">',
             "<style>",
-            f"text {{ font-family: {FONT_STACK}; }}",
-            ".title { font-size: 28px; font-weight: 750; }",
-            ".subtitle { font-size: 15px; fill: #667085; }",
-            ".label { font-size: 14px; fill: #172033; }",
-            ".small { font-size: 12px; fill: #667085; }",
-            ".metric { font-size: 25px; font-weight: 750; fill: #172033; }",
+            ":root {",
+            "  --bg: #ffffff;",
+            "  --text: #172033;",
+            "  --muted: #667085;",
+            "  --grid: #e5e7eb;",
+            "  --card-bg: #f8fafc;",
+            "  --stripe-bg: #f8fafc;",
+            "  --clock-c0: #f8fafc;",
+            "  --clock-c1: #dbeafe;",
+            "  --clock-c2: #93c5fd;",
+            "  --clock-c3: #3b82f6;",
+            "  --clock-c4: #1d4ed8;",
+            "  --up-color: #16a34a;",
+            "  --down-color: #dc2626;",
+            "  --primary-color: #2563eb;",
+            "}",
+            "@media (prefers-color-scheme: dark) {",
+            "  :root {",
+            "    --bg: #0d1117;",
+            "    --text: #c9d1d9;",
+            "    --muted: #8b949e;",
+            "    --grid: #30363d;",
+            "    --card-bg: #161b22;",
+            "    --stripe-bg: #161b22;",
+            "    --clock-c0: #161b22;",
+            "    --clock-c1: #1e293b;",
+            "    --clock-c2: #1e3a8a;",
+            "    --clock-c3: #3b82f6;",
+            "    --clock-c4: #60a5fa;",
+            "    --up-color: #34d399;",
+            "    --down-color: #f87171;",
+            "    --primary-color: #60a5fa;",
+            "  }",
+            "}",
+            f"text {{ font-family: {FONT_STACK}; fill: var(--text); }}",
+            ".title { font-size: 28px; font-weight: 750; fill: var(--text); }",
+            ".subtitle { font-size: 15px; fill: var(--muted); }",
+            ".label { font-size: 14px; fill: var(--text); }",
+            ".small { font-size: 12px; fill: var(--muted); }",
+            ".metric { font-size: 25px; font-weight: 750; fill: var(--text); }",
             "</style>",
-            f'<rect width="{width}" height="{height}" fill="{BACKGROUND}"/>',
+            f'<rect width="{width}" height="{height}" class="background" fill="{BACKGROUND}"/>',
             *body,
             "</svg>",
             "",
@@ -123,7 +157,9 @@ def svg_root(width: int, height: int, body: list[str]) -> str:
 
 def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(svg_root(width, height, body), encoding="utf-8", newline="\n")
+    raw_svg = svg_root(width, height, body)
+    minified = "".join(line.strip() for line in raw_svg.splitlines() if line.strip())
+    path.write_text(minified, encoding="utf-8", newline="\n")
 
 
 def render_empty(path: Path, title: str, subtitle: str, message: str = "目前沒有足夠資料") -> None:
@@ -132,7 +168,7 @@ def render_empty(path: Path, title: str, subtitle: str, message: str = "目前�
     body = [
         f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
         f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
-        f'<rect x="32" y="112" width="936" height="96" rx="10" fill="#f8fafc" stroke="{GRID}"/>',
+        f'<rect x="32" y="112" width="936" height="96" rx="10" fill="var(--card-bg)" stroke="{GRID}"/>',
         f'<text x="500" y="165" text-anchor="middle" class="label" fill="{MUTED}">{esc(message)}</text>',
     ]
     write_svg(path, width, height, body)
@@ -244,7 +280,7 @@ def render_recap_overview(
         x = 32 + index * 190
         body.extend(
             [
-                f'<rect x="{x}" y="112" width="{card_width}" height="126" rx="12" fill="#f8fafc" stroke="{GRID}"/>',
+                f'<rect x="{x}" y="112" width="{card_width}" height="126" rx="12" fill="var(--card-bg)" stroke="{GRID}"/>',
                 f'<text x="{x + 16}" y="139" class="small">{esc(label)}</text>',
                 f'<text x="{x + 16}" y="181" class="metric">{esc(value)}</text>',
                 f'<text x="{x + 16}" y="214" class="small">{esc(note)}</text>',
@@ -377,13 +413,13 @@ def render_period_comparison(
         if previous_value:
             delta = round((current_value - previous_value) * 100 / previous_value)
             delta_text = f"{delta:+d}%"
-            delta_color = "#16a34a" if delta > 0 else "#dc2626" if delta < 0 else MUTED
+            delta_color = "var(--up-color)" if delta > 0 else "var(--down-color)" if delta < 0 else MUTED
         else:
             delta_text = "—" if current_value == 0 else "新增"
-            delta_color = "#2563eb"
+            delta_color = "var(--primary-color)"
         body.extend(
             [
-                f'<rect x="32" y="{y - 25}" width="936" height="36" rx="6" fill="{"#f8fafc" if index % 2 == 0 else "#ffffff"}"/>',
+                f'<rect x="32" y="{y - 25}" width="936" height="36" rx="6" fill="{"var(--stripe-bg)" if index % 2 == 0 else "var(--bg)"}"/>',
                 f'<text x="48" y="{y}" class="label">{esc(label)}</text>',
                 f'<text x="470" y="{y}" text-anchor="end" class="label" font-weight="700">{current_value:,}{esc(suffix)}</text>',
                 f'<text x="620" y="{y}" text-anchor="end" class="label">{previous_value:,}{esc(suffix)}</text>',
@@ -411,7 +447,7 @@ def render_weekly_listening_clock(
         played_at = local_datetime(record, timezone)
         grid[played_at.weekday()][played_at.hour] += 1
     max_value = max(max(row) for row in grid)
-    palette = ["#f8fafc", "#dbeafe", "#93c5fd", "#3b82f6", "#1d4ed8"]
+    palette = ["var(--clock-c0)", "var(--clock-c1)", "var(--clock-c2)", "var(--clock-c3)", "var(--clock-c4)"]
 
     def cell_color(value: int) -> str:
         if value == 0:
@@ -577,7 +613,7 @@ def render_memorable_days(
         color = COLORS[index]
         body.extend(
             [
-                f'<rect x="32" y="{y}" width="936" height="49" rx="9" fill="#f8fafc" stroke="{GRID}"/>',
+                f'<rect x="32" y="{y}" width="936" height="49" rx="9" fill="var(--card-bg)" stroke="{GRID}"/>',
                 f'<rect x="32" y="{y}" width="8" height="49" rx="4" fill="{color}"/>',
                 f'<text x="56" y="{y + 21}" class="small">{esc(award)}</text>',
                 f'<text x="56" y="{y + 41}" class="label" font-weight="700">{day.isoformat()}</text>',
@@ -940,7 +976,7 @@ def render_artist_dynasty(
     ]
     for index, key in enumerate(champions):
         x = left + index * slot
-        color = color_for.get(key, "#e5e7eb") if key else "#e5e7eb"
+        color = color_for.get(key, "var(--grid)") if key else "var(--grid)"
         body.append(
             f'<rect x="{x:.1f}" y="{strip_y}" width="{slot + 0.5:.1f}" height="{strip_h}" fill="{color}">'
             f'<title>{bins[index][0].isoformat()}：{esc(labels.get(key, "沒有播放") if key else "沒有播放")}</title></rect>'
