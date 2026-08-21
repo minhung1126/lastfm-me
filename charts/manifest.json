@@ -2,10 +2,10 @@
   "charts": [
     {
       "entity": "tracks",
-      "items": 10,
+      "items": 3,
       "path": "generated/charts/top-tracks-1d.svg",
-      "ranked_scrobbles": 10,
-      "total_scrobbles": 10,
+      "ranked_scrobbles": 3,
+      "total_scrobbles": 3,
       "type": "bar",
       "window_days": 1
     },
@@ -13,8 +13,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-7d.svg",
-      "ranked_scrobbles": 36,
-      "total_scrobbles": 36,
+      "ranked_scrobbles": 39,
+      "total_scrobbles": 39,
       "type": "bar",
       "window_days": 7
     },
@@ -22,8 +22,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-14d.svg",
-      "ranked_scrobbles": 160,
-      "total_scrobbles": 160,
+      "ranked_scrobbles": 163,
+      "total_scrobbles": 163,
       "type": "bar",
       "window_days": 14
     },
@@ -31,8 +31,8 @@
       "entity": "tracks",
       "items": 20,
       "path": "generated/charts/top-tracks-30d.svg",
-      "ranked_scrobbles": 338,
-      "total_scrobbles": 338,
+      "ranked_scrobbles": 321,
+      "total_scrobbles": 321,
       "type": "bar",
       "window_days": 30
     },
@@ -40,8 +40,8 @@
       "entity": "tracks",
       "items": 25,
       "path": "generated/charts/top-tracks-90d.svg",
-      "ranked_scrobbles": 1006,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 1009,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 90
     },
@@ -49,17 +49,17 @@
       "entity": "tracks",
       "items": 30,
       "path": "generated/charts/top-tracks-365d.svg",
-      "ranked_scrobbles": 1006,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 1009,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 365
     },
     {
       "entity": "albums",
-      "items": 7,
+      "items": 3,
       "path": "generated/charts/top-albums-1d.svg",
-      "ranked_scrobbles": 10,
-      "total_scrobbles": 10,
+      "ranked_scrobbles": 3,
+      "total_scrobbles": 3,
       "type": "bar",
       "window_days": 1
     },
@@ -67,8 +67,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-7d.svg",
-      "ranked_scrobbles": 36,
-      "total_scrobbles": 36,
+      "ranked_scrobbles": 39,
+      "total_scrobbles": 39,
       "type": "bar",
       "window_days": 7
     },
@@ -76,8 +76,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-14d.svg",
-      "ranked_scrobbles": 154,
-      "total_scrobbles": 160,
+      "ranked_scrobbles": 157,
+      "total_scrobbles": 163,
       "type": "bar",
       "window_days": 14
     },
@@ -85,8 +85,8 @@
       "entity": "albums",
       "items": 20,
       "path": "generated/charts/top-albums-30d.svg",
-      "ranked_scrobbles": 325,
-      "total_scrobbles": 338,
+      "ranked_scrobbles": 309,
+      "total_scrobbles": 321,
       "type": "bar",
       "window_days": 30
     },
@@ -94,8 +94,8 @@
       "entity": "albums",
       "items": 25,
       "path": "generated/charts/top-albums-90d.svg",
-      "ranked_scrobbles": 926,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 929,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 90
     },
@@ -103,26 +103,26 @@
       "entity": "albums",
       "items": 30,
       "path": "generated/charts/top-albums-365d.svg",
-      "ranked_scrobbles": 926,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 929,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 365
     },
     {
       "entity": "artists",
-      "items": 1,
+      "items": 3,
       "path": "generated/charts/top-artists-1d.svg",
-      "ranked_scrobbles": 10,
-      "total_scrobbles": 10,
+      "ranked_scrobbles": 3,
+      "total_scrobbles": 3,
       "type": "bar",
       "window_days": 1
     },
     {
       "entity": "artists",
-      "items": 7,
+      "items": 8,
       "path": "generated/charts/top-artists-7d.svg",
-      "ranked_scrobbles": 36,
-      "total_scrobbles": 36,
+      "ranked_scrobbles": 39,
+      "total_scrobbles": 39,
       "type": "bar",
       "window_days": 7
     },
@@ -130,8 +130,8 @@
       "entity": "artists",
       "items": 15,
       "path": "generated/charts/top-artists-14d.svg",
-      "ranked_scrobbles": 160,
-      "total_scrobbles": 160,
+      "ranked_scrobbles": 163,
+      "total_scrobbles": 163,
       "type": "bar",
       "window_days": 14
     },
@@ -139,8 +139,8 @@
       "entity": "artists",
       "items": 20,
       "path": "generated/charts/top-artists-30d.svg",
-      "ranked_scrobbles": 338,
-      "total_scrobbles": 338,
+      "ranked_scrobbles": 321,
+      "total_scrobbles": 321,
       "type": "bar",
       "window_days": 30
     },
@@ -148,8 +148,8 @@
       "entity": "artists",
       "items": 25,
       "path": "generated/charts/top-artists-90d.svg",
-      "ranked_scrobbles": 1006,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 1009,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 90
     },
@@ -157,8 +157,8 @@
       "entity": "artists",
       "items": 29,
       "path": "generated/charts/top-artists-365d.svg",
-      "ranked_scrobbles": 1006,
-      "total_scrobbles": 1006,
+      "ranked_scrobbles": 1009,
+      "total_scrobbles": 1009,
       "type": "bar",
       "window_days": 365
     },
@@ -176,66 +176,66 @@
     },
     {
       "path": "generated/charts/recap-overview-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "summary"
     },
     {
       "path": "generated/charts/artist-sprint-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "rank-sprint"
     },
     {
       "path": "generated/charts/period-comparison-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "comparison"
     },
     {
       "path": "generated/charts/weekly-listening-clock-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "hour-heatmap"
     },
     {
       "path": "generated/charts/memorable-days-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "highlights"
     },
     {
       "path": "generated/charts/listening-status-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "status"
     },
     {
       "path": "generated/charts/track-relationship-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "scatter"
     },
     {
       "path": "generated/charts/reunion-radar-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "reunion"
     },
     {
       "path": "generated/charts/forgotten-favorites-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "forgotten"
     },
     {
       "path": "generated/charts/artist-dynasty-365d.svg",
-      "period_end": "2026-08-20",
-      "period_start": "2025-08-21",
+      "period_end": "2026-08-21",
+      "period_start": "2025-08-22",
       "type": "dynasty"
     }
   ],
-  "generated_at": "2026-08-21T00:52:42+08:00",
+  "generated_at": "2026-08-22T00:53:11+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
@@ -244,7 +244,7 @@
     "90d.md",
     "365d.md"
   ],
-  "record_count": 1006,
+  "record_count": 1009,
   "source_commit": "5e3d4d6512e10d4ff86855f74ec9d79bf4d2fd6a",
   "timezone": "Asia/Taipei"
 }
