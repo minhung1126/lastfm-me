@@ -13,8 +13,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-7d.svg",
-      "ranked_scrobbles": 34,
-      "total_scrobbles": 34,
+      "ranked_scrobbles": 28,
+      "total_scrobbles": 28,
       "type": "bar",
       "window_days": 7
     },
@@ -22,8 +22,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-14d.svg",
-      "ranked_scrobbles": 119,
-      "total_scrobbles": 119,
+      "ranked_scrobbles": 47,
+      "total_scrobbles": 47,
       "type": "bar",
       "window_days": 14
     },
@@ -67,8 +67,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-7d.svg",
-      "ranked_scrobbles": 34,
-      "total_scrobbles": 34,
+      "ranked_scrobbles": 28,
+      "total_scrobbles": 28,
       "type": "bar",
       "window_days": 7
     },
@@ -76,8 +76,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-14d.svg",
-      "ranked_scrobbles": 116,
-      "total_scrobbles": 119,
+      "ranked_scrobbles": 47,
+      "total_scrobbles": 47,
       "type": "bar",
       "window_days": 14
     },
@@ -121,17 +121,17 @@
       "entity": "artists",
       "items": 8,
       "path": "generated/charts/top-artists-7d.svg",
-      "ranked_scrobbles": 34,
-      "total_scrobbles": 34,
+      "ranked_scrobbles": 28,
+      "total_scrobbles": 28,
       "type": "bar",
       "window_days": 7
     },
     {
       "entity": "artists",
-      "items": 15,
+      "items": 11,
       "path": "generated/charts/top-artists-14d.svg",
-      "ranked_scrobbles": 119,
-      "total_scrobbles": 119,
+      "ranked_scrobbles": 47,
+      "total_scrobbles": 47,
       "type": "bar",
       "window_days": 14
     },
@@ -176,66 +176,66 @@
     },
     {
       "path": "generated/charts/recap-overview-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "summary"
     },
     {
       "path": "generated/charts/artist-sprint-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "rank-sprint"
     },
     {
       "path": "generated/charts/period-comparison-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "comparison"
     },
     {
       "path": "generated/charts/weekly-listening-clock-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "hour-heatmap"
     },
     {
       "path": "generated/charts/memorable-days-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "highlights"
     },
     {
       "path": "generated/charts/listening-status-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "status"
     },
     {
       "path": "generated/charts/track-relationship-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "scatter"
     },
     {
       "path": "generated/charts/reunion-radar-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "reunion"
     },
     {
       "path": "generated/charts/forgotten-favorites-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "forgotten"
     },
     {
       "path": "generated/charts/artist-dynasty-365d.svg",
-      "period_end": "2026-08-22",
-      "period_start": "2025-08-23",
+      "period_end": "2026-08-23",
+      "period_start": "2025-08-24",
       "type": "dynasty"
     }
   ],
-  "generated_at": "2026-08-23T00:42:40+08:00",
+  "generated_at": "2026-08-24T00:44:38+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
