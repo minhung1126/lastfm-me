@@ -22,8 +22,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-14d.svg",
-      "ranked_scrobbles": 58,
-      "total_scrobbles": 58,
+      "ranked_scrobbles": 53,
+      "total_scrobbles": 53,
       "type": "bar",
       "window_days": 14
     },
@@ -76,8 +76,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-14d.svg",
-      "ranked_scrobbles": 58,
-      "total_scrobbles": 58,
+      "ranked_scrobbles": 53,
+      "total_scrobbles": 53,
       "type": "bar",
       "window_days": 14
     },
@@ -130,8 +130,8 @@
       "entity": "artists",
       "items": 8,
       "path": "generated/charts/top-artists-14d.svg",
-      "ranked_scrobbles": 58,
-      "total_scrobbles": 58,
+      "ranked_scrobbles": 53,
+      "total_scrobbles": 53,
       "type": "bar",
       "window_days": 14
     },
@@ -176,66 +176,66 @@
     },
     {
       "path": "generated/charts/recap-overview-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "summary"
     },
     {
       "path": "generated/charts/artist-sprint-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "rank-sprint"
     },
     {
       "path": "generated/charts/period-comparison-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "comparison"
     },
     {
       "path": "generated/charts/weekly-listening-clock-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "hour-heatmap"
     },
     {
       "path": "generated/charts/memorable-days-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "highlights"
     },
     {
       "path": "generated/charts/listening-status-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "status"
     },
     {
       "path": "generated/charts/track-relationship-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "scatter"
     },
     {
       "path": "generated/charts/reunion-radar-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "reunion"
     },
     {
       "path": "generated/charts/forgotten-favorites-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "forgotten"
     },
     {
       "path": "generated/charts/artist-dynasty-365d.svg",
-      "period_end": "2026-08-28",
-      "period_start": "2025-08-29",
+      "period_end": "2026-08-29",
+      "period_start": "2025-08-30",
       "type": "dynasty"
     }
   ],
-  "generated_at": "2026-08-29T08:34:17+08:00",
+  "generated_at": "2026-08-30T03:25:27+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
