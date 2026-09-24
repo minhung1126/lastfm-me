@@ -2,19 +2,19 @@
   "charts": [
     {
       "entity": "tracks",
-      "items": 2,
+      "items": 0,
       "path": "generated/charts/top-tracks-1d.svg",
-      "ranked_scrobbles": 17,
-      "total_scrobbles": 17,
+      "ranked_scrobbles": 0,
+      "total_scrobbles": 0,
       "type": "bar",
       "window_days": 1
     },
     {
       "entity": "tracks",
-      "items": 15,
+      "items": 12,
       "path": "generated/charts/top-tracks-7d.svg",
-      "ranked_scrobbles": 75,
-      "total_scrobbles": 75,
+      "ranked_scrobbles": 60,
+      "total_scrobbles": 60,
       "type": "bar",
       "window_days": 7
     },
@@ -22,8 +22,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-14d.svg",
-      "ranked_scrobbles": 134,
-      "total_scrobbles": 134,
+      "ranked_scrobbles": 102,
+      "total_scrobbles": 102,
       "type": "bar",
       "window_days": 14
     },
@@ -31,8 +31,8 @@
       "entity": "tracks",
       "items": 20,
       "path": "generated/charts/top-tracks-30d.svg",
-      "ranked_scrobbles": 173,
-      "total_scrobbles": 173,
+      "ranked_scrobbles": 154,
+      "total_scrobbles": 154,
       "type": "bar",
       "window_days": 30
     },
@@ -40,8 +40,8 @@
       "entity": "tracks",
       "items": 25,
       "path": "generated/charts/top-tracks-90d.svg",
-      "ranked_scrobbles": 584,
-      "total_scrobbles": 584,
+      "ranked_scrobbles": 580,
+      "total_scrobbles": 580,
       "type": "bar",
       "window_days": 90
     },
@@ -56,19 +56,19 @@
     },
     {
       "entity": "albums",
-      "items": 1,
+      "items": 0,
       "path": "generated/charts/top-albums-1d.svg",
-      "ranked_scrobbles": 17,
-      "total_scrobbles": 17,
+      "ranked_scrobbles": 0,
+      "total_scrobbles": 0,
       "type": "bar",
       "window_days": 1
     },
     {
       "entity": "albums",
-      "items": 9,
+      "items": 5,
       "path": "generated/charts/top-albums-7d.svg",
-      "ranked_scrobbles": 68,
-      "total_scrobbles": 75,
+      "ranked_scrobbles": 56,
+      "total_scrobbles": 60,
       "type": "bar",
       "window_days": 7
     },
@@ -76,8 +76,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-14d.svg",
-      "ranked_scrobbles": 124,
-      "total_scrobbles": 134,
+      "ranked_scrobbles": 93,
+      "total_scrobbles": 102,
       "type": "bar",
       "window_days": 14
     },
@@ -85,8 +85,8 @@
       "entity": "albums",
       "items": 20,
       "path": "generated/charts/top-albums-30d.svg",
-      "ranked_scrobbles": 163,
-      "total_scrobbles": 173,
+      "ranked_scrobbles": 144,
+      "total_scrobbles": 154,
       "type": "bar",
       "window_days": 30
     },
@@ -94,8 +94,8 @@
       "entity": "albums",
       "items": 25,
       "path": "generated/charts/top-albums-90d.svg",
-      "ranked_scrobbles": 558,
-      "total_scrobbles": 584,
+      "ranked_scrobbles": 554,
+      "total_scrobbles": 580,
       "type": "bar",
       "window_days": 90
     },
@@ -110,28 +110,28 @@
     },
     {
       "entity": "artists",
-      "items": 1,
+      "items": 0,
       "path": "generated/charts/top-artists-1d.svg",
-      "ranked_scrobbles": 17,
-      "total_scrobbles": 17,
+      "ranked_scrobbles": 0,
+      "total_scrobbles": 0,
       "type": "bar",
       "window_days": 1
     },
     {
       "entity": "artists",
-      "items": 4,
+      "items": 2,
       "path": "generated/charts/top-artists-7d.svg",
-      "ranked_scrobbles": 75,
-      "total_scrobbles": 75,
+      "ranked_scrobbles": 60,
+      "total_scrobbles": 60,
       "type": "bar",
       "window_days": 7
     },
     {
       "entity": "artists",
-      "items": 15,
+      "items": 13,
       "path": "generated/charts/top-artists-14d.svg",
-      "ranked_scrobbles": 134,
-      "total_scrobbles": 134,
+      "ranked_scrobbles": 102,
+      "total_scrobbles": 102,
       "type": "bar",
       "window_days": 14
     },
@@ -139,8 +139,8 @@
       "entity": "artists",
       "items": 16,
       "path": "generated/charts/top-artists-30d.svg",
-      "ranked_scrobbles": 173,
-      "total_scrobbles": 173,
+      "ranked_scrobbles": 154,
+      "total_scrobbles": 154,
       "type": "bar",
       "window_days": 30
     },
@@ -148,8 +148,8 @@
       "entity": "artists",
       "items": 25,
       "path": "generated/charts/top-artists-90d.svg",
-      "ranked_scrobbles": 584,
-      "total_scrobbles": 584,
+      "ranked_scrobbles": 580,
+      "total_scrobbles": 580,
       "type": "bar",
       "window_days": 90
     },
@@ -176,66 +176,66 @@
     },
     {
       "path": "generated/charts/recap-overview-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "summary"
     },
     {
       "path": "generated/charts/artist-sprint-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "rank-sprint"
     },
     {
       "path": "generated/charts/period-comparison-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "comparison"
     },
     {
       "path": "generated/charts/weekly-listening-clock-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "hour-heatmap"
     },
     {
       "path": "generated/charts/memorable-days-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "highlights"
     },
     {
       "path": "generated/charts/listening-status-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "status"
     },
     {
       "path": "generated/charts/track-relationship-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "scatter"
     },
     {
       "path": "generated/charts/reunion-radar-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "reunion"
     },
     {
       "path": "generated/charts/forgotten-favorites-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "forgotten"
     },
     {
       "path": "generated/charts/artist-dynasty-365d.svg",
-      "period_end": "2026-09-23",
-      "period_start": "2025-09-24",
+      "period_end": "2026-09-24",
+      "period_start": "2025-09-25",
       "type": "dynasty"
     }
   ],
-  "generated_at": "2026-09-24T03:41:48+08:00",
+  "generated_at": "2026-09-25T04:00:24+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
