@@ -181,10 +181,10 @@
       "type": "summary"
     },
     {
-      "path": "generated/charts/artist-sprint-365d.svg",
+      "path": "generated/charts/artist-timeline-365d.svg",
       "period_end": "2026-09-28",
       "period_start": "2025-09-29",
-      "type": "rank-sprint"
+      "type": "artist-timeline"
     },
     {
       "path": "generated/charts/period-comparison-365d.svg",
@@ -227,15 +227,9 @@
       "period_end": "2026-09-28",
       "period_start": "2025-09-29",
       "type": "forgotten"
-    },
-    {
-      "path": "generated/charts/artist-dynasty-365d.svg",
-      "period_end": "2026-09-28",
-      "period_start": "2025-09-29",
-      "type": "dynasty"
     }
   ],
-  "generated_at": "2026-09-29T06:04:55+08:00",
+  "generated_at": "2026-09-29T10:06:03+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
@@ -245,6 +239,6 @@
     "365d.md"
   ],
   "record_count": 1240,
-  "source_commit": "5e3d4d6512e10d4ff86855f74ec9d79bf4d2fd6a",
+  "source_commit": "c34508531f566cd452c3e92d463b026d29082d49",
   "timezone": "Asia/Taipei"
 }
