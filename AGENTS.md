@@ -12,17 +12,13 @@
 
 ## 常用命令
 
-檢查語法：
+完整驗證：
 
 ```powershell
-python -m compileall scripts
+python scripts/validate.py
 ```
 
-執行單元測試：
-
-```powershell
-python -m unittest discover -s tests -v
-```
+需要分開執行時仍可使用 `python -m compileall scripts` 與 `python -m unittest discover -s tests -v`。
 
 只產生圖表與 generated README：
 
@@ -76,8 +72,12 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 - `scripts/lastfm_me/analysis/recap.py`：Recap 純分析。
 - `scripts/lastfm_me/charts/recap/renderers.py`：Recap SVG renderers。
 - `scripts/lastfm_me/charts/recap/__init__.py`：Recap registry / bundle API。
-- `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
-- `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
+- `scripts/plan_calendar_releases.py`：calendar release planning CLI / compatibility entrypoint。
+- `scripts/lastfm_me/release_calendar.py`：calendar cadence / tag / title / release metadata 規則。
+- `scripts/generate_calendar_release_charts.py`：calendar report CLI。
+- `scripts/lastfm_me/calendar_reports.py`：calendar report bundle generation。
+- `scripts/lastfm_me/manifests.py`：rolling / calendar manifest 共用 contract。
+- `scripts/validate.py`：CI 共用 validation entrypoint。
 - `.github/workflows/update-lastfm.yml`：每日資料與滾動圖表自動更新，產物只提交到 `generated` 分支。
 - `.github/workflows/release-calendar-reports.yml`：日曆週期 GitHub Release 自動建立。
 - `docs/development.md`：開發、部署、資料格式。

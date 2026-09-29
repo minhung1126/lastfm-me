@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -14,23 +13,9 @@ from .charts.rolling import (
     render_daily_line_chart,
     render_top_charts_for_period,
 )
+from .manifests import build_rolling_manifest as build_manifest, write_manifest_json
 from .pages import build_readme_section, update_readme, write_period_pages
 from .storage import read_scrobbles
-
-
-def build_manifest(
-    generated_at: datetime,
-    timezone_name: str,
-    record_count: int,
-    source_commit: str,
-) -> dict[str, Any]:
-    return {
-        "generated_at": generated_at.isoformat(),
-        "source_commit": source_commit.strip() or "unknown",
-        "timezone": timezone_name,
-        "record_count": record_count,
-        "charts": [],
-    }
 
 
 def generate_rolling_bundle(
@@ -107,11 +92,7 @@ def generate_rolling_bundle(
         page_base_url,
     )
     manifest["period_pages"] = [path.name for path in period_pages]
-    (charts_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    write_manifest_json(charts_dir / "manifest.json", manifest)
     update_readme(
         readme_path,
         build_readme_section(

@@ -25,8 +25,10 @@
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
 - `periods/`：依 1、7、14、30、90、365 天分組的 Markdown 頁面；由 `generated` 分支追蹤。
-- `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
-- `scripts/generate_calendar_release_charts.py`：依單一日曆區間產生 release 專用 SVG 圖表。
+- `scripts/plan_calendar_releases.py`：calendar release planning CLI；規則實作在 `scripts/lastfm_me/release_calendar.py`。
+- `scripts/generate_calendar_release_charts.py`：calendar report CLI；bundle 實作在 `scripts/lastfm_me/calendar_reports.py`。
+- `scripts/lastfm_me/manifests.py`：rolling / calendar 共用 manifest source commit 與 JSON 寫入 contract。
+- `scripts/validate.py`：兩個 GitHub Actions workflow 共用的 compile + unittest 驗證入口。
 - `.github/workflows/update-lastfm.yml`：每日資料抓取、滾動圖表產生與 `generated` 分支 commit。
 - `.github/workflows/release-calendar-reports.yml`：週、月、季、半年、年日曆報告 release 建立流程。
 
@@ -184,7 +186,7 @@ Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；
 
 ## 依賴
 
-目前沒有第三方 Python 套件。圖表由 `scripts/generate_charts.py` 與 `scripts/recap_charts.py` 直接輸出 SVG，降低 GitHub Actions 失敗面積。
+目前沒有第三方 Python 套件。CLI script 只負責參數與 orchestration；分析、SVG rendering、rolling/calendar report bundle 都由 `scripts/lastfm_me/` 內部 package 提供，降低 GitHub Actions 與本地執行的行為差異。
 
 Recap 的單元測試也只使用標準函式庫：
 

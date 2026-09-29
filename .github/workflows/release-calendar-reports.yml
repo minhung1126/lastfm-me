@@ -45,13 +45,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate scripts
+      - name: Validate source
         working-directory: source
-        run: python -m compileall scripts
-
-      - name: Run unit tests
-        working-directory: source
-        run: python -m unittest discover -s tests -v
+        run: python scripts/validate.py
 
       - name: Plan calendar releases
         id: calendar_releases
