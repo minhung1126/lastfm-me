@@ -33,13 +33,16 @@ class PeriodPageTests(unittest.TestCase):
         self.assertEqual(manifest["source_commit"], "abc123")
         self.assertEqual(manifest["record_count"], 42)
 
-    def test_readme_keeps_overview_and_recap_but_indexes_rankings(self) -> None:
+    def test_readme_uses_storytelling_sections_and_primary_ranking_windows(self) -> None:
         section = build_readme_section(GENERATED_AT, "Asia/Taipei")
 
-        self.assertIn("![每日 scrobble 數](charts/daily-scrobbles-365d.svg)", section)
+        self.assertLess(section.index("## 這一年"), section.index("## 聆聽節奏"))
+        self.assertLess(section.index("## 聆聽節奏"), section.index("## 音樂故事"))
+        self.assertLess(section.index("## 音樂故事"), section.index("## 排行榜"))
         self.assertIn("![Recap 總覽](charts/recap-overview-365d.svg)", section)
-        self.assertIn("[昨日](periods/1d.md)", section)
-        self.assertIn("[前 365 天](periods/365d.md)", section)
+        self.assertIn("![每日 scrobble 數](charts/daily-scrobbles-365d.svg)", section)
+        self.assertIn("**主要期間：** [前 7 天](periods/7d.md) · [前 30 天](periods/30d.md) · [前 365 天](periods/365d.md)", section)
+        self.assertIn("**更多期間：** [昨日](periods/1d.md) · [前 14 天](periods/14d.md) · [前 90 天](periods/90d.md)", section)
         self.assertNotIn("top-tracks-1d.svg", section)
 
     def test_each_period_page_groups_all_rankings_for_that_window(self) -> None:
