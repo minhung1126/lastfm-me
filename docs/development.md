@@ -18,7 +18,10 @@
 - `scripts/lastfm_me/charts/rolling.py`：排行榜、每日線圖、heatmap 與 artist trend SVG renderer。
 - `scripts/lastfm_me/pages.py`：period pages 與 README marker section。
 - `scripts/lastfm_me/rolling.py`：rolling bundle、manifest 與 generation orchestration。
-- `scripts/recap_charts.py`：產生區間自適應的 Recap 分析 SVG；不負責決定 rolling window 或 release 日曆邊界。
+- `scripts/recap_charts.py`：Recap 舊 import surface 的 compatibility facade。
+- `scripts/lastfm_me/analysis/recap.py`：Recap bins、metrics、重逢/遺忘/聆聽狀態等純分析。
+- `scripts/lastfm_me/charts/recap/renderers.py`：Recap SVG renderers。
+- `scripts/lastfm_me/charts/recap/__init__.py`：Recap chart registry 與 bundle generation API。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
 - `periods/`：依 1、7、14、30、90、365 天分組的 Markdown 頁面；由 `generated` 分支追蹤。

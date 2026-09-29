@@ -72,7 +72,10 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 - `scripts/lastfm_me/charts/rolling.py`：rolling SVG renderer。
 - `scripts/lastfm_me/pages.py`：period pages / README section。
 - `scripts/lastfm_me/rolling.py`：rolling generation orchestration / manifest。
-- `scripts/recap_charts.py`：區間自適應 Recap 統計與 SVG 圖表。
+- `scripts/recap_charts.py`：Recap compatibility facade。
+- `scripts/lastfm_me/analysis/recap.py`：Recap 純分析。
+- `scripts/lastfm_me/charts/recap/renderers.py`：Recap SVG renderers。
+- `scripts/lastfm_me/charts/recap/__init__.py`：Recap registry / bundle API。
 - `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
 - `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
 - `.github/workflows/update-lastfm.yml`：每日資料與滾動圖表自動更新，產物只提交到 `generated` 分支。

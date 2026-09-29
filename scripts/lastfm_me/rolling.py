@@ -6,8 +6,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from recap_charts import generate_recap_charts_for_period
-
+from .charts.recap import generate_recap_charts_for_period
 from .catalog import ENTITY_LABELS, WINDOWS, slug_window, top_limit_for_days, window_label
 from .charts.rolling import (
     render_artist_trend,
