@@ -66,7 +66,12 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 - `scripts/lastfm_me/storage.py`：JSONL storage。
 - `scripts/lastfm_me/periods.py`：timezone 與期間共用規則。
 - `scripts/lastfm_me/theme.py`、`scripts/lastfm_me/svg.py`：共用 SVG theme 與 rendering primitives。
-- `scripts/generate_charts.py`：統計、SVG 圖表、期間 Markdown 與 README 導覽區塊。
+- `scripts/generate_charts.py`：rolling charts CLI / compatibility facade。
+- `scripts/lastfm_me/catalog.py`：rolling window 與 chart catalog。
+- `scripts/lastfm_me/analysis/rankings.py`：排行榜分析。
+- `scripts/lastfm_me/charts/rolling.py`：rolling SVG renderer。
+- `scripts/lastfm_me/pages.py`：period pages / README section。
+- `scripts/lastfm_me/rolling.py`：rolling generation orchestration / manifest。
 - `scripts/recap_charts.py`：區間自適應 Recap 統計與 SVG 圖表。
 - `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
 - `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
