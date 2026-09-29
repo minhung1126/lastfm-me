@@ -58,7 +58,10 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 
 ## 重要檔案
 
-- `scripts/fetch_lastfm.py`：Last.fm API 抓取、去重、JSONL 寫入。
+- `scripts/fetch_lastfm.py`：Last.fm API 抓取入口；CLI 相容層。
+- `scripts/lastfm_me/scrobbles.py`：scrobble ID、merge、名稱與 entity key 共用規則。
+- `scripts/lastfm_me/storage.py`：JSONL storage。
+- `scripts/lastfm_me/periods.py`：timezone 與期間共用規則。
 - `scripts/generate_charts.py`：統計、SVG 圖表、期間 Markdown 與 README 導覽區塊。
 - `scripts/recap_charts.py`：區間自適應 Recap 統計與 SVG 圖表。
 - `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。

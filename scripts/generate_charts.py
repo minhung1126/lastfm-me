@@ -14,6 +14,9 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from lastfm_me.periods import filter_window, format_date_range, local_date
+from lastfm_me.scrobbles import entity_key, normalize_name
+from lastfm_me.storage import read_scrobbles
 from recap_charts import generate_recap_charts_for_period
 
 
@@ -96,84 +99,11 @@ def top_limit_for_days(days: int) -> int:
     return 30
 
 
-def format_date_range(start: date, end_exclusive: date) -> str:
-    end = end_exclusive - timedelta(days=1)
-    if start == end:
-        return start.isoformat()
-    return f"{start.isoformat()} 至 {end.isoformat()}"
-
-
 def truncate(value: str, max_chars: int) -> str:
     value = " ".join(value.split())
     if len(value) <= max_chars:
         return value
     return value[: max(1, max_chars - 1)].rstrip() + "…"
-
-
-def read_scrobbles(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-
-    records: list[dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for line_number, line in enumerate(handle, start=1):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise SystemExit(f"{path}:{line_number} is not valid JSONL") from exc
-            if "uts" in record:
-                records.append(record)
-    return records
-
-
-def local_date(record: dict[str, Any], timezone: ZoneInfo) -> date:
-    uts = int(record.get("uts") or 0)
-    return datetime.fromtimestamp(uts, UTC).astimezone(timezone).date()
-
-
-def normalize_name(value: Any) -> str:
-    return " ".join(str(value or "").split())
-
-
-def entity_key(record: dict[str, Any], entity: str) -> tuple[str, str] | None:
-    artist = normalize_name(record.get("artist"))
-    album = normalize_name(record.get("album"))
-    track = normalize_name(record.get("track"))
-
-    if entity == "artists":
-        if not artist:
-            return None
-        return (artist.casefold(), artist)
-
-    if entity == "albums":
-        if not artist or not album:
-            return None
-        key = f"{artist.casefold()}\x1f{album.casefold()}"
-        return (key, f"{album} - {artist}")
-
-    if entity == "tracks":
-        if not artist or not track:
-            return None
-        key = f"{artist.casefold()}\x1f{track.casefold()}"
-        return (key, f"{track} - {artist}")
-
-    raise ValueError(f"Unknown entity: {entity}")
-
-
-def filter_window(
-    records: list[dict[str, Any]],
-    timezone: ZoneInfo,
-    start: date,
-    end_exclusive: date,
-) -> list[dict[str, Any]]:
-    return [
-        record
-        for record in records
-        if start <= local_date(record, timezone) < end_exclusive
-    ]
 
 
 def aggregate_top(

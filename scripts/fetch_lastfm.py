@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -15,6 +14,19 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from lastfm_me.scrobbles import (
+    ALBUM_LOOKUP_FAILURE_FIELDS,
+    as_list,
+    clear_album_lookup_failure,
+    image_items,
+    is_blank,
+    mbid_field,
+    merge_record,
+    stable_id,
+    text_field,
+)
+from lastfm_me.storage import read_existing, write_jsonl
 
 
 API_URL = "https://ws.audioscrobbler.com/2.0/"
@@ -27,7 +39,6 @@ DEFAULT_SLEEP_SECONDS = 0.25
 DEFAULT_ALBUM_ENRICH_MAX = 200
 LASTFM_TRACK_NOT_FOUND_ERROR_CODE = "6"
 ALBUM_LOOKUP_NOT_FOUND_STATUS = "track_not_found"
-ALBUM_LOOKUP_FAILURE_FIELDS = ("album_lookup_status", "album_lookup_error")
 
 
 class LastfmApiError(RuntimeError):
@@ -69,110 +80,6 @@ def env_bool(name: str, default: bool) -> bool:
     raise SystemExit(f"{name} must be a boolean-like value, got {value!r}")
 
 
-def as_list(value: Any) -> list[Any]:
-    if value is None:
-        return []
-    if isinstance(value, list):
-        return value
-    return [value]
-
-
-def text_field(value: Any) -> str:
-    if isinstance(value, dict):
-        for key in ("#text", "name", "title"):
-            text = str(value.get(key) or "").strip()
-            if text:
-                return text
-        return ""
-    if value is None:
-        return ""
-    return str(value).strip()
-
-
-def mbid_field(value: Any) -> str:
-    if isinstance(value, dict):
-        return str(value.get("mbid") or "").strip()
-    return ""
-
-
-def stable_id(record: dict[str, Any]) -> str:
-    parts = [
-        str(record.get("uts", "")),
-        str(record.get("artist", "")).casefold(),
-        str(record.get("track", "")).casefold(),
-    ]
-    digest = hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()
-    return digest[:20]
-
-
-def image_items(value: Any) -> list[dict[str, str]]:
-    items = []
-    for image in as_list(value):
-        if isinstance(image, dict):
-            items.append(
-                {
-                    "size": str(image.get("size") or ""),
-                    "url": str(image.get("#text") or ""),
-                }
-            )
-    return items
-
-
-def is_blank(value: Any) -> bool:
-    if value is None:
-        return True
-    if isinstance(value, str):
-        return value.strip() == ""
-    if isinstance(value, list):
-        return len(value) == 0
-    if isinstance(value, dict):
-        return len(value) == 0
-    return False
-
-
-def has_image_url(value: Any) -> bool:
-    for image in as_list(value):
-        if isinstance(image, dict) and str(image.get("url") or "").strip():
-            return True
-    return False
-
-
-def clear_album_lookup_failure(record: dict[str, Any]) -> None:
-    for key in ALBUM_LOOKUP_FAILURE_FIELDS:
-        record.pop(key, None)
-
-
-def merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
-    """Merge a refetched scrobble without dropping enriched metadata."""
-    merged = dict(existing)
-
-    for key, value in incoming.items():
-        if key == "image":
-            if has_image_url(value) or not has_image_url(merged.get(key)):
-                merged[key] = value
-            continue
-
-        if key == "album_source":
-            if not is_blank(incoming.get("album")) and not is_blank(value):
-                merged[key] = value
-            elif is_blank(merged.get(key)) and not is_blank(value):
-                merged[key] = value
-            continue
-
-        if key == "loved":
-            merged[key] = value
-            continue
-
-        if not is_blank(value) or is_blank(merged.get(key)):
-            merged[key] = value
-
-    if not is_blank(merged.get("album")):
-        clear_album_lookup_failure(merged)
-
-    merged["id"] = stable_id(merged)
-    return merged
-
-
 def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
     if track.get("@attr", {}).get("nowplaying") == "true":
         return None
@@ -211,44 +118,6 @@ def normalize_track(track: dict[str, Any]) -> dict[str, Any] | None:
     if not record["artist"] or not record["track"]:
         return None
     return record
-
-
-def read_existing(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-
-    records: list[dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for line_number, line in enumerate(handle, start=1):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise SystemExit(f"{path}:{line_number} is not valid JSONL") from exc
-            record["id"] = stable_id(record)
-            records.append(record)
-    return records
-
-
-def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    records = sorted(
-        records,
-        key=lambda item: (
-            int(item.get("uts") or 0),
-            str(item.get("artist") or "").casefold(),
-            str(item.get("track") or "").casefold(),
-            str(item.get("album") or "").casefold(),
-        ),
-    )
-    tmp_path = path.with_suffix(path.suffix + ".tmp")
-    with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
-        for record in records:
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True))
-            handle.write("\n")
-    tmp_path.replace(path)
 
 
 def request_json(params: dict[str, Any], retries: int = 3) -> dict[str, Any]:

@@ -12,6 +12,9 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from lastfm_me.periods import format_range, local_date, local_datetime, period_records
+from lastfm_me.scrobbles import album_key, artist_key, normalize_name, track_key
+
 
 FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
 TEXT = "var(--text)"
@@ -39,65 +42,11 @@ def esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
 
-def normalize_name(value: Any) -> str:
-    return " ".join(str(value or "").split())
-
-
 def truncate(value: str, max_chars: int) -> str:
     value = normalize_name(value)
     if len(value) <= max_chars:
         return value
     return value[: max(1, max_chars - 1)].rstrip() + "…"
-
-
-def local_datetime(record: dict[str, Any], timezone: ZoneInfo) -> datetime:
-    return datetime.fromtimestamp(int(record.get("uts") or 0), UTC).astimezone(timezone)
-
-
-def local_date(record: dict[str, Any], timezone: ZoneInfo) -> date:
-    return local_datetime(record, timezone).date()
-
-
-def artist_key(record: dict[str, Any]) -> tuple[str, str] | None:
-    artist = normalize_name(record.get("artist"))
-    return (artist.casefold(), artist) if artist else None
-
-
-def album_key(record: dict[str, Any]) -> tuple[str, str] | None:
-    artist = normalize_name(record.get("artist"))
-    album = normalize_name(record.get("album"))
-    if not artist or not album:
-        return None
-    return (f"{artist.casefold()}\x1f{album.casefold()}", f"{album} - {artist}")
-
-
-def track_key(record: dict[str, Any]) -> tuple[str, str] | None:
-    artist = normalize_name(record.get("artist"))
-    track = normalize_name(record.get("track"))
-    if not artist or not track:
-        return None
-    return (f"{artist.casefold()}\x1f{track.casefold()}", f"{track} - {artist}")
-
-
-def period_records(
-    records: list[dict[str, Any]],
-    timezone: ZoneInfo,
-    start: date,
-    end_exclusive: date,
-) -> list[dict[str, Any]]:
-    return sorted(
-        (
-            record
-            for record in records
-            if start <= local_date(record, timezone) < end_exclusive
-        ),
-        key=lambda record: int(record.get("uts") or 0),
-    )
-
-
-def format_range(start: date, end_exclusive: date) -> str:
-    end = end_exclusive - timedelta(days=1)
-    return start.isoformat() if start == end else f"{start.isoformat()} 至 {end.isoformat()}"
 
 
 def svg_root(width: int, height: int, body: list[str]) -> str:
