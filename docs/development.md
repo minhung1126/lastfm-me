@@ -4,14 +4,31 @@
 
 ## 架構
 
-- `scripts/fetch_lastfm.py`：呼叫 Last.fm `user.getRecentTracks`，抓取新 scrobble，去重後寫回 JSONL。
-- `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜、總覽 SVG 與期間 Markdown 頁面。
-- `scripts/recap_charts.py`：產生區間自適應的 Recap 分析 SVG；不負責決定 rolling window 或 release 日曆邊界。
+- `scripts/fetch_lastfm.py`：薄 CLI / orchestration 入口。
+- `scripts/lastfm_me/lastfm_client.py`：Last.fm HTTP、retry、recent tracks pagination 與 raw track normalization。
+- `scripts/lastfm_me/enrichment.py`：缺失 album 的 track.getInfo lookup、cache 與持久化失敗狀態。
+- `scripts/lastfm_me/sync.py`：backfill/overlap window 與 fetched/existing merge orchestration。
+- `scripts/lastfm_me/scrobbles.py`：scrobble ID、metadata merge、名稱正規化與 artist/album/track key。
+- `scripts/lastfm_me/storage.py`：JSONL 讀寫與 deterministic ordering。
+- `scripts/lastfm_me/periods.py`：timezone、本地日期、期間過濾與日期範圍格式。
+- `scripts/lastfm_me/theme.py`、`scripts/lastfm_me/svg.py`：共用 light/dark theme、SVG document、文字與 empty-state rendering primitives。
+- `scripts/generate_charts.py`：rolling generation CLI 與舊 import surface 的相容入口。
+- `scripts/lastfm_me/catalog.py`：window、Top limit、chart metadata 與 README Recap catalog。
+- `scripts/lastfm_me/analysis/rankings.py`：排行榜與每日播放純統計。
+- `scripts/lastfm_me/charts/rolling.py`：排行榜、每日線圖、heatmap 與 artist trend SVG renderer。
+- `scripts/lastfm_me/pages.py`：period pages 與 README marker section。
+- `scripts/lastfm_me/rolling.py`：rolling bundle、manifest 與 generation orchestration。
+- `scripts/recap_charts.py`：Recap 舊 import surface 的 compatibility facade。
+- `scripts/lastfm_me/analysis/recap.py`：Recap bins、metrics、重逢/遺忘/聆聽狀態等純分析。
+- `scripts/lastfm_me/charts/recap/renderers.py`：Recap SVG renderers。
+- `scripts/lastfm_me/charts/recap/__init__.py`：Recap chart registry 與 bundle generation API。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
 - `periods/`：依 1、7、14、30、90、365 天分組的 Markdown 頁面；由 `generated` 分支追蹤。
-- `scripts/plan_calendar_releases.py`：依日曆週期輸出 GitHub Release 快照計畫。
-- `scripts/generate_calendar_release_charts.py`：依單一日曆區間產生 release 專用 SVG 圖表。
+- `scripts/plan_calendar_releases.py`：calendar release planning CLI；規則實作在 `scripts/lastfm_me/release_calendar.py`。
+- `scripts/generate_calendar_release_charts.py`：calendar report CLI；bundle 實作在 `scripts/lastfm_me/calendar_reports.py`。
+- `scripts/lastfm_me/manifests.py`：rolling / calendar 共用 manifest source commit 與 JSON 寫入 contract。
+- `scripts/validate.py`：兩個 GitHub Actions workflow 共用的 compile + unittest 驗證入口。
 - `.github/workflows/update-lastfm.yml`：每日資料抓取、滾動圖表產生與 `generated` 分支 commit。
 - `.github/workflows/release-calendar-reports.yml`：週、月、季、半年、年日曆報告 release 建立流程。
 
@@ -169,7 +186,7 @@ Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；
 
 ## 依賴
 
-目前沒有第三方 Python 套件。圖表由 `scripts/generate_charts.py` 與 `scripts/recap_charts.py` 直接輸出 SVG，降低 GitHub Actions 失敗面積。
+目前沒有第三方 Python 套件。CLI script 只負責參數與 orchestration；分析、SVG rendering、rolling/calendar report bundle 都由 `scripts/lastfm_me/` 內部 package 提供，降低 GitHub Actions 與本地執行的行為差異。
 
 Recap 的單元測試也只使用標準函式庫：
 

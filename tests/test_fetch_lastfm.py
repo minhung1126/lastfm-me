@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fetch_lastfm  # noqa: E402
+from lastfm_me import enrichment, lastfm_client  # noqa: E402
+from lastfm_me.sync import compute_fetch_window, merge_records  # noqa: E402
 from fixtures import recent_track, scrobble  # noqa: E402
 
 
@@ -116,7 +118,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
         def fake_request(params: dict[str, object]) -> dict[str, object]:
             return pages[int(params["page"])]
 
-        with patch.object(fetch_lastfm, "request_json", side_effect=fake_request) as request_json, patch.object(
+        with patch.object(lastfm_client, "request_json", side_effect=fake_request) as request_json, patch.object(
             fetch_lastfm.time, "sleep"
         ) as sleep, patch("sys.stderr", new_callable=io.StringIO) as stderr:
             records = fetch_lastfm.fetch_recent_tracks(
@@ -138,8 +140,8 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
             fetch_lastfm.urllib.request,
             "urlopen",
             side_effect=[urllib.error.URLError("temporary"), FakeResponse({"ok": True})],
-        ) as urlopen, patch.object(fetch_lastfm.time, "sleep") as sleep:
-            result = fetch_lastfm.request_json({"method": "test"}, retries=3)
+        ) as urlopen, patch.object(lastfm_client.time, "sleep") as sleep:
+            result = lastfm_client.request_json({"method": "test"}, retries=3)
 
         self.assertEqual(result, {"ok": True})
         self.assertEqual(urlopen.call_count, 2)
@@ -147,15 +149,43 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
 
     def test_request_json_does_not_retry_lastfm_track_not_found(self) -> None:
         response = FakeResponse({"error": 6, "message": "Track not found"})
-        with patch.object(fetch_lastfm.urllib.request, "urlopen", return_value=response) as urlopen, patch.object(
+        with patch.object(lastfm_client.urllib.request, "urlopen", return_value=response) as urlopen, patch.object(
             fetch_lastfm.time, "sleep"
         ) as sleep:
-            with self.assertRaises(fetch_lastfm.LastfmApiError) as raised:
-                fetch_lastfm.request_json({"method": "track.getInfo"}, retries=3)
+            with self.assertRaises(lastfm_client.LastfmApiError) as raised:
+                lastfm_client.request_json({"method": "track.getInfo"}, retries=3)
 
         self.assertEqual(raised.exception.code, "6")
         self.assertEqual(urlopen.call_count, 1)
         sleep.assert_not_called()
+
+    def test_sync_window_uses_overlap_for_existing_data(self) -> None:
+        existing = [scrobble(10_000, id="existing")]
+        from datetime import UTC, datetime
+
+        from_ts, to_ts = compute_fetch_window(
+            existing,
+            datetime.fromtimestamp(20_000, UTC),
+            overlap_hours=1,
+            backfill_days=400,
+        )
+
+        self.assertEqual(from_ts, 6_400)
+        self.assertEqual(to_ts, 20_000)
+
+    def test_merge_records_reports_new_items_and_merges_duplicates(self) -> None:
+        existing = [scrobble(100, album="Enriched", id=fetch_lastfm.stable_id(scrobble(100)))]
+        fetched = [
+            scrobble(100, album="", id=fetch_lastfm.stable_id(scrobble(100))),
+            scrobble(200, album="New", id=fetch_lastfm.stable_id(scrobble(200))),
+        ]
+
+        merged, added = merge_records(existing, fetched)
+
+        self.assertEqual(added, 1)
+        self.assertEqual(len(merged), 2)
+        by_uts = {item["uts"]: item for item in merged}
+        self.assertEqual(by_uts[100]["album"], "Enriched")
 
     def test_album_enrichment_reuses_cache_for_duplicate_tracks(self) -> None:
         records = [
@@ -167,7 +197,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
             "album_mbid": "album-mbid",
             "image": [{"size": "large", "url": "https://example.invalid/manito.jpg"}],
         }
-        with patch.object(fetch_lastfm, "fetch_track_album_info", return_value=(album_info, None)) as lookup:
+        with patch.object(enrichment, "fetch_track_album_info", return_value=(album_info, None)) as lookup:
             updated = fetch_lastfm.enrich_missing_albums(records, "key", max_lookups=10, sleep_seconds=0)
 
         self.assertEqual(updated, 2)
@@ -188,7 +218,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
             scrobble(100, artist="C", track="Three", album=""),
         ]
         lookup_result = ({"album": "Found", "album_mbid": "", "image": []}, None)
-        with patch.object(fetch_lastfm, "fetch_track_album_info", return_value=lookup_result) as lookup:
+        with patch.object(enrichment, "fetch_track_album_info", return_value=lookup_result) as lookup:
             updated = fetch_lastfm.enrich_missing_albums(records, "key", max_lookups=1, sleep_seconds=0)
 
         self.assertEqual(updated, 1)

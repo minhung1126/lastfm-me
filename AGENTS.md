@@ -12,17 +12,13 @@
 
 ## 常用命令
 
-檢查語法：
+完整驗證：
 
 ```powershell
-python -m compileall scripts
+python scripts/validate.py
 ```
 
-執行單元測試：
-
-```powershell
-python -m unittest discover -s tests -v
-```
+需要分開執行時仍可使用 `python -m compileall scripts` 與 `python -m unittest discover -s tests -v`。
 
 只產生圖表與 generated README：
 
@@ -58,11 +54,30 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 
 ## 重要檔案
 
-- `scripts/fetch_lastfm.py`：Last.fm API 抓取、去重、JSONL 寫入。
-- `scripts/generate_charts.py`：統計、SVG 圖表、期間 Markdown 與 README 導覽區塊。
-- `scripts/recap_charts.py`：區間自適應 Recap 統計與 SVG 圖表。
-- `scripts/plan_calendar_releases.py`：日曆週期 GitHub Release 計畫產生。
-- `scripts/generate_calendar_release_charts.py`：單一日曆區間的 release 專用 SVG 圖表產生。
+- `scripts/fetch_lastfm.py`：Last.fm CLI / orchestration 相容入口。
+- `scripts/lastfm_me/lastfm_client.py`：HTTP、retry、pagination 與 raw Last.fm normalization。
+- `scripts/lastfm_me/enrichment.py`：album enrichment。
+- `scripts/lastfm_me/sync.py`：fetch window 與資料合併 orchestration。
+- `scripts/lastfm_me/scrobbles.py`：scrobble ID、merge、名稱與 entity key 共用規則。
+- `scripts/lastfm_me/storage.py`：JSONL storage。
+- `scripts/lastfm_me/periods.py`：timezone 與期間共用規則。
+- `scripts/lastfm_me/theme.py`、`scripts/lastfm_me/svg.py`：共用 SVG theme 與 rendering primitives。
+- `scripts/generate_charts.py`：rolling charts CLI / compatibility facade。
+- `scripts/lastfm_me/catalog.py`：rolling window 與 chart catalog。
+- `scripts/lastfm_me/analysis/rankings.py`：排行榜分析。
+- `scripts/lastfm_me/charts/rolling.py`：rolling SVG renderer。
+- `scripts/lastfm_me/pages.py`：period pages / README section。
+- `scripts/lastfm_me/rolling.py`：rolling generation orchestration / manifest。
+- `scripts/recap_charts.py`：Recap compatibility facade。
+- `scripts/lastfm_me/analysis/recap.py`：Recap 純分析。
+- `scripts/lastfm_me/charts/recap/renderers.py`：Recap SVG renderers。
+- `scripts/lastfm_me/charts/recap/__init__.py`：Recap registry / bundle API。
+- `scripts/plan_calendar_releases.py`：calendar release planning CLI / compatibility entrypoint。
+- `scripts/lastfm_me/release_calendar.py`：calendar cadence / tag / title / release metadata 規則。
+- `scripts/generate_calendar_release_charts.py`：calendar report CLI。
+- `scripts/lastfm_me/calendar_reports.py`：calendar report bundle generation。
+- `scripts/lastfm_me/manifests.py`：rolling / calendar manifest 共用 contract。
+- `scripts/validate.py`：CI 共用 validation entrypoint。
 - `.github/workflows/update-lastfm.yml`：每日資料與滾動圖表自動更新，產物只提交到 `generated` 分支。
 - `.github/workflows/release-calendar-reports.yml`：日曆週期 GitHub Release 自動建立。
 - `docs/development.md`：開發、部署、資料格式。
