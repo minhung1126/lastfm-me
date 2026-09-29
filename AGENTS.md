@@ -7,7 +7,8 @@
 - 主要語言是 Python，且目前刻意不使用第三方套件。
 - 不要把 API key、使用者 token、`.env` 或任何 secret commit 進 repo。
 - `data/scrobbles.jsonl`、`charts/` 和 `periods/` 是預期由 `generated` 分支追蹤的輸出；`main` 只保留程式、workflow、文件與穩定 README。
-- 不要手動編輯 `charts/*.svg` 或 `periods/*.md`；請修改 `scripts/generate_charts.py` 或 `scripts/recap_charts.py` 後在 `generated` 分支或暫存輸出目錄重新產生。
+- `generated` 是 machine-managed deployment/data branch，不是開發基底：不要從它開 feature branch 或 PR；source 變更由 `main` 單向產生輸出到 `generated`。
+- 不要手動編輯 `charts/*.svg` 或 `periods/*.md`；請修改 generator 後在 `generated` worktree 或暫存輸出目錄重新產生。淘汰 chart 時同步更新 obsolete output 清單，讓 workflow 移除舊 SVG。
 - 文件以繁體中文為主。
 
 ## 常用命令

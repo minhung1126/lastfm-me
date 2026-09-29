@@ -5,6 +5,7 @@ PERIOD_PAGES_DIRNAME = "periods"
 WINDOWS = [1, 7, 14, 30, 90, 365]
 PRIMARY_WINDOWS = [7, 30, 365]
 SECONDARY_WINDOWS = [1, 14, 90]
+OBSOLETE_ROLLING_CHARTS = ["artist-sprint-365d.svg", "artist-dynasty-365d.svg"]
 TOP_LIMITS = {1: 10, 7: 15, 14: 15, 30: 20, 90: 25, 365: 30}
 ENTITY_LABELS = {
     "tracks": "歌曲",
