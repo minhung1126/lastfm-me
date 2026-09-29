@@ -8,6 +8,7 @@
 - `scripts/lastfm_me/scrobbles.py`：scrobble ID、metadata merge、名稱正規化與 artist/album/track key。
 - `scripts/lastfm_me/storage.py`：JSONL 讀寫與 deterministic ordering。
 - `scripts/lastfm_me/periods.py`：timezone、本地日期、期間過濾與日期範圍格式。
+- `scripts/lastfm_me/theme.py`、`scripts/lastfm_me/svg.py`：共用 light/dark theme、SVG document、文字與 empty-state rendering primitives。
 - `scripts/generate_charts.py`：讀取 JSONL，依本地日切分時間窗，產生排行榜、總覽 SVG 與期間 Markdown 頁面。
 - `scripts/recap_charts.py`：產生區間自適應的 Recap 分析 SVG；不負責決定 rolling window 或 release 日曆邊界。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。

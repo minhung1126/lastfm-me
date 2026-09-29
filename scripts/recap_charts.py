@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-import html
 import math
+from functools import partial
 import statistics
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
@@ -14,13 +14,11 @@ from zoneinfo import ZoneInfo
 
 from lastfm_me.periods import format_range, local_date, local_datetime, period_records
 from lastfm_me.scrobbles import album_key, artist_key, normalize_name, track_key
+from lastfm_me.svg import escape as esc, render_empty_chart as _render_empty_chart, truncate, write_svg
+from lastfm_me.theme import BACKGROUND, GRID, MUTED, TEXT
 
 
-FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
-TEXT = "var(--text)"
-MUTED = "var(--muted)"
-GRID = "var(--grid)"
-BACKGROUND = "var(--bg)"
+render_empty = partial(_render_empty_chart, corner_radius=10)
 COLORS = [
     "#dc2626",
     "#2563eb",
@@ -36,91 +34,6 @@ STATUS_COLORS = {
     "reunion": "#f59e0b",
     "familiar": "#16a34a",
 }
-
-
-def esc(value: Any) -> str:
-    return html.escape(str(value), quote=True)
-
-
-def truncate(value: str, max_chars: int) -> str:
-    value = normalize_name(value)
-    if len(value) <= max_chars:
-        return value
-    return value[: max(1, max_chars - 1)].rstrip() + "…"
-
-
-def svg_root(width: int, height: int, body: list[str]) -> str:
-    return "\n".join(
-        [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-            f'viewBox="0 0 {width} {height}" role="img">',
-            "<style>",
-            ":root {",
-            "  --bg: #f6f8fa;",
-            "  --text: #172033;",
-            "  --muted: #667085;",
-            "  --grid: #e5e7eb;",
-            "  --card-bg: #ffffff;",
-            "  --stripe-bg: #ffffff;",
-            "  --clock-c0: #ffffff;",
-            "  --clock-c1: #dbeafe;",
-            "  --clock-c2: #93c5fd;",
-            "  --clock-c3: #3b82f6;",
-            "  --clock-c4: #1d4ed8;",
-            "  --up-color: #16a34a;",
-            "  --down-color: #dc2626;",
-            "  --primary-color: #2563eb;",
-            "}",
-            "@media (prefers-color-scheme: dark) {",
-            "  :root {",
-            "    --bg: #161b22;",
-            "    --text: #c9d1d9;",
-            "    --muted: #8b949e;",
-            "    --grid: #30363d;",
-            "    --card-bg: #21262d;",
-            "    --stripe-bg: #21262d;",
-            "    --clock-c0: #21262d;",
-            "    --clock-c1: #1e293b;",
-            "    --clock-c2: #1e3a8a;",
-            "    --clock-c3: #3b82f6;",
-            "    --clock-c4: #60a5fa;",
-            "    --up-color: #34d399;",
-            "    --down-color: #f87171;",
-            "    --primary-color: #60a5fa;",
-            "  }",
-            "}",
-            f"text {{ font-family: {FONT_STACK}; fill: var(--text); }}",
-            ".title { font-size: 28px; font-weight: 750; fill: var(--text); }",
-            ".subtitle { font-size: 15px; fill: var(--muted); }",
-            ".label { font-size: 14px; fill: var(--text); }",
-            ".small { font-size: 12px; fill: var(--muted); }",
-            ".metric { font-size: 25px; font-weight: 750; fill: var(--text); }",
-            "</style>",
-            f'<rect width="{width}" height="{height}" class="background" fill="{BACKGROUND}"/>',
-            *body,
-            "</svg>",
-            "",
-        ]
-    )
-
-
-def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    raw_svg = svg_root(width, height, body)
-    minified = "".join(line.strip() for line in raw_svg.splitlines() if line.strip())
-    path.write_text(minified, encoding="utf-8", newline="\n")
-
-
-def render_empty(path: Path, title: str, subtitle: str, message: str = "目前沒有足夠資料") -> None:
-    width = 1000
-    height = 260
-    body = [
-        f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
-        f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
-        f'<rect x="32" y="112" width="936" height="96" rx="10" fill="var(--card-bg)" stroke="{GRID}"/>',
-        f'<text x="500" y="165" text-anchor="middle" class="label" fill="{MUTED}">{esc(message)}</text>',
-    ]
-    write_svg(path, width, height, body)
 
 
 def period_bins(start: date, end_exclusive: date) -> tuple[list[tuple[date, date]], str]:

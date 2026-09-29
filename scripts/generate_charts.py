@@ -4,9 +4,9 @@
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import math
+from functools import partial
 import os
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 from lastfm_me.periods import filter_window, format_date_range, local_date
 from lastfm_me.scrobbles import entity_key, normalize_name
 from lastfm_me.storage import read_scrobbles
+from lastfm_me.svg import escape as esc, render_empty_chart as _render_empty_chart, truncate, write_svg
+from lastfm_me.theme import BACKGROUND, GRID, MUTED, TEXT
 from recap_charts import generate_recap_charts_for_period
 
 
@@ -68,15 +70,7 @@ RECAP_PAGE_CHARTS = [
     ("artist-dynasty-365d.svg", "歌手王朝"),
 ]
 
-FONT_STACK = "Inter, Segoe UI, Noto Sans TC, Helvetica, Arial, sans-serif"
-TEXT = "var(--text)"
-MUTED = "var(--muted)"
-GRID = "var(--grid)"
-BACKGROUND = "var(--bg)"
-
-
-def esc(value: Any) -> str:
-    return html.escape(str(value), quote=True)
+render_empty_chart = partial(_render_empty_chart, corner_radius=8)
 
 
 def slug_window(days: int) -> str:
@@ -97,13 +91,6 @@ def top_limit_for_days(days: int) -> int:
     if days <= 92:
         return 25
     return 30
-
-
-def truncate(value: str, max_chars: int) -> str:
-    value = " ".join(value.split())
-    if len(value) <= max_chars:
-        return value
-    return value[: max(1, max_chars - 1)].rstrip() + "…"
 
 
 def aggregate_top(
@@ -137,83 +124,6 @@ def aggregate_top(
         key=lambda item: (-item[1], item[0].casefold()),
     )
     return items[:limit], total, ranked_total
-
-
-def svg_root(width: int, height: int, body: list[str]) -> str:
-    return "\n".join(
-        [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-            f'viewBox="0 0 {width} {height}" role="img">',
-            "<style>",
-            ":root {",
-            "  --bg: #f6f8fa;",
-            "  --text: #172033;",
-            "  --muted: #667085;",
-            "  --grid: #e5e7eb;",
-            "  --card-bg: #ffffff;",
-            "  --heat-c0: #ebedf0;",
-            "  --heat-c1: #fecaca;",
-            "  --heat-c2: #f87171;",
-            "  --heat-c3: #ef4444;",
-            "  --heat-c4: #991b1b;",
-            "  --heat-empty: #ffffff;",
-            "  --line-stroke: #dc2626;",
-            "  --line-fill: #fee2e2;",
-            "}",
-            "@media (prefers-color-scheme: dark) {",
-            "  :root {",
-            "    --bg: #161b22;",
-            "    --text: #c9d1d9;",
-            "    --muted: #8b949e;",
-            "    --grid: #30363d;",
-            "    --card-bg: #21262d;",
-            "    --heat-c0: #0d1117;",
-            "    --heat-c1: #3b1818;",
-            "    --heat-c2: #6f1d1d;",
-            "    --heat-c3: #b91c1c;",
-            "    --heat-c4: #f87171;",
-            "    --heat-empty: #0d1117;",
-            "    --line-stroke: #f87171;",
-            "    --line-fill: #450a0a;",
-            "  }",
-            "}",
-            f"text {{ font-family: {FONT_STACK}; fill: var(--text); }}",
-            ".title { font-size: 28px; font-weight: 750; fill: var(--text); }",
-            ".subtitle { font-size: 15px; fill: var(--muted); }",
-            ".label { font-size: 14px; fill: var(--text); }",
-            ".small { font-size: 12px; fill: var(--muted); }",
-            "</style>",
-            f'<rect width="{width}" height="{height}" rx="0" fill="{BACKGROUND}"/>',
-            *body,
-            "</svg>",
-            "",
-        ]
-    )
-
-
-def write_svg(path: Path, width: int, height: int, body: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    raw_svg = svg_root(width, height, body)
-    minified = "".join(line.strip() for line in raw_svg.splitlines() if line.strip())
-    path.write_text(minified, encoding="utf-8", newline="\n")
-
-
-def render_empty_chart(
-    path: Path,
-    title: str,
-    subtitle: str,
-    message: str = "目前沒有足夠資料",
-) -> None:
-    width = 1000
-    height = 260
-    body = [
-        f'<text x="32" y="52" class="title" fill="{TEXT}">{esc(title)}</text>',
-        f'<text x="32" y="80" class="subtitle">{esc(subtitle)}</text>',
-        f'<rect x="32" y="112" width="{width - 64}" height="96" rx="8" fill="var(--card-bg)" stroke="{GRID}"/>',
-        f'<text x="{width / 2}" y="165" text-anchor="middle" class="label" fill="{MUTED}">'
-        f"{esc(message)}</text>",
-    ]
-    write_svg(path, width, height, body)
 
 
 def scrobble_summary(total_scrobbles: int, ranked_scrobbles: int) -> str:
