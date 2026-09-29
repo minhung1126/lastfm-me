@@ -119,7 +119,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
             return pages[int(params["page"])]
 
         with patch.object(lastfm_client, "request_json", side_effect=fake_request) as request_json, patch.object(
-            fetch_lastfm.time, "sleep"
+            lastfm_client.time, "sleep"
         ) as sleep, patch("sys.stderr", new_callable=io.StringIO) as stderr:
             records = fetch_lastfm.fetch_recent_tracks(
                 api_key="key",
@@ -137,7 +137,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
 
     def test_request_json_retries_transient_errors(self) -> None:
         with patch.object(
-            fetch_lastfm.urllib.request,
+            lastfm_client.urllib.request,
             "urlopen",
             side_effect=[urllib.error.URLError("temporary"), FakeResponse({"ok": True})],
         ) as urlopen, patch.object(lastfm_client.time, "sleep") as sleep:
@@ -150,7 +150,7 @@ class FetchLastfmCharacterizationTests(unittest.TestCase):
     def test_request_json_does_not_retry_lastfm_track_not_found(self) -> None:
         response = FakeResponse({"error": 6, "message": "Track not found"})
         with patch.object(lastfm_client.urllib.request, "urlopen", return_value=response) as urlopen, patch.object(
-            fetch_lastfm.time, "sleep"
+            lastfm_client.time, "sleep"
         ) as sleep:
             with self.assertRaises(lastfm_client.LastfmApiError) as raised:
                 lastfm_client.request_json({"method": "track.getInfo"}, retries=3)

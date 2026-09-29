@@ -3,6 +3,9 @@ from __future__ import annotations
 
 PERIOD_PAGES_DIRNAME = "periods"
 WINDOWS = [1, 7, 14, 30, 90, 365]
+PRIMARY_WINDOWS = [7, 30, 365]
+SECONDARY_WINDOWS = [1, 14, 90]
+OBSOLETE_ROLLING_CHARTS = ["artist-sprint-365d.svg", "artist-dynasty-365d.svg"]
 TOP_LIMITS = {1: 10, 7: 15, 14: 15, 30: 20, 90: 25, 365: 30}
 ENTITY_LABELS = {
     "tracks": "歌曲",
@@ -33,7 +36,7 @@ HEAT_COLORS = [
 ]
 RECAP_PAGE_CHARTS = [
     ("recap-overview-365d.svg", "Recap 總覽"),
-    ("artist-sprint-365d.svg", "Top 歌手冠軍爭奪戰"),
+    ("artist-timeline-365d.svg", "歌手時間線"),
     ("period-comparison-365d.svg", "本期 vs 上期"),
     ("weekly-listening-clock-365d.svg", "一週音樂作息"),
     ("memorable-days-365d.svg", "五個值得記住的日子"),
@@ -41,7 +44,6 @@ RECAP_PAGE_CHARTS = [
     ("track-relationship-365d.svg", "一首歌與你的關係"),
     ("reunion-radar-365d.svg", "重逢雷達"),
     ("forgotten-favorites-365d.svg", "被遺忘的前期愛歌"),
-    ("artist-dynasty-365d.svg", "歌手王朝"),
 ]
 
 

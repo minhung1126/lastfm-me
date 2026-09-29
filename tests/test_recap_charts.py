@@ -108,6 +108,10 @@ class RecapChartsTests(unittest.TestCase):
             )
 
             self.assertEqual(len(manifest), len(RECAP_CHARTS))
+            paths = {item["path"] for item in manifest}
+            self.assertIn("artist-timeline.svg", paths)
+            self.assertNotIn("artist-sprint.svg", paths)
+            self.assertNotIn("artist-dynasty.svg", paths)
             self.assertTrue(all((output_dir / item["path"]).exists() for item in manifest))
             self.assertTrue(all(item["period_end"] == "2026-01-07" for item in manifest))
             for item in manifest:

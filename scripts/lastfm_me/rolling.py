@@ -6,7 +6,14 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from .charts.recap import generate_recap_charts_for_period
-from .catalog import ENTITY_LABELS, WINDOWS, slug_window, top_limit_for_days, window_label
+from .catalog import (
+    ENTITY_LABELS,
+    OBSOLETE_ROLLING_CHARTS,
+    WINDOWS,
+    slug_window,
+    top_limit_for_days,
+    window_label,
+)
 from .charts.rolling import (
     render_artist_trend,
     render_calendar_heatmap,
@@ -34,6 +41,10 @@ def generate_rolling_bundle(
     now_local = datetime.now(timezone)
     today = now_local.date()
     generated_at = now_local.replace(microsecond=0)
+
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    for filename in OBSOLETE_ROLLING_CHARTS:
+        (charts_dir / filename).unlink(missing_ok=True)
 
     manifest = build_manifest(
         generated_at,
@@ -83,7 +94,6 @@ def generate_rolling_bundle(
         )
     )
 
-    charts_dir.mkdir(parents=True, exist_ok=True)
     period_pages = write_period_pages(
         pages_dir,
         generated_at,

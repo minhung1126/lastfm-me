@@ -6,7 +6,7 @@
 
 圖表使用 `LASTFM_TIMEZONE` 指定的本地時區，預設 `Asia/Taipei`。每日 workflow 在台北時間 00:20 執行，所以統計時間窗都排除今天，只看已完成日期。
 
-README 裡的圖表時間窗是滑動天數，例如前 7 天、前 30 天、前 365 天；這些 SVG 與依天數分組的 `periods/*.md` 由 `generated` 分支追蹤。`main` 的 README 直接顯示總覽與 Recap，排行榜則只保留期間頁面連結。GitHub Release 快照使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
+README 裡的圖表時間窗是滑動天數；完整保留昨日、7、14、30、90、365 天六種期間，但首頁只把 7、30、365 天列為主要排行榜入口，1、14、90 天放在「更多期間」。這些 SVG 與 `periods/*.md` 由 `generated` 分支追蹤。`main` 的 README 以「這一年 → 聆聽節奏 → 音樂故事 → 排行榜」呈現，不再把所有分析圖視為同一層級。GitHub Release 快照使用日曆週期，例如週日到週六、自然月、自然季。兩者用途不同，不共用檔名或統計變數。
 
 - `昨日`：昨天 00:00 到今天 00:00 前。
 - `前 7 天`：從 7 天前 00:00 到今天 00:00 前。
@@ -32,13 +32,16 @@ Top N 設計：
 
 如果 recent tracks 沒有 album，抓取程式會嘗試用 Last.fm `track.getInfo` 補查。補查成功的專輯適合做趨勢統計，但它代表 Last.fm 對該曲目的 canonical metadata，不一定能分辨單曲、EP、專輯版、精選輯等不同來源。
 
-## 總覽圖
+## README 敘事層級
 
-`daily-scrobbles-365d.svg`：每日播放量折線圖。用來看長期聽歌密度、休息日、爆量日。
+README 不再以「總覽 / Recap」兩大區塊平鋪全部圖表，而依閱讀目的分成四層：
 
-`calendar-heatmap-365d.svg`：GitHub-style 年度熱度圖。用顏色深淺快速看出哪幾天聽得特別多。
+1. **這一年**：`recap-overview-365d.svg` 與本期/上期比較，先回答整體最常聽什麼、這段期間有多活躍。
+2. **聆聽節奏**：每日播放折線、年度 heatmap 與一週音樂作息，回答「什麼時候在聽」。
+3. **音樂故事**：歌手時間線、值得記住的日子、初見/重逢/長情、歌曲關係、重逢雷達與被遺忘的前期愛歌。
+4. **排行榜**：連到期間頁面；7 / 30 / 365 天為主要入口，其他期間仍保留。
 
-`top-artists-trend-90d.svg`：前 90 天 Top 歌手趨勢。先找出 90 天內播放最多的前 8 位歌手，再用每 7 天一組的折線表示口味變化。
+`top-artists-trend-90d.svg` 仍會產生並保留在 manifest，作為較純粹的 90 天趨勢圖，但首頁改用資訊更完整的 `artist-timeline-365d.svg`。
 
 ## Recap 分析
 
@@ -46,8 +49,8 @@ Recap 是額外的分析層，不取代原本 1、7、14、30、90、365 天排�
 
 區間內的時間分箱會自動調整：14 天以下按日、120 天以下每 7 天、較長區間按月。分箱只影響圖形呈現，不會擴張或縮短統計期間。
 
-- `recap-overview-365d.svg`：總播放、活躍日、歌曲、歌手、專輯、重播率、最長連續活躍日與最忙碌日。
-- `artist-sprint-365d.svg`：期間總播放前五名歌手在各分箱中的排名變化；未進入當期前五名顯示為榜外。
+- `recap-overview-365d.svg`：年度 Hero。優先顯示 Top Artist / Track / Album，再補總播放、活躍日、重播率、最忙碌日、資料多樣性與最長連續活躍日。
+- `artist-timeline-365d.svg`：合併舊 Artist Sprint 與 Artist Dynasty；同時呈現每個分箱的冠軍色帶、期間 Top 5 的排名線、冠軍期數與最長連霸。
 - `period-comparison-365d.svg`：本期與緊接在前、相同長度區間的比較。若舊資料尚未保存完整，仍只依可見資料計算並明確標示。
 - `weekly-listening-clock-365d.svg`：星期與本地小時組成的 7×24 熱度圖。
 - `memorable-days-365d.svg`：以固定規則選出播放最多、最專一、探索最多、專輯沉浸與久別重逢日；同一天可能獲得多個稱號。
@@ -55,7 +58,6 @@ Recap 是額外的分析層，不取代原本 1、7、14、30、90、365 天排�
 - `track-relationship-365d.svg`：以前 24 首歌曲的播放次數與活躍日數呈現短暫熱戀、長期陪伴、偶然想起與穩定熟客。
 - `reunion-radar-365d.svg`：列出本期回歸、且能在保存資料中找到至少相隔 14 天前次播放的歌曲。
 - `forgotten-favorites-365d.svg`：從期間前段 Top 20 找出最近四分之一期間未再播放的歌曲；365 天圖的最近區段約為 90 天。
-- `artist-dynasty-365d.svg`：顯示各分箱的冠軍歌手、冠軍期數與最長連霸。
 
 日曆 release 使用相同檔名但不含 `-365d` 後綴，例如 `recap-overview.svg`。所有演算法只使用已保存的 scrobble，不會把播放筆數推估為聆聽分鐘。
 
@@ -75,13 +77,20 @@ Recap 是額外的分析層，不取代原本 1、7、14、30、90、365 天排�
 
 ## Release 專用圖表
 
-日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡讀取 `generated` 分支資料後即時產生，直接以散檔 release assets 上傳，不追蹤在 `main` 裡。每個 release 固定包含 14 張 SVG：
+日曆週期 release 的圖表由 `scripts/generate_calendar_release_charts.py` 在 workflow 裡讀取 `generated` 分支資料後即時產生，直接以散檔 release assets 上傳，不追蹤在 `main` 裡。每個 release 固定包含 13 張 SVG：
 
 - `daily-scrobbles.svg`：該日曆區間每天的播放量。
 - `top-tracks.svg`：該日曆區間 Top 歌曲。
 - `top-albums.svg`：該日曆區間 Top 專輯。
 - `top-artists.svg`：該日曆區間 Top 歌手。
-- 10 張無 `-365d` 後綴的 Recap 圖表。
+- 9 張無 `-365d` 後綴的 Recap 圖表，其中 `artist-timeline.svg` 取代舊的 Sprint + Dynasty 兩張圖。
 - `manifest.json`：區間、時區、資料筆數與圖表清單。
 
 排行榜與每日播放圖共用 `scripts/generate_charts.py` 的日期區間渲染函式；Recap 圖表共用 `scripts/recap_charts.py`。README 仍用滑動天數視窗；release 則把日曆週期的起訖日原樣傳入。
+
+
+## Generated branch 的角色
+
+`generated` 是 machine-managed deployment/data branch，不是開發分支。它保存最新 scrobble 資料、rolling SVG、period pages 與 generated README；功能開發永遠從 `main`（或正常 feature branch）進行，再由 workflow 單向更新 `generated`。
+
+當 chart catalog 淘汰檔名時，rolling generation 會主動刪除已知 obsolete SVG，避免 `generated` 長期殘留已不在 manifest / README 的舊報表。

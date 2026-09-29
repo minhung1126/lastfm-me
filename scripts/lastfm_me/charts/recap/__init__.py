@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from .renderers import (
     render_artist_dynasty,
     render_artist_sprint,
+    render_artist_timeline,
     render_forgotten_favorites,
     render_listening_status,
     render_memorable_days,
@@ -21,7 +22,7 @@ from .renderers import (
 
 RECAP_CHARTS = [
     ("recap-overview", "summary", render_recap_overview),
-    ("artist-sprint", "rank-sprint", render_artist_sprint),
+    ("artist-timeline", "artist-timeline", render_artist_timeline),
     ("period-comparison", "comparison", render_period_comparison),
     ("weekly-listening-clock", "hour-heatmap", render_weekly_listening_clock),
     ("memorable-days", "highlights", render_memorable_days),
@@ -29,7 +30,6 @@ RECAP_CHARTS = [
     ("track-relationship", "scatter", render_track_relationship),
     ("reunion-radar", "reunion", render_reunion_radar),
     ("forgotten-favorites", "forgotten", render_forgotten_favorites),
-    ("artist-dynasty", "dynasty", render_artist_dynasty),
 ]
 
 

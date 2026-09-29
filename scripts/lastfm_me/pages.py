@@ -3,7 +3,15 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .catalog import PERIOD_PAGES_DIRNAME, RECAP_PAGE_CHARTS, WINDOWS, slug_window, window_label
+from .catalog import (
+    PERIOD_PAGES_DIRNAME,
+    PRIMARY_WINDOWS,
+    RECAP_PAGE_CHARTS,
+    SECONDARY_WINDOWS,
+    WINDOWS,
+    slug_window,
+    window_label,
+)
 from .periods import format_date_range
 
 
@@ -35,10 +43,12 @@ def build_period_navigation(
     page_base_url: str = "",
     *,
     from_period_page: bool = False,
+    windows: list[int] | None = None,
 ) -> str:
+    selected_windows = WINDOWS if windows is None else windows
     links = [
         f"[{window_label(days)}]({period_page_link(days, page_base_url, from_period_page=from_period_page)})"
-        for days in WINDOWS
+        for days in selected_windows
     ]
     return " · ".join(links)
 
@@ -112,32 +122,51 @@ def build_readme_section(
     asset_base_url: str = "",
     page_base_url: str = "",
 ) -> str:
+    recap_by_filename = dict(RECAP_PAGE_CHARTS)
+    story_charts = [
+        ("artist-timeline-365d.svg", recap_by_filename["artist-timeline-365d.svg"]),
+        ("memorable-days-365d.svg", recap_by_filename["memorable-days-365d.svg"]),
+        ("listening-status-365d.svg", recap_by_filename["listening-status-365d.svg"]),
+        ("track-relationship-365d.svg", recap_by_filename["track-relationship-365d.svg"]),
+        ("reunion-radar-365d.svg", recap_by_filename["reunion-radar-365d.svg"]),
+        ("forgotten-favorites-365d.svg", recap_by_filename["forgotten-favorites-365d.svg"]),
+    ]
     lines = [
         "<!-- LASTFM-CHARTS:START -->",
         f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
         "",
-        "## 總覽",
+        "## 這一年",
+        "",
+        "先看年度摘要，再看和上一個同長度期間相比發生了什麼變化。",
+        "",
+        f"![{recap_by_filename['recap-overview-365d.svg']}]({chart_link('recap-overview-365d.svg', asset_base_url)})",
+        "",
+        f"![{recap_by_filename['period-comparison-365d.svg']}]({chart_link('period-comparison-365d.svg', asset_base_url)})",
+        "",
+        "## 聆聽節奏",
         "",
         f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', asset_base_url)})",
         "",
         f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', asset_base_url)})",
         "",
-        f"![Top 歌手趨勢]({chart_link('top-artists-trend-90d.svg', asset_base_url)})",
+        f"![{recap_by_filename['weekly-listening-clock-365d.svg']}]({chart_link('weekly-listening-clock-365d.svg', asset_base_url)})",
         "",
-        "## Recap 分析",
+        "## 音樂故事",
         "",
     ]
 
-    for filename, alt_text in RECAP_PAGE_CHARTS:
+    for filename, alt_text in story_charts:
         lines.extend([f"![{alt_text}]({chart_link(filename, asset_base_url)})", ""])
 
     lines.extend(
         [
-            "## 依期間查看",
+            "## 排行榜",
             "",
-            "每頁集中同一期間的歌曲、專輯與歌手排行。",
+            "歌曲、專輯與歌手排行榜集中在期間頁面；主要入口保留最近、月尺度與長期三種視角。",
             "",
-            build_period_navigation(page_base_url),
+            f"**主要期間：** {build_period_navigation(page_base_url, windows=PRIMARY_WINDOWS)}",
+            "",
+            f"**更多期間：** {build_period_navigation(page_base_url, windows=SECONDARY_WINDOWS)}",
             "",
         ]
     )
