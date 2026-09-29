@@ -25,11 +25,7 @@ _圖表每日由 [generated](https://github.com/minhung1126/lastfm-me/tree/gener
 
 ## 音樂故事
 
-[![Top 歌手趨勢](https://github.com/minhung1126/lastfm-me/blob/generated/charts/top-artists-trend-90d.svg?raw=1)](https://github.com/minhung1126/lastfm-me/blob/generated/charts/top-artists-trend-90d.svg)
-
-[![Top 歌手冠軍爭奪戰](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-sprint-365d.svg?raw=1)](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-sprint-365d.svg)
-
-[![歌手王朝](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-dynasty-365d.svg?raw=1)](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-dynasty-365d.svg)
+[![歌手時間線](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-timeline-365d.svg?raw=1)](https://github.com/minhung1126/lastfm-me/blob/generated/charts/artist-timeline-365d.svg)
 
 [![五個值得記住的日子](https://github.com/minhung1126/lastfm-me/blob/generated/charts/memorable-days-365d.svg?raw=1)](https://github.com/minhung1126/lastfm-me/blob/generated/charts/memorable-days-365d.svg)
 

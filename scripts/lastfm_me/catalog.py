@@ -35,7 +35,7 @@ HEAT_COLORS = [
 ]
 RECAP_PAGE_CHARTS = [
     ("recap-overview-365d.svg", "Recap 總覽"),
-    ("artist-sprint-365d.svg", "Top 歌手冠軍爭奪戰"),
+    ("artist-timeline-365d.svg", "歌手時間線"),
     ("period-comparison-365d.svg", "本期 vs 上期"),
     ("weekly-listening-clock-365d.svg", "一週音樂作息"),
     ("memorable-days-365d.svg", "五個值得記住的日子"),
@@ -43,7 +43,6 @@ RECAP_PAGE_CHARTS = [
     ("track-relationship-365d.svg", "一首歌與你的關係"),
     ("reunion-radar-365d.svg", "重逢雷達"),
     ("forgotten-favorites-365d.svg", "被遺忘的前期愛歌"),
-    ("artist-dynasty-365d.svg", "歌手王朝"),
 ]
 
 

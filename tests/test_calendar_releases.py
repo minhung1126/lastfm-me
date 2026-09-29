@@ -60,7 +60,7 @@ class CalendarReleaseTests(unittest.TestCase):
                 source_commit="abc123",
             )
 
-            self.assertEqual(len(manifest["charts"]), 14)
+            self.assertEqual(len(manifest["charts"]), 13)
             self.assertEqual(manifest["source_commit"], "abc123")
             self.assertEqual(manifest["start_date"], "2026-01-01")
             self.assertEqual(manifest["end_date"], "2026-01-07")

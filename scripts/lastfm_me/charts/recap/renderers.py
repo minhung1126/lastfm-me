@@ -20,7 +20,7 @@ from ...analysis.recap import (
     reunion_items,
 )
 from ...periods import format_range, local_date, local_datetime, period_records
-from ...scrobbles import artist_key, track_key
+from ...scrobbles import album_key, artist_key, track_key
 from ...svg import escape as esc, render_empty_chart as _render_empty_chart, truncate, write_svg
 from ...theme import GRID, MUTED, TEXT
 
@@ -53,41 +53,65 @@ def render_recap_overview(
 ) -> None:
     selected = period_records(records, timezone, start, end_exclusive)
     if not selected:
-        render_empty(path, "Recap 總覽", f"{format_range(start, end_exclusive)} · {period_label}")
+        render_empty(path, "你的音樂主角", f"{format_range(start, end_exclusive)} · {period_label}")
         return
 
     metrics = recap_metrics(selected, timezone)
     per_day = Counter(local_date(record, timezone) for record in selected)
     busiest_day, busiest_count = sorted(per_day.items(), key=lambda item: (-item[1], item[0]))[0]
     streak = longest_active_streak(set(per_day))
-    cards = [
-        ("SCROBBLES", f"{metrics['scrobbles']:,}", "期間總播放"),
-        ("活躍日", f"{metrics['active_days']}", f"最長連續 {streak} 天"),
-        ("歌曲", f"{metrics['tracks']:,}", f"重播率 {metrics['replay_rate']}%"),
-        ("歌手", f"{metrics['artists']:,}", f"{metrics['albums']:,} 張專輯"),
-        ("最忙碌日", busiest_day.strftime("%m-%d"), f"{busiest_count} scrobbles"),
-    ]
+
+    artist_counts: Counter[str] = Counter()
+    artist_labels: dict[str, str] = {}
+    album_counts: Counter[str] = Counter()
+    album_labels: dict[str, str] = {}
+    track_counts: Counter[str] = Counter()
+    track_labels: dict[str, str] = {}
+    for record in selected:
+        if item := artist_key(record):
+            artist_counts[item[0]] += 1
+            artist_labels[item[0]] = item[1]
+        if item := album_key(record):
+            album_counts[item[0]] += 1
+            album_labels[item[0]] = item[1]
+        if item := track_key(record):
+            track_counts[item[0]] += 1
+            track_labels[item[0]] = item[1]
+
+    top_artist_key, top_artist_count = artist_counts.most_common(1)[0] if artist_counts else ("", 0)
+    top_album_key, top_album_count = album_counts.most_common(1)[0] if album_counts else ("", 0)
+    top_track_key, top_track_count = track_counts.most_common(1)[0] if track_counts else ("", 0)
+    top_artist = artist_labels.get(top_artist_key, "沒有可用歌手資料")
+    top_album = album_labels.get(top_album_key, "沒有可用專輯資料")
+    top_track = track_labels.get(top_track_key, "沒有可用歌曲資料")
 
     width = 1000
-    height = 300
+    height = 420
     body = [
-        f'<text x="32" y="52" class="title" fill="{TEXT}">Recap 總覽</text>',
+        f'<text x="32" y="52" class="title" fill="{TEXT}">你的音樂主角</text>',
         f'<text x="32" y="80" class="subtitle">{esc(format_range(start, end_exclusive))} · {esc(period_label)}</text>',
+        f'<rect x="32" y="110" width="590" height="214" rx="14" fill="var(--card-bg)" stroke="{GRID}"/>',
+        f'<text x="56" y="143" class="small">TOP ARTIST</text>',
+        f'<text x="56" y="190" style="font-size:36px;font-weight:800;fill:var(--text)">{esc(truncate(top_artist, 30))}</text>',
+        f'<text x="56" y="219" class="subtitle">{top_artist_count:,} scrobbles · 這段時間最常陪著你</text>',
+        f'<text x="56" y="264" class="small">TOP TRACK</text>',
+        f'<text x="160" y="264" class="label">{esc(truncate(top_track, 46))} · {top_track_count:,} 次</text>',
+        f'<text x="56" y="298" class="small">TOP ALBUM</text>',
+        f'<text x="160" y="298" class="label">{esc(truncate(top_album, 46))} · {top_album_count:,} 次</text>',
+        f'<rect x="642" y="110" width="326" height="214" rx="14" fill="var(--card-bg)" stroke="{GRID}"/>',
+        f'<text x="666" y="143" class="small">這段時間</text>',
+        f'<text x="666" y="181" class="metric">{metrics["scrobbles"]:,}</text>',
+        f'<text x="666" y="203" class="small">scrobbles</text>',
+        f'<text x="812" y="181" class="metric">{metrics["active_days"]}</text>',
+        f'<text x="812" y="203" class="small">活躍日</text>',
+        f'<text x="666" y="252" class="metric">{metrics["replay_rate"]}%</text>',
+        f'<text x="666" y="274" class="small">重播率</text>',
+        f'<text x="812" y="252" class="metric">{busiest_day.strftime("%m-%d")}</text>',
+        f'<text x="812" y="274" class="small">最忙碌日 · {busiest_count} 次</text>',
+        f'<text x="32" y="362" class="label">你聽過 {metrics["artists"]:,} 位歌手、{metrics["tracks"]:,} 首歌、{metrics["albums"]:,} 張專輯；最長連續活躍 {streak} 天。</text>',
+        '<text x="32" y="397" class="small">所有數字只使用已保存的 scrobble；不以播放筆數推估實際聆聽分鐘</text>',
     ]
-    card_width = 176
-    for index, (label, value, note) in enumerate(cards):
-        x = 32 + index * 190
-        body.extend(
-            [
-                f'<rect x="{x}" y="112" width="{card_width}" height="126" rx="12" fill="var(--card-bg)" stroke="{GRID}"/>',
-                f'<text x="{x + 16}" y="139" class="small">{esc(label)}</text>',
-                f'<text x="{x + 16}" y="181" class="metric">{esc(value)}</text>',
-                f'<text x="{x + 16}" y="214" class="small">{esc(note)}</text>',
-            ]
-        )
-    body.append('<text x="32" y="278" class="small">只統計已完成的本地日；不以 scrobble 數推估聆聽分鐘</text>')
     write_svg(path, width, height, body)
-
 
 def render_artist_sprint(
     path: Path,
@@ -168,6 +192,134 @@ def render_artist_sprint(
         x = left + plot_width * index / max(1, len(bins) - 1)
         body.append(f'<text x="{x:.1f}" y="{height - 40}" text-anchor="middle" class="small">{bin_start.strftime("%m-%d")}</text>')
     body.append('<text x="32" y="430" class="small">只追蹤期間總播放前五名；未進入當期前五名顯示為榜外</text>')
+    write_svg(path, width, height, body)
+
+
+def render_artist_timeline(
+    path: Path,
+    records: list[dict[str, Any]],
+    timezone: ZoneInfo,
+    start: date,
+    end_exclusive: date,
+    period_label: str,
+) -> None:
+    selected = period_records(records, timezone, start, end_exclusive)
+    totals: Counter[str] = Counter()
+    labels: dict[str, str] = {}
+    for record in selected:
+        if item := artist_key(record):
+            totals[item[0]] += 1
+            labels[item[0]] = item[1]
+
+    top_keys = [key for key, _ in totals.most_common(5)]
+    if not top_keys:
+        render_empty(path, "歌手時間線", f"{format_range(start, end_exclusive)} · {period_label}")
+        return
+
+    bins, bin_label = period_bins(start, end_exclusive)
+    bin_counts = [Counter() for _ in bins]
+    for record in selected:
+        item = artist_key(record)
+        index = find_bin(local_date(record, timezone), bins)
+        if item and index is not None:
+            bin_counts[index][item[0]] += 1
+            labels[item[0]] = item[1]
+
+    champions: list[str | None] = []
+    ranks: dict[str, list[int]] = {key: [] for key in top_keys}
+    for counts in bin_counts:
+        ranked = sorted(counts, key=lambda key: (-counts[key], labels.get(key, key)))
+        champions.append(ranked[0] if ranked else None)
+        positions = {key: index + 1 for index, key in enumerate(ranked)}
+        for key in top_keys:
+            ranks[key].append(min(6, positions.get(key, 6)))
+
+    champion_keys = [key for key in champions if key]
+    color_order = top_keys + [key for key in champion_keys if key not in top_keys]
+    color_for = {key: COLORS[index % len(COLORS)] for index, key in enumerate(dict.fromkeys(color_order))}
+    win_counts = Counter(champion_keys)
+
+    longest_key: str | None = None
+    longest_run = 0
+    current_key: str | None = None
+    current_run = 0
+    for key in champions:
+        if key and key == current_key:
+            current_run += 1
+        elif key:
+            current_key = key
+            current_run = 1
+        else:
+            current_key = None
+            current_run = 0
+        if current_run > longest_run:
+            longest_key = current_key
+            longest_run = current_run
+
+    width = 1000
+    height = 560
+    left = 72
+    right = 250
+    strip_y = 112
+    strip_h = 34
+    slot = (width - 64) / max(1, len(bins))
+    top = 205
+    bottom = 90
+    plot_width = width - left - right
+    plot_height = height - top - bottom
+    body = [
+        f'<text x="32" y="52" class="title" fill="{TEXT}">歌手時間線</text>',
+        f'<text x="32" y="80" class="subtitle">{esc(format_range(start, end_exclusive))} · 冠軍色帶 + {esc(bin_label)}排名 · {esc(period_label)}</text>',
+    ]
+
+    for index, key in enumerate(champions):
+        x = 32 + index * slot
+        color = color_for.get(key, "var(--grid)") if key else "var(--grid)"
+        label = labels.get(key, "沒有播放") if key else "沒有播放"
+        body.append(
+            f'<rect x="{x:.1f}" y="{strip_y}" width="{slot + 0.5:.1f}" height="{strip_h}" fill="{color}">'
+            f'<title>{bins[index][0].isoformat()}：{esc(label)}</title></rect>'
+        )
+
+    for rank in range(1, 7):
+        y = top + (rank - 1) * plot_height / 5
+        rank_label = f"#{rank}" if rank <= 5 else "榜外"
+        body.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{GRID}"/>')
+        body.append(f'<text x="{left - 12}" y="{y + 4:.1f}" text-anchor="end" class="small">{rank_label}</text>')
+
+    for artist_index, key in enumerate(top_keys):
+        color = color_for[key]
+        points = []
+        for index, rank in enumerate(ranks[key]):
+            x = left + plot_width * index / max(1, len(bins) - 1)
+            y = top + (rank - 1) * plot_height / 5
+            points.append((x, y))
+        body.append(
+            f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" '
+            f'fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round"/>'
+        )
+        for x, y in points:
+            body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}"/>')
+        legend_y = top + artist_index * 38
+        body.append(f'<rect x="{width - right + 26}" y="{legend_y - 11}" width="14" height="14" rx="4" fill="{color}"/>')
+        body.append(
+            f'<text x="{width - right + 50}" y="{legend_y}" class="label">'
+            f'{esc(truncate(labels[key], 22))} · {totals[key]} 次 · {win_counts[key]} 冠</text>'
+        )
+
+    label_step = max(1, math.ceil(len(bins) / 8))
+    for index, (bin_start, _) in enumerate(bins):
+        if index % label_step and index != len(bins) - 1:
+            continue
+        x = left + plot_width * index / max(1, len(bins) - 1)
+        body.append(f'<text x="{x:.1f}" y="{height - 48}" text-anchor="middle" class="small">{bin_start.strftime("%m-%d")}</text>')
+
+    dynasty_text = (
+        f"最長連霸：{labels.get(longest_key, '—')} · {longest_run} 期"
+        if longest_key
+        else "沒有連霸紀錄"
+    )
+    body.append(f'<text x="32" y="{height - 18}" class="small">{esc(dynasty_text)}；只追蹤期間總播放前五名的排名線</text>')
     write_svg(path, width, height, body)
 
 

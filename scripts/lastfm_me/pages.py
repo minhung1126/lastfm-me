@@ -124,9 +124,7 @@ def build_readme_section(
 ) -> str:
     recap_by_filename = dict(RECAP_PAGE_CHARTS)
     story_charts = [
-        ("top-artists-trend-90d.svg", "Top 歌手趨勢"),
-        ("artist-sprint-365d.svg", recap_by_filename["artist-sprint-365d.svg"]),
-        ("artist-dynasty-365d.svg", recap_by_filename["artist-dynasty-365d.svg"]),
+        ("artist-timeline-365d.svg", recap_by_filename["artist-timeline-365d.svg"]),
         ("memorable-days-365d.svg", recap_by_filename["memorable-days-365d.svg"]),
         ("listening-status-365d.svg", recap_by_filename["listening-status-365d.svg"]),
         ("track-relationship-365d.svg", recap_by_filename["track-relationship-365d.svg"]),
