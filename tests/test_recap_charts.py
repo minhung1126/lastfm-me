@@ -4,13 +4,15 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from fixtures import scrobble_at as scrobble  # noqa: E402
 from recap_charts import (  # noqa: E402
     RECAP_CHARTS,
     forgotten_favorites,
@@ -19,22 +21,6 @@ from recap_charts import (  # noqa: E402
     period_bins,
     reunion_items,
 )
-
-
-def scrobble(
-    played_at: str,
-    artist: str,
-    track: str,
-    album: str = "Album",
-) -> dict[str, object]:
-    timestamp = int(datetime.fromisoformat(played_at).replace(tzinfo=UTC).timestamp())
-    return {
-        "uts": timestamp,
-        "played_at": datetime.fromtimestamp(timestamp, UTC).isoformat(),
-        "artist": artist,
-        "track": track,
-        "album": album,
-    }
 
 
 class RecapChartsTests(unittest.TestCase):
