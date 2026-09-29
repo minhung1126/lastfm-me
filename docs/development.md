@@ -4,7 +4,10 @@
 
 ## 架構
 
-- `scripts/fetch_lastfm.py`：CLI 與 Last.fm 抓取流程入口；共用資料規則由 `scripts/lastfm_me/` 提供。
+- `scripts/fetch_lastfm.py`：薄 CLI / orchestration 入口。
+- `scripts/lastfm_me/lastfm_client.py`：Last.fm HTTP、retry、recent tracks pagination 與 raw track normalization。
+- `scripts/lastfm_me/enrichment.py`：缺失 album 的 track.getInfo lookup、cache 與持久化失敗狀態。
+- `scripts/lastfm_me/sync.py`：backfill/overlap window 與 fetched/existing merge orchestration。
 - `scripts/lastfm_me/scrobbles.py`：scrobble ID、metadata merge、名稱正規化與 artist/album/track key。
 - `scripts/lastfm_me/storage.py`：JSONL 讀寫與 deterministic ordering。
 - `scripts/lastfm_me/periods.py`：timezone、本地日期、期間過濾與日期範圍格式。

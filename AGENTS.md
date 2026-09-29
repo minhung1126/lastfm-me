@@ -58,7 +58,10 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 
 ## 重要檔案
 
-- `scripts/fetch_lastfm.py`：Last.fm API 抓取入口；CLI 相容層。
+- `scripts/fetch_lastfm.py`：Last.fm CLI / orchestration 相容入口。
+- `scripts/lastfm_me/lastfm_client.py`：HTTP、retry、pagination 與 raw Last.fm normalization。
+- `scripts/lastfm_me/enrichment.py`：album enrichment。
+- `scripts/lastfm_me/sync.py`：fetch window 與資料合併 orchestration。
 - `scripts/lastfm_me/scrobbles.py`：scrobble ID、merge、名稱與 entity key 共用規則。
 - `scripts/lastfm_me/storage.py`：JSONL storage。
 - `scripts/lastfm_me/periods.py`：timezone 與期間共用規則。
