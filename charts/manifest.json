@@ -285,7 +285,7 @@
       "type": "rediscovery"
     }
   ],
-  "generated_at": "2026-10-07T01:27:16+08:00",
+  "generated_at": "2026-10-07T05:00:47+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
@@ -296,6 +296,6 @@
     "recap.md"
   ],
   "record_count": 1384,
-  "source_commit": "d6d6264135d4d712fddd5d3559f360784f0f73ec",
+  "source_commit": "ee3d2a4bbbda814a31002ec27116a6248fd2c1a8",
   "timezone": "Asia/Taipei"
 }
