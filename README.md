@@ -5,44 +5,48 @@
 設定方式與 release 規則請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
 
 <!-- LASTFM-CHARTS:START -->
-_更新時間：2026-10-06 06:41:11 (Asia/Taipei)_
+_更新時間：2026-10-07 01:27:16 (Asia/Taipei)_
 
-## 這一年
+統計排除今天，以完整本地日計算；新發現僅代表保存資料中的首次出現。
 
-先看年度摘要，再看和上一個同長度期間相比發生了什麼變化。
+## 近況總覽
 
-![Recap 總覽](charts/recap-overview-365d.svg)
+![聆聽總覽](charts/recap-overview-30d.svg)
 
-![本期 vs 上期](charts/period-comparison-365d.svg)
+## 最近上癮
+
+![最近上癮的歌](charts/obsessions-7d.svg)
+
+## 新發現
+
+![新發現](charts/discoveries-30d.svg)
+
+## 歌手換季
+
+![我的音樂換季了嗎？](charts/artist-shift-30d.svg)
 
 ## 聆聽節奏
 
-![每日 scrobble 數](charts/daily-scrobbles-365d.svg)
+![一週音樂作息](charts/weekly-listening-clock-30d.svg)
 
-![年度聽歌熱度](charts/calendar-heatmap-365d.svg)
+![每日播放量](charts/daily-scrobbles-30d.svg)
 
-![一週音樂作息](charts/weekly-listening-clock-365d.svg)
+## 歌曲生命線
 
-## 音樂故事
+![一首歌的生命線](charts/track-lifelines-90d.svg)
 
-![歌手時間線](charts/artist-timeline-365d.svg)
+## 回來了／好久沒聽
 
-![五個值得記住的日子](charts/memorable-days-365d.svg)
-
-![初見、重逢、長情](charts/listening-status-365d.svg)
-
-![一首歌與你的關係](charts/track-relationship-365d.svg)
-
-![重逢雷達](charts/reunion-radar-365d.svg)
-
-![被遺忘的前期愛歌](charts/forgotten-favorites-365d.svg)
+![回來了／好久沒聽](charts/rediscovery-90d.svg)
 
 ## 排行榜
 
-歌曲、專輯與歌手排行榜集中在期間頁面；主要入口保留最近、月尺度與長期三種視角。
+歌曲、專輯與歌手排行榜集中在期間頁面。
 
-**主要期間：** [前 7 天](periods/7d.md) · [前 30 天](periods/30d.md) · [前 365 天](periods/365d.md)
+**主要期間：** [前 7 天](periods/7d.md) · [前 30 天](periods/30d.md) · [前 90 天](periods/90d.md)
 
-**更多期間：** [昨日](periods/1d.md) · [前 14 天](periods/14d.md) · [前 90 天](periods/90d.md)
+**更多期間：** [昨日](periods/1d.md) · [前 14 天](periods/14d.md) · [前 365 天](periods/365d.md)
+
+[完整音樂回顧：年度熱度、歌手時間線與音樂故事](periods/recap.md)
 
 <!-- LASTFM-CHARTS:END -->
