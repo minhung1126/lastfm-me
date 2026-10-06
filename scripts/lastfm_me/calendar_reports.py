@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import html
+import xml.etree.ElementTree as ET
+from urllib.parse import quote
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -98,3 +101,31 @@ def generate_calendar_release_bundle(
     )
     write_manifest_json(output_dir / "manifest.json", manifest)
     return manifest
+
+
+def render_release_notes(
+    manifest: dict[str, Any], output_dir: Path, repository: str, tag: str
+) -> str:
+    """Embed every generated asset; collapse charts taller than 500 SVG units."""
+    base_url = f"https://github.com/{repository}/releases/download/{quote(tag, safe='')}"
+    lines = [
+        f"{manifest['start_date']} 至 {manifest['end_date']}（{manifest['timezone']}）",
+        "",
+        f"共 {len(manifest['charts'])} 張圖表；大型圖表點擊標題展開。SVG 與 manifest 可於 Assets 下載。",
+        "",
+    ]
+    for chart in manifest['charts']:
+        path = chart['path']
+        root = ET.parse(output_dir / path).getroot()
+        title = next(
+            (''.join(node.itertext()) for node in root.iter()
+             if node.attrib.get('class') == 'title'),
+            Path(path).stem,
+        )
+        url = f"{base_url}/{quote(Path(path).name, safe='')}"
+        image = f'<img src="{html.escape(url, quote=True)}" alt="{html.escape(title, quote=True)}">'
+        if float(root.attrib['height']) > 500:
+            lines.extend(["<details>", f"<summary>{html.escape(title)}</summary>", "", image, "", "</details>", ""])
+        else:
+            lines.extend([image, ""])
+    return "\n".join(lines)

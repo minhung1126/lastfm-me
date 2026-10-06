@@ -89,7 +89,7 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 
 Python 腳本只負責日曆週期判斷、SVG 產生與打包，不會呼叫 GitHub API，也不會改變 `charts/*.svg` 的產生規則。
 
-Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上每日播放、三張 Top 排行榜、10 張共用分析圖與 `manifest.json`，共 14 張 SVG。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
+Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上每日播放、三張 Top 排行榜、10 張共用分析圖與 `manifest.json`，共 14 張 SVG。新 Release 說明會依 manifest 嵌入所有 SVG；高度超過 500 的圖表使用預設收合的 `<details>`，其餘直接顯示，避免頁面過長。既有 Release 維持不變。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
 
 每日滾動圖表與日曆週期報告分成不同 workflow。週期 workflow 透過 `workflow_run` 接在每日 workflow 成功後，避免週期報告重複抓 Last.fm 或與每日 commit 互搶；同時保留清楚的責任邊界。週期差異用不同 tag、release title 和 release asset 區分。
 

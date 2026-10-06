@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import xml.etree.ElementTree as ET
 import sys
 import tempfile
 import unittest
@@ -11,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from generate_calendar_release_charts import write_manifest  # noqa: E402
-from lastfm_me.calendar_reports import generate_calendar_release_bundle  # noqa: E402
+from lastfm_me.calendar_reports import generate_calendar_release_bundle, render_release_notes  # noqa: E402
 from plan_calendar_releases import due_releases  # noqa: E402
 
 
@@ -62,6 +63,21 @@ class CalendarReleaseTests(unittest.TestCase):
                 cadence_label="週報",
                 source_commit="abc123",
             )
+
+            notes = render_release_notes(manifest, output_dir, "owner/repo", "report-test")
+            self.assertEqual(notes.count('<img '), len(manifest["charts"]))
+            expected_collapsed = sum(
+                float(ET.parse(output_dir / chart["path"]).getroot().attrib["height"]) > 500
+                for chart in manifest["charts"]
+            )
+            self.assertGreater(expected_collapsed, 0)
+            self.assertEqual(notes.count("<details>"), expected_collapsed)
+            self.assertNotIn("<details open", notes)
+            for chart in manifest["charts"]:
+                self.assertIn(
+                    f'https://github.com/owner/repo/releases/download/report-test/{chart["path"]}',
+                    notes,
+                )
 
             self.assertEqual(len(manifest["charts"]), 14)
             self.assertEqual(len(list(output_dir.glob("*.svg"))), 14)

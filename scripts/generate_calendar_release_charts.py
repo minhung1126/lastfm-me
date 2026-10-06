@@ -8,7 +8,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-from lastfm_me.calendar_reports import generate_calendar_release_bundle, write_manifest
+from lastfm_me.calendar_reports import generate_calendar_release_bundle, render_release_notes, write_manifest
 
 
 DEFAULT_DATA_PATH = Path("data/scrobbles.jsonl")
@@ -54,7 +54,13 @@ def parse_args() -> argparse.Namespace:
         default=os.environ.get("LASTFM_SOURCE_COMMIT", ""),
         help="Source commit used to generate the output. Defaults to unknown.",
     )
-    return parser.parse_args()
+    parser.add_argument("--repository", help="GitHub owner/repo for embedded release images.")
+    parser.add_argument("--tag", help="Release tag for embedded release images.")
+    parser.add_argument("--notes-file", type=Path, help="Write release notes with all charts.")
+    args = parser.parse_args()
+    if args.notes_file and not (args.repository and args.tag):
+        parser.error("--notes-file requires --repository and --tag")
+    return args
 
 
 def main() -> int:
@@ -72,6 +78,11 @@ def main() -> int:
         cadence_label=args.cadence_label,
         source_commit=args.source_commit,
     )
+    if args.notes_file:
+        args.notes_file.write_text(
+            render_release_notes(manifest, Path(args.output_dir), args.repository, args.tag),
+            encoding="utf-8", newline="\n",
+        )
     print(f"Generated {len(manifest['charts'])} calendar release charts in {args.output_dir}.")
     return 0
 

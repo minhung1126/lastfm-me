@@ -75,7 +75,6 @@ jobs:
             end_date="$(echo "$release" | jq -r '.end_date')"
             chart_dir="$GITHUB_WORKSPACE/calendar-release-assets/$tag"
             body_file="$(mktemp)"
-            echo "$release" | jq -r '.body' > "$body_file"
 
             if gh release view "$tag" >/dev/null 2>&1; then
               echo "Release already exists: $tag"
@@ -87,7 +86,10 @@ jobs:
                 --title "$title" \
                 --cadence-label "$cadence_label" \
                 --source-commit "$(git rev-parse HEAD)" \
-                --output-dir "$chart_dir"
+                --output-dir "$chart_dir" \
+                --repository "$GITHUB_REPOSITORY" \
+                --tag "$tag" \
+                --notes-file "$body_file"
 
               gh release create "$tag" \
                 "$chart_dir"/*.svg \
