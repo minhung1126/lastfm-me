@@ -33,20 +33,20 @@ class PeriodPageTests(unittest.TestCase):
         self.assertEqual(manifest["source_commit"], "abc123")
         self.assertEqual(manifest["record_count"], 42)
 
-    def test_readme_uses_storytelling_sections_and_primary_ranking_windows(self) -> None:
+    def test_readme_uses_statistics_sections_and_keeps_full_recap_separate(self) -> None:
         section = build_readme_section(GENERATED_AT, "Asia/Taipei")
-
-        self.assertLess(section.index("## 這一年"), section.index("## 聆聽節奏"))
-        self.assertLess(section.index("## 聆聽節奏"), section.index("## 音樂故事"))
-        self.assertLess(section.index("## 音樂故事"), section.index("## 排行榜"))
-        self.assertIn("![Recap 總覽](charts/recap-overview-365d.svg)", section)
-        self.assertIn("![每日 scrobble 數](charts/daily-scrobbles-365d.svg)", section)
-        self.assertIn("![歌手時間線](charts/artist-timeline-365d.svg)", section)
-        self.assertNotIn("artist-sprint-365d.svg", section)
-        self.assertNotIn("artist-dynasty-365d.svg", section)
-        self.assertNotIn("top-artists-trend-90d.svg", section)
-        self.assertIn("**主要期間：** [前 7 天](periods/7d.md) · [前 30 天](periods/30d.md) · [前 365 天](periods/365d.md)", section)
-        self.assertIn("**更多期間：** [昨日](periods/1d.md) · [前 14 天](periods/14d.md) · [前 90 天](periods/90d.md)", section)
+        headings = ["近況總覽", "最近上癮", "新發現", "歌手換季", "聆聽節奏", "歌曲生命線", "回來了／好久沒聽", "排行榜"]
+        positions = [section.index(f"## {heading}") for heading in headings]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("charts/recap-overview-30d.svg", section)
+        self.assertIn("charts/obsessions-7d.svg", section)
+        self.assertIn("charts/daily-scrobbles-30d.svg", section)
+        self.assertIn("periods/recap.md", section)
+        for obsolete in ["top-artists-trend-90d.svg", "listening-status-365d.svg", "reunion-radar-365d.svg"]:
+            self.assertNotIn(obsolete, section)
+        self.assertNotIn("calendar-heatmap-365d.svg", section)
+        self.assertIn("**主要期間：** [前 7 天](periods/7d.md) · [前 30 天](periods/30d.md) · [前 90 天](periods/90d.md)", section)
+        self.assertIn("**更多期間：** [昨日](periods/1d.md) · [前 14 天](periods/14d.md) · [前 365 天](periods/365d.md)", section)
         self.assertNotIn("top-tracks-1d.svg", section)
 
     def test_each_period_page_groups_all_rankings_for_that_window(self) -> None:
@@ -78,9 +78,9 @@ class PeriodPageTests(unittest.TestCase):
 
             self.assertEqual(
                 [path.name for path in paths],
-                ["1d.md", "7d.md", "14d.md", "30d.md", "90d.md", "365d.md"],
+                ["1d.md", "7d.md", "14d.md", "30d.md", "90d.md", "365d.md", "recap.md"],
             )
-            self.assertEqual(len(paths), len(WINDOWS))
+            self.assertEqual(len(paths), len(WINDOWS) + 1)
             self.assertTrue(all(path.exists() for path in paths))
 
 

@@ -13,14 +13,13 @@ from ...analysis.recap import (
     find_bin,
     forgotten_favorites,
     listening_status_series,
-    longest_active_streak,
     memorable_day_rows,
     period_bins,
     recap_metrics,
     reunion_items,
 )
 from ...periods import format_range, local_date, local_datetime, period_records
-from ...scrobbles import album_key, artist_key, track_key
+from ...scrobbles import artist_key, track_key
 from ...svg import escape as esc, render_empty_chart as _render_empty_chart, truncate, write_svg
 from ...theme import GRID, MUTED, TEXT
 
@@ -51,67 +50,10 @@ def render_recap_overview(
     end_exclusive: date,
     period_label: str,
 ) -> None:
-    selected = period_records(records, timezone, start, end_exclusive)
-    if not selected:
-        render_empty(path, "你的音樂主角", f"{format_range(start, end_exclusive)} · {period_label}")
-        return
+    from ..insights import render_statistics_overview
 
-    metrics = recap_metrics(selected, timezone)
-    per_day = Counter(local_date(record, timezone) for record in selected)
-    busiest_day, busiest_count = sorted(per_day.items(), key=lambda item: (-item[1], item[0]))[0]
-    streak = longest_active_streak(set(per_day))
+    render_statistics_overview(path, records, timezone, start, end_exclusive, period_label)
 
-    artist_counts: Counter[str] = Counter()
-    artist_labels: dict[str, str] = {}
-    album_counts: Counter[str] = Counter()
-    album_labels: dict[str, str] = {}
-    track_counts: Counter[str] = Counter()
-    track_labels: dict[str, str] = {}
-    for record in selected:
-        if item := artist_key(record):
-            artist_counts[item[0]] += 1
-            artist_labels[item[0]] = item[1]
-        if item := album_key(record):
-            album_counts[item[0]] += 1
-            album_labels[item[0]] = item[1]
-        if item := track_key(record):
-            track_counts[item[0]] += 1
-            track_labels[item[0]] = item[1]
-
-    top_artist_key, top_artist_count = artist_counts.most_common(1)[0] if artist_counts else ("", 0)
-    top_album_key, top_album_count = album_counts.most_common(1)[0] if album_counts else ("", 0)
-    top_track_key, top_track_count = track_counts.most_common(1)[0] if track_counts else ("", 0)
-    top_artist = artist_labels.get(top_artist_key, "沒有可用歌手資料")
-    top_album = album_labels.get(top_album_key, "沒有可用專輯資料")
-    top_track = track_labels.get(top_track_key, "沒有可用歌曲資料")
-
-    width = 1000
-    height = 420
-    body = [
-        f'<text x="32" y="52" class="title" fill="{TEXT}">你的音樂主角</text>',
-        f'<text x="32" y="80" class="subtitle">{esc(format_range(start, end_exclusive))} · {esc(period_label)}</text>',
-        f'<rect x="32" y="110" width="590" height="214" rx="14" fill="var(--card-bg)" stroke="{GRID}"/>',
-        f'<text x="56" y="143" class="small">TOP ARTIST</text>',
-        f'<text x="56" y="190" style="font-size:36px;font-weight:800;fill:var(--text)">{esc(truncate(top_artist, 30))}</text>',
-        f'<text x="56" y="219" class="subtitle">{top_artist_count:,} scrobbles · 這段時間最常陪著你</text>',
-        f'<text x="56" y="264" class="small">TOP TRACK</text>',
-        f'<text x="160" y="264" class="label">{esc(truncate(top_track, 46))} · {top_track_count:,} 次</text>',
-        f'<text x="56" y="298" class="small">TOP ALBUM</text>',
-        f'<text x="160" y="298" class="label">{esc(truncate(top_album, 46))} · {top_album_count:,} 次</text>',
-        f'<rect x="642" y="110" width="326" height="214" rx="14" fill="var(--card-bg)" stroke="{GRID}"/>',
-        f'<text x="666" y="143" class="small">這段時間</text>',
-        f'<text x="666" y="181" class="metric">{metrics["scrobbles"]:,}</text>',
-        f'<text x="666" y="203" class="small">scrobbles</text>',
-        f'<text x="812" y="181" class="metric">{metrics["active_days"]}</text>',
-        f'<text x="812" y="203" class="small">活躍日</text>',
-        f'<text x="666" y="252" class="metric">{metrics["replay_rate"]}%</text>',
-        f'<text x="666" y="274" class="small">重播率</text>',
-        f'<text x="812" y="252" class="metric">{busiest_day.strftime("%m-%d")}</text>',
-        f'<text x="812" y="274" class="small">最忙碌日 · {busiest_count} 次</text>',
-        f'<text x="32" y="362" class="label">你聽過 {metrics["artists"]:,} 位歌手、{metrics["tracks"]:,} 首歌、{metrics["albums"]:,} 張專輯；最長連續活躍 {streak} 天。</text>',
-        '<text x="32" y="397" class="small">所有數字只使用已保存的 scrobble；不以播放筆數推估實際聆聽分鐘</text>',
-    ]
-    write_svg(path, width, height, body)
 
 def render_artist_sprint(
     path: Path,

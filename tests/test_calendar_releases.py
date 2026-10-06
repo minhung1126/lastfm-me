@@ -47,6 +47,9 @@ class CalendarReleaseTests(unittest.TestCase):
             root = Path(temporary_directory)
             data_path = root / "scrobbles.jsonl"
             output_dir = root / "report"
+            output_dir.mkdir()
+            for filename in ["period-comparison.svg", "listening-status.svg", "reunion-radar.svg", "forgotten-favorites.svg"]:
+                (output_dir / filename).write_text("obsolete")
             data_path.write_text(json.dumps(record) + "\n", encoding="utf-8")
 
             manifest = generate_calendar_release_bundle(
@@ -60,7 +63,8 @@ class CalendarReleaseTests(unittest.TestCase):
                 source_commit="abc123",
             )
 
-            self.assertEqual(len(manifest["charts"]), 13)
+            self.assertEqual(len(manifest["charts"]), 14)
+            self.assertEqual(len(list(output_dir.glob("*.svg"))), 14)
             self.assertEqual(manifest["source_commit"], "abc123")
             self.assertEqual(manifest["start_date"], "2026-01-01")
             self.assertEqual(manifest["end_date"], "2026-01-07")

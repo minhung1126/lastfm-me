@@ -5,9 +5,10 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from .charts.recap import generate_recap_charts_for_period
+from .charts.recap import RECAP_CHARTS, generate_recap_charts_for_period
 from .catalog import (
     ENTITY_LABELS,
+    HOME_CHARTS,
     OBSOLETE_ROLLING_CHARTS,
     WINDOWS,
     slug_window,
@@ -15,9 +16,9 @@ from .catalog import (
     window_label,
 )
 from .charts.rolling import (
-    render_artist_trend,
     render_calendar_heatmap,
     render_daily_line_chart,
+    render_daily_line_chart_for_period,
     render_top_charts_for_period,
 )
 from .manifests import build_rolling_manifest as build_manifest, write_manifest_json
@@ -74,14 +75,29 @@ def generate_rolling_bundle(
 
     render_daily_line_chart(charts_dir / "daily-scrobbles-365d.svg", records, timezone, today)
     render_calendar_heatmap(charts_dir / "calendar-heatmap-365d.svg", records, timezone, today)
-    render_artist_trend(charts_dir / "top-artists-trend-90d.svg", records, timezone, today)
     manifest["charts"].extend(
         [
             {"path": str(charts_dir / "daily-scrobbles-365d.svg").replace("\\", "/"), "type": "line"},
             {"path": str(charts_dir / "calendar-heatmap-365d.svg").replace("\\", "/"), "type": "heatmap"},
-            {"path": str(charts_dir / "top-artists-trend-90d.svg").replace("\\", "/"), "type": "trend"},
         ]
     )
+
+    render_daily_line_chart_for_period(
+        charts_dir / "daily-scrobbles-30d.svg", records, timezone,
+        today - timedelta(days=30), today, subtitle_suffix="前 30 天",
+    )
+    manifest["charts"].append({"path": str(charts_dir / "daily-scrobbles-30d.svg").replace("\\", "/"),
+                               "type": "line", "window_days": 30})
+    registry = {stem: (chart_type, renderer) for stem, chart_type, renderer in RECAP_CHARTS}
+    for stem, days, _, _ in HOME_CHARTS:
+        chart_type, renderer = registry[stem]
+        filename = f"{stem}-{days}d.svg"
+        start = today - timedelta(days=days)
+        renderer(charts_dir / filename, records, timezone, start, today, window_label(days))
+        manifest["charts"].append({"path": str(charts_dir / filename).replace("\\", "/"),
+                                   "type": chart_type, "window_days": days,
+                                   "period_start": start.isoformat(),
+                                   "period_end": (today - timedelta(days=1)).isoformat()})
     manifest["charts"].extend(
         generate_recap_charts_for_period(
             records=records,

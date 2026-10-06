@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .catalog import (
     PERIOD_PAGES_DIRNAME,
+    HOME_CHARTS,
     PRIMARY_WINDOWS,
     RECAP_PAGE_CHARTS,
     SECONDARY_WINDOWS,
@@ -114,7 +115,30 @@ def write_period_pages(
             newline="\n",
         )
         paths.append(path)
+    recap_path = pages_dir / "recap.md"
+    recap_path.write_text(build_recap_page(generated_at, timezone_name, asset_base_url), encoding="utf-8", newline="\n")
+    paths.append(recap_path)
     return paths
+
+
+def chart_image(filename: str, label: str, asset_base_url: str) -> str:
+    url = chart_link(filename, asset_base_url)
+    image = f"![{label}]({url})"
+    if "github.com/" in url and "?raw=1" in url:
+        return f"[{image}]({url.split('?', 1)[0]})"
+    return image
+
+
+def build_recap_page(generated_at: datetime, timezone_name: str, asset_base_url: str = "") -> str:
+    lines = ["# 完整音樂回顧", "", "[← 回到首頁](../README.md)", "",
+             f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_", "",
+             "前 365 個完整本地日的紀錄；資料保存不足一年時只分析可見紀錄，不補估缺少的歷史。", "",
+             "## 年度聆聽節奏", "",
+             chart_image("calendar-heatmap-365d.svg", "年度聽歌熱度", asset_base_url or "../charts"), "",
+             chart_image("daily-scrobbles-365d.svg", "每日播放量", asset_base_url or "../charts"), ""]
+    for filename, label in RECAP_PAGE_CHARTS:
+        lines.extend([f"## {label}", "", chart_image(filename, label, asset_base_url or "../charts"), ""])
+    return "\n".join(lines).rstrip() + "\n"
 
 def build_readme_section(
     generated_at: datetime,
@@ -122,57 +146,28 @@ def build_readme_section(
     asset_base_url: str = "",
     page_base_url: str = "",
 ) -> str:
-    recap_by_filename = dict(RECAP_PAGE_CHARTS)
-    story_charts = [
-        ("artist-timeline-365d.svg", recap_by_filename["artist-timeline-365d.svg"]),
-        ("memorable-days-365d.svg", recap_by_filename["memorable-days-365d.svg"]),
-        ("listening-status-365d.svg", recap_by_filename["listening-status-365d.svg"]),
-        ("track-relationship-365d.svg", recap_by_filename["track-relationship-365d.svg"]),
-        ("reunion-radar-365d.svg", recap_by_filename["reunion-radar-365d.svg"]),
-        ("forgotten-favorites-365d.svg", recap_by_filename["forgotten-favorites-365d.svg"]),
-    ]
     lines = [
         "<!-- LASTFM-CHARTS:START -->",
         f"_更新時間：{generated_at.strftime('%Y-%m-%d %H:%M:%S')} ({timezone_name})_",
         "",
-        "## 這一年",
-        "",
-        "先看年度摘要，再看和上一個同長度期間相比發生了什麼變化。",
-        "",
-        f"![{recap_by_filename['recap-overview-365d.svg']}]({chart_link('recap-overview-365d.svg', asset_base_url)})",
-        "",
-        f"![{recap_by_filename['period-comparison-365d.svg']}]({chart_link('period-comparison-365d.svg', asset_base_url)})",
-        "",
-        "## 聆聽節奏",
-        "",
-        f"![每日 scrobble 數]({chart_link('daily-scrobbles-365d.svg', asset_base_url)})",
-        "",
-        f"![年度聽歌熱度]({chart_link('calendar-heatmap-365d.svg', asset_base_url)})",
-        "",
-        f"![{recap_by_filename['weekly-listening-clock-365d.svg']}]({chart_link('weekly-listening-clock-365d.svg', asset_base_url)})",
-        "",
-        "## 音樂故事",
+        "統計排除今天，以完整本地日計算；新發現僅代表保存資料中的首次出現。",
         "",
     ]
-
-    for filename, alt_text in story_charts:
-        lines.extend([f"![{alt_text}]({chart_link(filename, asset_base_url)})", ""])
-
-    lines.extend(
-        [
-            "## 排行榜",
-            "",
-            "歌曲、專輯與歌手排行榜集中在期間頁面；主要入口保留最近、月尺度與長期三種視角。",
-            "",
-            f"**主要期間：** {build_period_navigation(page_base_url, windows=PRIMARY_WINDOWS)}",
-            "",
-            f"**更多期間：** {build_period_navigation(page_base_url, windows=SECONDARY_WINDOWS)}",
-            "",
-        ]
-    )
-
-    lines.append("<!-- LASTFM-CHARTS:END -->")
+    for stem, days, heading, label in HOME_CHARTS:
+        lines.extend([f"## {heading}", "", chart_image(f"{stem}-{days}d.svg", label, asset_base_url), ""])
+        if stem == "weekly-listening-clock":
+            lines.extend([chart_image("daily-scrobbles-30d.svg", "每日播放量", asset_base_url), ""])
+    recap_link = f"{page_base_url.rstrip('/')}/recap.md" if page_base_url else "periods/recap.md"
+    lines.extend([
+        "## 排行榜", "",
+        "歌曲、專輯與歌手排行榜集中在期間頁面。", "",
+        f"**主要期間：** {build_period_navigation(page_base_url, windows=PRIMARY_WINDOWS)}", "",
+        f"**更多期間：** {build_period_navigation(page_base_url, windows=SECONDARY_WINDOWS)}", "",
+        f"[完整音樂回顧：年度熱度、歌手時間線與音樂故事]({recap_link})", "",
+        "<!-- LASTFM-CHARTS:END -->",
+    ])
     return "\n".join(lines)
+
 
 def update_readme(path: Path, section: str) -> None:
     if path.exists():

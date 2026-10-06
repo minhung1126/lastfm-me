@@ -24,7 +24,7 @@
 - `scripts/lastfm_me/charts/recap/__init__.py`：Recap chart registry 與 bundle generation API。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `charts/`：每日產生的圖表檔案；由 `generated` 分支追蹤。
-- `periods/`：依 1、7、14、30、90、365 天分組的 Markdown 頁面；由 `generated` 分支追蹤。
+- `periods/`：六種期間的排行榜頁與 `recap.md` 完整回顧；由 `generated` 分支追蹤。
 - `scripts/plan_calendar_releases.py`：calendar release planning CLI；規則實作在 `scripts/lastfm_me/release_calendar.py`。
 - `scripts/generate_calendar_release_charts.py`：calendar report CLI；bundle 實作在 `scripts/lastfm_me/calendar_reports.py`。
 - `scripts/lastfm_me/manifests.py`：rolling / calendar 共用 manifest source commit 與 JSON 寫入 contract。
@@ -89,7 +89,7 @@ Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。�
 
 Python 腳本只負責日曆週期判斷、SVG 產生與打包，不會呼叫 GitHub API，也不會改變 `charts/*.svg` 的產生規則。
 
-Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上每日播放、三張 Top 排行榜、9 張 Recap 分析圖與 `manifest.json`，共 13 張 SVG。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
+Release 使用日曆週期，不沿用 README 圖表的滑動天數時間窗。所有日期都以 `LASTFM_TIMEZONE` 指定的本地時區計算，預設 `Asia/Taipei`。每個 release 會附上每日播放、三張 Top 排行榜、10 張共用分析圖與 `manifest.json`，共 14 張 SVG。Release target 指向當下的 `generated` commit，讓 GitHub 自動提供的 source archive 對應同一份資料快照。
 
 每日滾動圖表與日曆週期報告分成不同 workflow。週期 workflow 透過 `workflow_run` 接在每日 workflow 成功後，避免週期報告重複抓 Last.fm 或與每日 commit 互搶；同時保留清楚的責任邊界。週期差異用不同 tag、release title 和 release asset 區分。
 
@@ -183,6 +183,36 @@ python scripts/generate_calendar_release_charts.py --start 2026-06-01 --end 2026
 Last.fm `user.getRecentTracks` 只會回傳 scrobble 裡有的 album metadata；如果播放器或 scrobbler 沒送 album，這個欄位可能是空的。此 repo 預設會再呼叫 `track.getInfo`，用 artist/track 或 track MBID 補查專輯名稱。這是 Last.fm 的曲目 metadata，不一定等於當次播放來源的精確專輯版本。
 
 如果 `track.getInfo` 明確回傳 API error 6（Track not found），抓取程式會在該筆資料寫入 `album_lookup_status: "track_not_found"`，後續執行不再反覆補查；若之後 recent tracks 本身帶回 album，這個失敗標記會自動清除。
+
+## 曲長補查與估計聆聽時數
+
+抓取程式預設以 `track.getInfo` 補齊缺少的曲長。優先使用 track MBID，找不到或沒有可用 metadata 時使用歌手＋曲名；專輯與曲長共用當次查詢結果，不因補查兩個欄位重複呼叫 API。若 MBID 回傳曲長但沒有專輯，仍可用歌手＋曲名補專輯並保留已取得的曲長。
+
+- `LASTFM_ENRICH_MISSING_DURATIONS`：預設 `true`；CLI 可用 `--no-enrich-missing-durations` 停止額外曲長查詢。專輯補查已取得的曲長仍會保存。
+- `LASTFM_DURATION_ENRICH_MAX`：每次最多額外查詢的不同歌曲數，預設 `200`；CLI 為 `--duration-enrich-max`。每首最多有 MBID 與名稱兩種嘗試，故此數字不是嚴格 HTTP 請求次數。
+- 最新紀錄優先補查；同一歌曲的結果套用到多筆紀錄。成功曲長保存於 JSONL，下一次抓取和新 scrobble 可重用，不需要第三方 cache service。
+- 曲長回傳 `0`／未知或明確 Track not found 會保存負向查詢狀態，30 天後才重新查詢；暫時性網路與 API 錯誤不保存成永久失敗。
+- `--dry-run` 不寫資料，因而不保存新增曲長或負向快取。
+
+JSONL 新增以下選用欄位，舊資料無需遷移，仍能正常產圖：
+
+| 欄位 | 用途 |
+| --- | --- |
+| `duration_ms` | 正整數毫秒曲長；未知不寫 0 |
+| `duration_source` | `track.getInfo` |
+| `duration_lookup_status` | `ok`、`unavailable` 或 `track_not_found` |
+| `duration_lookup_at` | UTC ISO 查詢時間；負向結果用於 30 天重新查詢 |
+
+重抓資料不會以 0 或空曲長覆蓋已有正曲長。圖表顯示「估計聆聽時數」及曲長涵蓋率；未知曲長不補平均值，估計值不代表實際聽滿時間。所有補查使用現有 `LASTFM_API_KEY`，不新增 secret，也不把 API key 寫入資料檔。
+
+只驗證產生流程時，仍可完全離線：
+
+```bash
+python scripts/validate.py
+python scripts/generate_charts.py --data /path/to/scrobbles.jsonl --charts-dir .tmp/charts --readme .tmp/README.md
+```
+
+這會產生 38 張 SVG 與 7 個頁面；首頁有 8 張圖，年度故事位於 `.tmp/periods/recap.md`。詳細圖表規則見 [chart-design.md](chart-design.md)。
 
 ## 依賴
 

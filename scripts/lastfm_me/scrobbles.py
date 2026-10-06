@@ -7,6 +7,16 @@ from typing import Any
 ALBUM_LOOKUP_FAILURE_FIELDS = ("album_lookup_status", "album_lookup_error")
 
 
+def positive_duration_ms(value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        return 0
+    try:
+        duration = int(value)
+    except (ValueError, TypeError):
+        return 0
+    return duration if duration > 0 else 0
+
+
 def as_list(value: Any) -> list[Any]:
     if value is None:
         return []
@@ -85,6 +95,14 @@ def merge_record(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str
     merged = dict(existing)
 
     for key, value in incoming.items():
+        if key == "duration_ms":
+            if positive_duration_ms(value):
+                merged[key] = positive_duration_ms(value)
+            continue
+
+        if key.startswith("duration_lookup_") and positive_duration_ms(existing.get("duration_ms")):
+            continue
+
         if key == "image":
             if has_image_url(value) or not has_image_url(merged.get(key)):
                 merged[key] = value

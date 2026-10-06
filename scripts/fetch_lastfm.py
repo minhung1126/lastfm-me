@@ -11,6 +11,7 @@ from pathlib import Path
 from lastfm_me.enrichment import (
     ALBUM_LOOKUP_NOT_FOUND_STATUS,
     enrich_missing_albums,
+    enrich_missing_durations,
     fetch_track_album_info,
 )
 from lastfm_me.lastfm_client import (
@@ -33,6 +34,7 @@ DEFAULT_MAX_PAGES = 100
 DEFAULT_OVERLAP_HOURS = 72
 DEFAULT_SLEEP_SECONDS = 0.25
 DEFAULT_ALBUM_ENRICH_MAX = 200
+DEFAULT_DURATION_ENRICH_MAX = 200
 
 
 def env_int(name: str, default: int) -> int:
@@ -111,6 +113,18 @@ def parse_args() -> argparse.Namespace:
         help="Maximum track.getInfo album lookups per run. Defaults to 200.",
     )
     parser.add_argument(
+        "--enrich-missing-durations",
+        action=argparse.BooleanOptionalAction,
+        default=env_bool("LASTFM_ENRICH_MISSING_DURATIONS", True),
+        help="Use track.getInfo to cache track lengths for estimated listening hours.",
+    )
+    parser.add_argument(
+        "--duration-enrich-max",
+        type=int,
+        default=env_int("LASTFM_DURATION_ENRICH_MAX", DEFAULT_DURATION_ENRICH_MAX),
+        help="Maximum additional duration lookups per run. Defaults to 200.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Fetch and report counts without writing data.",
@@ -153,12 +167,23 @@ def main() -> int:
     )
 
     merged, added = merge_records(existing, fetched)
+    lookup_cache = {}
     if args.enrich_missing_albums:
         enrich_missing_albums(
             records=merged,
             api_key=api_key,
             max_lookups=args.album_enrich_max,
             sleep_seconds=args.sleep_seconds,
+            lookup_cache=lookup_cache,
+        )
+
+    if args.enrich_missing_durations:
+        enrich_missing_durations(
+            records=merged,
+            api_key=api_key,
+            max_lookups=args.duration_enrich_max,
+            sleep_seconds=args.sleep_seconds,
+            lookup_cache=lookup_cache,
         )
 
     if args.dry_run:

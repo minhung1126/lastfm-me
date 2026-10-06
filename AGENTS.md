@@ -66,6 +66,8 @@ python scripts/generate_charts.py --data ..\lastfm-me-generated\data\scrobbles.j
 - `scripts/generate_charts.py`：rolling charts CLI / compatibility facade。
 - `scripts/lastfm_me/catalog.py`：rolling window 與 chart catalog。
 - `scripts/lastfm_me/analysis/rankings.py`：排行榜分析。
+- `scripts/lastfm_me/analysis/insights.py`：新發現、播放增量、排名變化、歌曲生命線與曲長統計。
+- `scripts/lastfm_me/charts/insights.py`：統計總覽與新分析 SVG renderer。
 - `scripts/lastfm_me/charts/rolling.py`：rolling SVG renderer。
 - `scripts/lastfm_me/pages.py`：period pages / README section。
 - `scripts/lastfm_me/rolling.py`：rolling generation orchestration / manifest。
@@ -93,3 +95,5 @@ Last.fm `user.getRecentTracks` 每頁最多 200 筆，但可以翻頁。此 repo
 `user.getRecentTracks` 可能不含 album。`scripts/fetch_lastfm.py` 預設會用 `track.getInfo` 補查缺失專輯，並用 `album_source` 標記來源。
 
 統計時間窗使用 `LASTFM_TIMEZONE`，預設 `Asia/Taipei`。所有排行榜排除今天，只看完整本地日。
+
+`track.getInfo` 同時用於補查曲長，存為 `duration_ms`（毫秒）。時數僅為已知完整曲長 × scrobble 的估計，必須顯示涵蓋率；不以未知曲長或平均曲長補估。首頁以近況統計為主，完整年度圖表在 `periods/recap.md`。

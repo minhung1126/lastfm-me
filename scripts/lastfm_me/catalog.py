@@ -3,9 +3,13 @@ from __future__ import annotations
 
 PERIOD_PAGES_DIRNAME = "periods"
 WINDOWS = [1, 7, 14, 30, 90, 365]
-PRIMARY_WINDOWS = [7, 30, 365]
-SECONDARY_WINDOWS = [1, 14, 90]
-OBSOLETE_ROLLING_CHARTS = ["artist-sprint-365d.svg", "artist-dynasty-365d.svg"]
+PRIMARY_WINDOWS = [7, 30, 90]
+SECONDARY_WINDOWS = [1, 14, 365]
+OBSOLETE_RECAP_STEMS = [
+    "artist-sprint", "artist-dynasty", "period-comparison", "listening-status",
+    "reunion-radar", "forgotten-favorites",
+]
+OBSOLETE_ROLLING_CHARTS = [f"{stem}-365d.svg" for stem in OBSOLETE_RECAP_STEMS] + ["top-artists-trend-90d.svg"]
 TOP_LIMITS = {1: 10, 7: 15, 14: 15, 30: 20, 90: 25, 365: 30}
 ENTITY_LABELS = {
     "tracks": "歌曲",
@@ -35,15 +39,26 @@ HEAT_COLORS = [
     "var(--heat-c4)",
 ]
 RECAP_PAGE_CHARTS = [
-    ("recap-overview-365d.svg", "Recap 總覽"),
+    ("recap-overview-365d.svg", "聆聽總覽"),
     ("artist-timeline-365d.svg", "歌手時間線"),
-    ("period-comparison-365d.svg", "本期 vs 上期"),
     ("weekly-listening-clock-365d.svg", "一週音樂作息"),
     ("memorable-days-365d.svg", "五個值得記住的日子"),
-    ("listening-status-365d.svg", "初見、重逢、長情"),
     ("track-relationship-365d.svg", "一首歌與你的關係"),
-    ("reunion-radar-365d.svg", "重逢雷達"),
-    ("forgotten-favorites-365d.svg", "被遺忘的前期愛歌"),
+    ("discoveries-365d.svg", "新發現"),
+    ("obsessions-365d.svg", "播放增量"),
+    ("artist-shift-365d.svg", "歌手換季"),
+    ("track-lifelines-365d.svg", "歌曲生命線"),
+    ("rediscovery-365d.svg", "回來了／好久沒聽"),
+]
+
+HOME_CHARTS = [
+    ("recap-overview", 30, "近況總覽", "聆聽總覽"),
+    ("obsessions", 7, "最近上癮", "最近上癮的歌"),
+    ("discoveries", 30, "新發現", "新發現"),
+    ("artist-shift", 30, "歌手換季", "我的音樂換季了嗎？"),
+    ("weekly-listening-clock", 30, "聆聽節奏", "一週音樂作息"),
+    ("track-lifelines", 90, "歌曲生命線", "一首歌的生命線"),
+    ("rediscovery", 90, "回來了／好久沒聽", "回來了／好久沒聽"),
 ]
 
 
