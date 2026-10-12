@@ -11,10 +11,10 @@
     },
     {
       "entity": "tracks",
-      "items": 11,
+      "items": 10,
       "path": "generated/charts/top-tracks-7d.svg",
-      "ranked_scrobbles": 20,
-      "total_scrobbles": 20,
+      "ranked_scrobbles": 12,
+      "total_scrobbles": 12,
       "type": "bar",
       "window_days": 7
     },
@@ -22,8 +22,8 @@
       "entity": "tracks",
       "items": 15,
       "path": "generated/charts/top-tracks-14d.svg",
-      "ranked_scrobbles": 155,
-      "total_scrobbles": 155,
+      "ranked_scrobbles": 149,
+      "total_scrobbles": 149,
       "type": "bar",
       "window_days": 14
     },
@@ -31,8 +31,8 @@
       "entity": "tracks",
       "items": 20,
       "path": "generated/charts/top-tracks-30d.svg",
-      "ranked_scrobbles": 309,
-      "total_scrobbles": 309,
+      "ranked_scrobbles": 301,
+      "total_scrobbles": 301,
       "type": "bar",
       "window_days": 30
     },
@@ -40,8 +40,8 @@
       "entity": "tracks",
       "items": 25,
       "path": "generated/charts/top-tracks-90d.svg",
-      "ranked_scrobbles": 733,
-      "total_scrobbles": 733,
+      "ranked_scrobbles": 731,
+      "total_scrobbles": 731,
       "type": "bar",
       "window_days": 90
     },
@@ -65,10 +65,10 @@
     },
     {
       "entity": "albums",
-      "items": 10,
+      "items": 9,
       "path": "generated/charts/top-albums-7d.svg",
-      "ranked_scrobbles": 20,
-      "total_scrobbles": 20,
+      "ranked_scrobbles": 12,
+      "total_scrobbles": 12,
       "type": "bar",
       "window_days": 7
     },
@@ -76,8 +76,8 @@
       "entity": "albums",
       "items": 15,
       "path": "generated/charts/top-albums-14d.svg",
-      "ranked_scrobbles": 149,
-      "total_scrobbles": 155,
+      "ranked_scrobbles": 143,
+      "total_scrobbles": 149,
       "type": "bar",
       "window_days": 14
     },
@@ -85,8 +85,8 @@
       "entity": "albums",
       "items": 20,
       "path": "generated/charts/top-albums-30d.svg",
-      "ranked_scrobbles": 294,
-      "total_scrobbles": 309,
+      "ranked_scrobbles": 286,
+      "total_scrobbles": 301,
       "type": "bar",
       "window_days": 30
     },
@@ -94,8 +94,8 @@
       "entity": "albums",
       "items": 25,
       "path": "generated/charts/top-albums-90d.svg",
-      "ranked_scrobbles": 701,
-      "total_scrobbles": 733,
+      "ranked_scrobbles": 699,
+      "total_scrobbles": 731,
       "type": "bar",
       "window_days": 90
     },
@@ -121,8 +121,8 @@
       "entity": "artists",
       "items": 1,
       "path": "generated/charts/top-artists-7d.svg",
-      "ranked_scrobbles": 20,
-      "total_scrobbles": 20,
+      "ranked_scrobbles": 12,
+      "total_scrobbles": 12,
       "type": "bar",
       "window_days": 7
     },
@@ -130,8 +130,8 @@
       "entity": "artists",
       "items": 15,
       "path": "generated/charts/top-artists-14d.svg",
-      "ranked_scrobbles": 155,
-      "total_scrobbles": 155,
+      "ranked_scrobbles": 149,
+      "total_scrobbles": 149,
       "type": "bar",
       "window_days": 14
     },
@@ -139,8 +139,8 @@
       "entity": "artists",
       "items": 20,
       "path": "generated/charts/top-artists-30d.svg",
-      "ranked_scrobbles": 309,
-      "total_scrobbles": 309,
+      "ranked_scrobbles": 301,
+      "total_scrobbles": 301,
       "type": "bar",
       "window_days": 30
     },
@@ -148,8 +148,8 @@
       "entity": "artists",
       "items": 25,
       "path": "generated/charts/top-artists-90d.svg",
-      "ranked_scrobbles": 733,
-      "total_scrobbles": 733,
+      "ranked_scrobbles": 731,
+      "total_scrobbles": 731,
       "type": "bar",
       "window_days": 90
     },
@@ -177,115 +177,115 @@
     },
     {
       "path": "generated/charts/recap-overview-30d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-09-12",
+      "period_end": "2026-10-12",
+      "period_start": "2026-09-13",
       "type": "summary",
       "window_days": 30
     },
     {
       "path": "generated/charts/obsessions-7d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-10-05",
+      "period_end": "2026-10-12",
+      "period_start": "2026-10-06",
       "type": "growth",
       "window_days": 7
     },
     {
       "path": "generated/charts/discoveries-30d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-09-12",
+      "period_end": "2026-10-12",
+      "period_start": "2026-09-13",
       "type": "discoveries",
       "window_days": 30
     },
     {
       "path": "generated/charts/artist-shift-30d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-09-12",
+      "period_end": "2026-10-12",
+      "period_start": "2026-09-13",
       "type": "rank-change",
       "window_days": 30
     },
     {
       "path": "generated/charts/weekly-listening-clock-30d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-09-12",
+      "period_end": "2026-10-12",
+      "period_start": "2026-09-13",
       "type": "hour-heatmap",
       "window_days": 30
     },
     {
       "path": "generated/charts/track-lifelines-90d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-07-14",
+      "period_end": "2026-10-12",
+      "period_start": "2026-07-15",
       "type": "lifelines",
       "window_days": 90
     },
     {
       "path": "generated/charts/rediscovery-90d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2026-07-14",
+      "period_end": "2026-10-12",
+      "period_start": "2026-07-15",
       "type": "rediscovery",
       "window_days": 90
     },
     {
       "path": "generated/charts/recap-overview-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "summary"
     },
     {
       "path": "generated/charts/artist-timeline-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "artist-timeline"
     },
     {
       "path": "generated/charts/weekly-listening-clock-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "hour-heatmap"
     },
     {
       "path": "generated/charts/memorable-days-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "highlights"
     },
     {
       "path": "generated/charts/track-relationship-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "scatter"
     },
     {
       "path": "generated/charts/discoveries-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "discoveries"
     },
     {
       "path": "generated/charts/obsessions-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "growth"
     },
     {
       "path": "generated/charts/artist-shift-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "rank-change"
     },
     {
       "path": "generated/charts/track-lifelines-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "lifelines"
     },
     {
       "path": "generated/charts/rediscovery-365d.svg",
-      "period_end": "2026-10-11",
-      "period_start": "2025-10-12",
+      "period_end": "2026-10-12",
+      "period_start": "2025-10-13",
       "type": "rediscovery"
     }
   ],
-  "generated_at": "2026-10-12T04:20:33+08:00",
+  "generated_at": "2026-10-13T07:01:18+08:00",
   "period_pages": [
     "1d.md",
     "7d.md",
