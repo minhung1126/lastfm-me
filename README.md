@@ -5,7 +5,7 @@
 設定方式與 release 規則請看 [docs/development.md](docs/development.md)，圖表定義請看 [docs/chart-design.md](docs/chart-design.md)。
 
 <!-- LASTFM-CHARTS:START -->
-_更新時間：2026-11-08 04:16:11 (Asia/Taipei)_
+_更新時間：2026-11-09 04:30:22 (Asia/Taipei)_
 
 統計排除今天，以完整本地日計算；新發現僅代表保存資料中的首次出現。
 
