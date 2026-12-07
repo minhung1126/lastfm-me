@@ -1,0 +1,77 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "scripts/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GENERATED_BRANCH: generated
+      LASTFM_TIMEZONE: Asia/Taipei
+      LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
+
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out generated data
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GENERATED_BRANCH }}
+          path: generated
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate source
+        working-directory: source
+        run: python scripts/validate.py
+
+      - name: Build static site
+        run: |
+          python source/scripts/build_site.py \
+            --data generated/data/scrobbles.jsonl \
+            --output build/site \
+            --web-dir source/web \
+            --username "${LASTFM_USERNAME}" \
+            --source-commit "$(git -C source rev-parse HEAD)"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>lastfm-me · 個人音樂歷史回顧</title>
+  <meta name="description" content="以黑膠典藏與編輯雜誌為靈感的個人 Last.fm 音樂歷史回顧靜態網站。">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <a class="brand-mark" href="#/recap/all" aria-label="回到全部歷史回顧">
+          <span class="brand-disc" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">lastfm-me</span>
+            <span class="brand-sub" id="masthead-subtitle">音樂歷史典藏館</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <a class="nav-link" data-route="recap" href="#/recap/all">回顧特刊</a>
+        <a class="nav-link" data-route="chronicle" href="#/chronicle">編年史</a>
+        <a class="nav-link" data-route="charts" href="#/charts/all">排行榜</a>
+        <a class="nav-link" data-route="archive" href="#/archive">檔案館</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-story" id="open-story-btn" title="以全螢幕故事卡片回顧當前時期">
+          <span aria-hidden="true">▶</span>
+          <span>故事模式</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon-text" id="open-search-btn" title="搜尋歌手、專輯、歌曲或日期 (/)">
+          <span class="kbd-hint">/</span>
+          <span>搜尋</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-square" id="theme-toggle-btn" aria-label="切換深色或淺色主題" title="切換深色／淺色紙本主題">
+          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="period-bar-wrap" id="period-bar-wrap" hidden>
+      <div class="period-bar" id="period-bar" role="region" aria-label="時期切換器"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container" tabindex="-1">
+    <div class="loading-state" id="app-loading">
+      <div class="vinyl-spinner" aria-hidden="true"></div>
+      <p>正在翻閱你的黑膠典藏與聆聽紀錄…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta" id="footer-meta">
+        <span>統計排除尚未結束的今天；新發現與重逢依資料庫保存紀錄計算。</span>
+      </div>
+      <div class="footer-links">
+        <span id="footer-build-info"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dossier-backdrop" id="dossier-backdrop" hidden></div>
+  <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="dossier-title" hidden></aside>
+
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-label="搜尋音樂檔案" hidden>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span class="search-glyph" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="搜尋歌手、專輯、歌曲，或輸入日期如 2026-10-04…" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn btn-ghost btn-sm" id="close-search-btn">ESC</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="story-overlay" id="story-modal" role="dialog" aria-modal="true" aria-label="音樂歷史故事回顧" hidden></div>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

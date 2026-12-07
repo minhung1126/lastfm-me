@@ -6,8 +6,14 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from ..periods import local_date, period_records
-from ..scrobbles import album_key, artist_key, track_key
-from ..svg import truncate
+from ..scrobbles import album_key, artist_key, normalize_name, track_key
+
+
+def _truncate(value: str, max_chars: int) -> str:
+    value = normalize_name(value)
+    if len(value) <= max_chars:
+        return value
+    return value[: max(1, max_chars - 1)].rstrip() + "…"
 
 
 def period_bins(start: date, end_exclusive: date) -> tuple[list[tuple[date, date]], str]:
@@ -172,9 +178,9 @@ def memorable_day_rows(
     comeback_gap = comeback_by_day.get(comeback_day, 0)
     return [
         ("播放最多", total_day, f"{len(by_day[total_day])} scrobbles", "這天的播放量最高"),
-        ("最專一", focus_day, f"{focus[2]} 次播放同一首", truncate(focus[1], 42)),
+        ("最專一", focus_day, f"{focus[2]} 次播放同一首", _truncate(focus[1], 42)),
         ("探索最多", discovery_day, f"{discovery_scores[discovery_day]} 位資料庫初見歌手", "首次出現僅代表目前保存的資料"),
-        ("專輯沉浸", immersion_day, f"連續 {immersion[0]} 首", truncate(immersion[1] or "沒有可用專輯資料", 42)),
+        ("專輯沉浸", immersion_day, f"連續 {immersion[0]} 首", _truncate(immersion[1] or "沒有可用專輯資料", 42)),
         (
             "久別重逢",
             comeback_day,

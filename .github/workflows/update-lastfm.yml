@@ -1,4 +1,4 @@
-name: Update Last.fm rolling charts
+name: Update Last.fm data and deploy site
 
 on:
   workflow_dispatch:
@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: lastfm-me-update
@@ -60,21 +62,34 @@ jobs:
           find . -mindepth 1 -maxdepth 1 \
             ! -name .git \
             ! -name data \
-            ! -name charts \
-            ! -name periods \
+            ! -name site \
             ! -name README.md \
             -exec rm -rf {} +
 
       - name: Fetch Last.fm scrobbles
         run: python source/scripts/fetch_lastfm.py --data generated/data/scrobbles.jsonl
 
-      - name: Generate charts
+      - name: Build static retrospective site
         run: |
-          python source/scripts/generate_charts.py \
+          python source/scripts/build_site.py \
             --data generated/data/scrobbles.jsonl \
-            --charts-dir generated/charts \
-            --readme generated/README.md \
+            --output generated/site \
+            --web-dir source/web \
+            --username "${LASTFM_USERNAME}" \
             --source-commit "$(git -C source rev-parse HEAD)"
+
+      - name: Write generated branch README
+        run: |
+          cat <<'EOF' > generated/README.md
+          # lastfm-me (generated)
+
+          此分支由 GitHub Actions 自動維護，僅保存抓取到的原始播放紀錄與建置後的靜態回顧網站：
+
+          - `data/scrobbles.jsonl`：累積保存的 Last.fm scrobble 歷史紀錄
+          - `site/`：靜態音樂歷史回顧網站產物（部署至 GitHub Pages）
+
+          線上回顧網站：<https://minhung1126.github.io/lastfm-me/>
+          EOF
 
       - name: Commit generated updates
         working-directory: generated
@@ -82,10 +97,29 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git add -f data/scrobbles.jsonl charts periods README.md
+          git add -f data/scrobbles.jsonl site README.md
           if git diff --cached --quiet; then
             echo "No Last.fm updates to commit."
           else
-            git commit -m "Update Last.fm generated data and charts"
+            git commit -m "Update Last.fm data and static retrospective site"
             git push origin HEAD:${GENERATED_BRANCH}
           fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: generated/site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

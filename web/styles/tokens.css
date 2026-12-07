@@ -1,0 +1,94 @@
+:root {
+  --font-display: "Noto Serif TC", "Songti TC", "STSong", Georgia, "Times New Roman", serif;
+  --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --container-max: 1240px;
+  --masthead-height: 64px;
+
+  --series-1: #D94E3B;
+  --series-2: #C9A25B;
+  --series-3: #4E9A84;
+  --series-4: #6D89B8;
+  --series-5: #B86B8B;
+  --series-6: #D4844A;
+  --series-7: #57A6B5;
+  --series-8: #8FA154;
+}
+
+html[data-theme="dark"] {
+  --bg: #11100E;
+  --bg-glow: rgba(217, 78, 59, 0.08);
+  --surface: #1A1815;
+  --surface-elevated: #23201B;
+  --surface-hover: #2B2721;
+  --border: rgba(243, 236, 225, 0.10);
+  --border-strong: rgba(243, 236, 225, 0.22);
+  --ink: #F3ECE1;
+  --ink-muted: #AFA495;
+  --ink-faint: #786F63;
+  --accent: #D94E3B;
+  --accent-soft: rgba(217, 78, 59, 0.16);
+  --gold: #C9A25B;
+  --gold-soft: rgba(201, 162, 91, 0.16);
+  --sage: #4E9A84;
+  --sage-soft: rgba(78, 154, 132, 0.16);
+  --slate: #6D89B8;
+  --slate-soft: rgba(109, 137, 184, 0.16);
+  --grid: rgba(243, 236, 225, 0.09);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.36);
+  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.56);
+
+  --heat-0: rgba(243, 236, 225, 0.05);
+  --heat-1: rgba(217, 78, 59, 0.26);
+  --heat-2: rgba(217, 78, 59, 0.48);
+  --heat-3: rgba(217, 78, 59, 0.72);
+  --heat-4: #E85E4B;
+
+  --clock-0: rgba(243, 236, 225, 0.04);
+  --clock-1: rgba(201, 162, 91, 0.24);
+  --clock-2: rgba(201, 162, 91, 0.48);
+  --clock-3: rgba(217, 78, 59, 0.72);
+  --clock-4: #E85E4B;
+}
+
+html[data-theme="light"] {
+  --bg: #F6F1E7;
+  --bg-glow: rgba(185, 56, 41, 0.06);
+  --surface: #FDFBF7;
+  --surface-elevated: #EFE8DB;
+  --surface-hover: #E7DEC9;
+  --border: rgba(27, 24, 21, 0.11);
+  --border-strong: rgba(27, 24, 21, 0.24);
+  --ink: #1B1815;
+  --ink-muted: #5C5449;
+  --ink-faint: #8C8275;
+  --accent: #B93829;
+  --accent-soft: rgba(185, 56, 41, 0.11);
+  --gold: #9A7432;
+  --gold-soft: rgba(154, 116, 50, 0.13);
+  --sage: #2F7560;
+  --sage-soft: rgba(47, 117, 96, 0.12);
+  --slate: #48638F;
+  --slate-soft: rgba(72, 99, 143, 0.12);
+  --grid: rgba(27, 24, 21, 0.10);
+  --shadow-card: 0 10px 28px rgba(42, 33, 22, 0.08);
+  --shadow-float: 0 22px 54px rgba(42, 33, 22, 0.18);
+
+  --heat-0: rgba(27, 24, 21, 0.06);
+  --heat-1: rgba(185, 56, 41, 0.24);
+  --heat-2: rgba(185, 56, 41, 0.48);
+  --heat-3: rgba(185, 56, 41, 0.74);
+  --heat-4: #B93829;
+
+  --clock-0: rgba(27, 24, 21, 0.05);
+  --clock-1: rgba(154, 116, 50, 0.24);
+  --clock-2: rgba(154, 116, 50, 0.48);
+  --clock-3: rgba(185, 56, 41, 0.72);
+  --clock-4: #B93829;
+}
