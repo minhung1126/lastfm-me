@@ -11,9 +11,6 @@ on:
         description: Maximum Last.fm API pages to fetch per run
         required: false
         default: "100"
-  schedule:
-    # 00:20 Asia/Taipei. GitHub cron uses UTC.
-    - cron: "20 16 * * *"
 
 permissions:
   contents: write

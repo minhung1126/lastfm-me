@@ -1,6 +1,6 @@
 # 開發與維護細節
 
-這個 repo 用 GitHub Actions 定期呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再由 `scripts/build_site.py` 建置靜態音樂歷史回顧網站輸出至 `generated` 分支的 `site/`，並自動部署到 GitHub Pages。`main` 分支保留程式、靜態網站原始碼（`web/`）、workflow、文件與穩定 README。
+這個 repo 透過 GitHub Actions 呼叫 Last.fm API，將 recent tracks 累積到 `generated` 分支的 `data/scrobbles.jsonl`，再由 `scripts/build_site.py` 建置靜態音樂歷史回顧網站輸出至 `generated` 分支的 `site/`，並部署到 GitHub Pages（每日自動排程備份已停用，目前僅保留手動觸發）。`main` 分支保留程式、靜態網站原始碼（`web/`）、workflow、文件與穩定 README。
 
 ## 架構
 
@@ -19,14 +19,14 @@
 - `web/`：零第三方依賴原生前端（`index.html`、`styles/`、`js/`、`assets/`）。
 - `data/scrobbles.jsonl`：長期保存的原始 scrobble 資料，一行一筆 JSON；由 `generated` 分支追蹤。
 - `site/`：建置完成的靜態網站與 `data/history.json`；由 `generated` 分支追蹤，並透過 GitHub Pages 部署。
-- `.github/workflows/update-lastfm.yml`：每日資料抓取、靜態網站建置、`generated` 分支 commit 與 GitHub Pages 部署。
+- `.github/workflows/update-lastfm.yml`：手動觸發（`workflow_dispatch`）的資料抓取、靜態網站建置、`generated` 分支 commit 與 GitHub Pages 部署（每日自動排程已停用）。
 - `.github/workflows/deploy-site.yml`：當 `main` 分支的 `web/**` 或 `scripts/**` 更新時，自動使用 `generated` 最新資料重新建置並部署 GitHub Pages。
 
 Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 
 ## 分支模型與 GitHub Pages 設定
 
-`main` 是人類開發分支，只放程式、前端原始碼、workflow、文件和穩定 README。每日自動更新不再 commit 到 `main`，避免 `data/scrobbles.jsonl` 與靜態網站產物造成開發時反覆 merge 或 rebase。
+`main` 是人類開發分支，只放程式、前端原始碼、workflow、文件和穩定 README。資料更新不再 commit 到 `main`，避免 `data/scrobbles.jsonl` 與靜態網站產物造成開發時反覆 merge 或 rebase。
 
 `generated` 是 machine-managed deployment/data branch，不是開發分支。功能 branch 不應從它分出、也不從它開 PR；source code 只由 `main` 單向產生輸出到 `generated`。它用來保存：
 
@@ -51,9 +51,9 @@ Last.fm API 文件：<https://www.last.fm/api/show/user.getRecentTracks>
 
 `user.getRecentTracks` 不需要 OAuth session，但需要 API key。資料會被 commit 到 `generated` 分支與靜態網站 `data/history.json`；如果 repo 或 GitHub Pages 網站是公開的，scrobble 歷史也會公開。
 
-## 排程與環境變數
+## 觸發方式與環境變數
 
-Workflow 設定為每天 UTC `16:20` 執行，也就是台北時間 `00:20`。這樣網站會以完整的昨日作為最新一天，不會把今天尚未完成的資料算進去。
+`Update Last.fm data and deploy site` 的每日自動排程（原為每天 UTC `16:20`／台北時間 `00:20`）目前已停用，僅保留 `workflow_dispatch` 手動觸發。
 
 手動執行 `Update Last.fm data and deploy site` 時可調整：
 

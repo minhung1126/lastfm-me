@@ -1,6 +1,6 @@
 # AGENTS.md
 
-這個 repo 是一個 Last.fm scrobble 自動化專案。目標是定期抓取使用者 recent tracks，將資料保存在 repo 中，並產生可直接部署至 GitHub Pages 的靜態音樂歷史回顧網站。
+這個 repo 是一個 Last.fm scrobble 備份與靜態回顧專案。目標是抓取使用者 recent tracks，將資料保存在 repo 中，並產生可直接部署至 GitHub Pages 的靜態音樂歷史回顧網站（目前每日自動排程備份已停用，僅保留手動觸發）。
 
 ## 工作原則
 
@@ -53,7 +53,7 @@ python3 scripts/build_site.py --data ../lastfm-me-generated/data/scrobbles.jsonl
 - `scripts/build_site.py`：靜態網站建置 CLI 入口。
 - `scripts/validate.py`：CI 共用 validation entrypoint。
 - `web/`：靜態前端原始碼（`index.html`、`styles/`、`js/`、`assets/`）。
-- `.github/workflows/update-lastfm.yml`：每日資料抓取、靜態網站建置、`generated` 分支 commit 與 GitHub Pages 部署。
+- `.github/workflows/update-lastfm.yml`：手動觸發的資料抓取、靜態網站建置、`generated` 分支 commit 與 GitHub Pages 部署（每日自動排程已停用）。
 - `.github/workflows/deploy-site.yml`：當 `main` 的 `web/**` 或 `scripts/**` 更新時重新建置並部署 GitHub Pages。
 - `docs/development.md`：開發、部署、資料格式。
 - `docs/site-design.md`：網站體驗、時間窗、統計與設計規則。
@@ -62,7 +62,7 @@ python3 scripts/build_site.py --data ../lastfm-me-generated/data/scrobbles.jsonl
 
 Last.fm `user.getRecentTracks` 每頁最多 200 筆，但可以翻頁。此 repo 預設單次最多抓 100 頁，約 20,000 筆。若第一次回填 400 天仍抓不完，調高 `LASTFM_FETCH_MAX_PAGES` 或手動 workflow 的 `max_pages`。
 
-每日自動更新會從現有最新 scrobble 往前重抓 72 小時作為冗餘；同一筆 scrobble 需合併 metadata，不要用空 album 或空圖片覆蓋既有補齊資料。
+增量更新會從現有最新 scrobble 往前重抓 72 小時作為冗餘；同一筆 scrobble 需合併 metadata，不要用空 album 或空圖片覆蓋既有補齊資料。
 
 `user.getRecentTracks` 可能不含 album。`scripts/fetch_lastfm.py` 預設會用 `track.getInfo` 補查缺失專輯，並用 `album_source` 標記來源。
 

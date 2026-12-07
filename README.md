@@ -1,6 +1,6 @@
 # lastfm-me
 
-每日自動從 Last.fm 抓取個人 scrobble 歷史紀錄並長期保存於 repository，建置成**黑膠典藏 × 編輯雜誌風格的靜態音樂歷史回顧網站**，自動部署至 GitHub Pages。
+從 Last.fm 抓取個人 scrobble 歷史紀錄並長期保存於 repository，建置成**黑膠典藏 × 編輯雜誌風格的靜態音樂歷史回顧網站**，並部署至 GitHub Pages。每日自動備份排程目前已停用，仍可透過 GitHub Actions 手動觸發更新。
 
 線上回顧網站：<https://minhung1126.github.io/lastfm-me/>
 
